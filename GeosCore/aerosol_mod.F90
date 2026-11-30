@@ -6,9 +6,8 @@
 ! !MODULE: aerosol_mod.F90
 !
 ! !DESCRIPTION: Module AEROSOL\_MOD contains variables and routines for
-!  computing optical properties for aerosols which are needed for both the
-!  FAST-J photolysis and ND21 optical depth diagnostics. (bmy, 7/20/04,
-!  2/10/09)
+!  computing optical properties for aerosols, which are needed for
+!  photolysis and for optical depth diagnostics.
 !\\
 !\\
 ! !INTERFACE:
@@ -27,51 +26,34 @@ MODULE AEROSOL_MOD
   PUBLIC :: INIT_AEROSOL
   PUBLIC :: AEROSOL_CONC
   PUBLIC :: RDAER
-  PUBLIC :: RD_AOD   ! Public for use in legacy FAST-JX initialization
-  PUBLIC :: CALC_AOD ! needed for Hg simulation
+  PUBLIC :: RD_AOD         ! Public for use in legacy FAST-JX initialization
+  PUBLIC :: CALC_AOD       ! needed for Hg simulation
 !
 ! !PUBLIC DATA MEMBERS:
 !
-  ! Growth factors
-  REAL(fp), PUBLIC  :: SIA_GROWTH
-  REAL(fp), PUBLIC  :: ORG_GROWTH
-  REAL(fp), PUBLIC  :: SSA_GROWTH
-
-  ! Logical flags
-  LOGICAL,  PUBLIC  :: IS_OCPI
-  LOGICAL,  PUBLIC  :: IS_OCPO
-  LOGICAL,  PUBLIC  :: IS_BC
-  LOGICAL,  PUBLIC  :: IS_SO4
-  LOGICAL,  PUBLIC  :: IS_HMS
-  LOGICAL,  PUBLIC  :: IS_NH4
-  LOGICAL,  PUBLIC  :: IS_NIT
-  LOGICAL,  PUBLIC  :: IS_DST
-  LOGICAL,  PUBLIC  :: IS_SAL
-  LOGICAL,  PUBLIC  :: IS_POA
-  LOGICAL,  PUBLIC  :: IS_OPOA
-  LOGICAL,  PUBLIC  :: IS_TSOA
-  LOGICAL,  PUBLIC  :: IS_ASOA
-  LOGICAL,  PUBLIC  :: IS_SOAGX
-  LOGICAL,  PUBLIC  :: IS_SimpleSOA
-  LOGICAL,  PUBLIC  :: IS_ComplexSOA
-!
-! !DEFINED PARAMETERS:
-!
-  ! For SOAGX, assume the total aerosol mass/glyoxal mass = 1.d0
-  ! for now (tmf, 1/7/09)
-  REAL(fp), PARAMETER,   PUBLIC :: OCFG = 1.e+0_fp
+  ! Scalars
+  LOGICAL, PUBLIC :: IS_OCPI
+  LOGICAL, PUBLIC :: IS_OCPO
+  LOGICAL, PUBLIC :: IS_HMS
+  LOGICAL, PUBLIC :: IS_POA
+  LOGICAL, PUBLIC :: IS_OPOA
+  LOGICAL, PUBLIC :: IS_TSOA
+  LOGICAL, PUBLIC :: IS_ASOA
+  LOGICAL, PUBLIC :: IS_SOAGX
+  LOGICAL, PUBLIC :: IS_SimpleSOA
+  LOGICAL, PUBLIC :: IS_ComplexSOA
 !
 ! !REMARKS:
 !  References:
 !  ============================================================================
-!  (1 ) Pye, H.O.T., and J.H. Seinfeld, "A global perspective on aerosol from
-!        low-volatility organic compounds", Atmos. Chem. & Phys., Vol 10, pp
-!        4377-4401, 2010.
-!  (2 ) Philip, S., R.V. Martin, J.R. Pierce, J.L. Jimenez, Q. Zhang, M.R.
-!       Canagaratna, D.V. Spracklen, C.R. Nowlan, L.N. Lamsal, M.J. Cooper, and
-!       N.A. Krotkov, "Spatially and seasonally resolved estimate of the ratio
-!       of global organic mass to organic carbon", Atmospheric Environment, 87,
-!       34-40, doi:10.1016/j.atmosenv.2013.11.065, 2014
+!  (1) Pye, H.O.T., and J.H. Seinfeld, "A global perspective on aerosol from
+!      low-volatility organic compounds", Atmos. Chem. & Phys., Vol 10, pp
+!      4377-4401, 2010.
+!  (2) Philip, S., R.V. Martin, J.R. Pierce, J.L. Jimenez, Q. Zhang, M.R.
+!      Canagaratna, D.V. Spracklen, C.R. Nowlan, L.N. Lamsal, M.J. Cooper, and
+!      N.A. Krotkov, "Spatially and seasonally resolved estimate of the ratio
+!      of global organic mass to organic carbon", Atmospheric Environment, 87,
+!      34-40, doi:10.1016/j.atmosenv.2013.11.065, 2014
 !
 ! !REVISION HISTORY:
 !  20 Jul 2004 - R. Yantosca - Initial version
@@ -81,25 +63,30 @@ MODULE AEROSOL_MOD
 !
 ! !PRIVATE TYPES:
 !
-  ! Add tracer ID flags as module variables (bmy, 6/16/16)
-  INTEGER :: id_BCPI,    id_BCPO,    id_NH4,     id_NIT
-  INTEGER :: id_DSTbin1, id_DSTbin2, id_DSTbin3, id_DSTbin4
-  INTEGER :: id_DSTbin5, id_DSTbin6, id_DSTbin7, id_OCPO
-  INTEGER :: id_OCPI,    id_SALA,    id_SALC,    id_SO4
-  INTEGER :: id_SO4s,    id_NITs,    id_NH4s,    id_POA1
-  INTEGER :: id_POA2,    id_OPOA1,   id_OPOA2,   id_TSOA1
-  INTEGER :: id_TSOA2,   id_TSOA3,   id_TSOA0,   id_ASOAN
-  INTEGER :: id_ASOA1,   id_ASOA2,   id_ASOA3,   id_DUST01
-  INTEGER :: id_SOAS,    id_SALACL,  id_HMS,     id_SOAGX
-  INTEGER :: id_SOAIE,   id_INDIOL,  id_LVOCOA
+  ! Scalars
+  INTEGER,  PRIVATE :: id_ASOA1,   id_ASOA2,   id_ASOA3,   id_ASOAN
+  INTEGER,  PRIVATE :: id_BCPI,    id_BCPO,    id_DSTbin1, id_DSTbin2
+  INTEGER,  PRIVATE :: id_DSTbin3, id_DSTbin4, id_DSTbin5, id_DSTbin6
+  INTEGER,  PRIVATE :: id_DSTbin7, id_DUST01,  id_HMS,     id_LVOCOA
+  INTEGER,  PRIVATE :: id_NH4,     id_NIT,     id_OCPI,    id_OCPO
+  INTEGER,  PRIVATE :: id_OPOA1,   id_OPOA2,   id_POA1,    id_POA2
+  INTEGER,  PRIVATE :: id_SALA,    id_SALACL,  id_SALC,    id_SO4
+  INTEGER,  PRIVATE :: id_SOAGX,   id_SOAIE,   id_SOAS,    id_TSOA0
+  INTEGER,  PRIVATE :: id_TSOA1,   id_TSOA2,   id_TSOA3
+  REAL(fp), PRIVATE :: ORG_GROWTH, SIA_GROWTH, SSA_GROWTH
 
+  ! Arrays
   ! Index to map between NRHAER and species database hygroscopic species
   ! NOTE: Increasing value of NRHAER in CMN_SIZE_Mod.F90 (e.g. if there is
   ! a new hygroscopic species) requires manual update of this mapping
   ! (ewl, 1/23/17)
-  INTEGER :: Map_NRHAER(5)
+  INTEGER, PRIVATE  :: Map_NRHAER(5)
+!
+! !DEFINED PARAMETERS:
+!
+  ! For SOAGX, assume total aerosol mass/glyoxal mass = 1.0 (tmf, 1/7/09)
+  REAL(fp), PUBLIC, PARAMETER :: OCFG = 1.0_fp
 
-  
 CONTAINS
 !EOC
 !------------------------------------------------------------------------------
@@ -117,8 +104,8 @@ CONTAINS
 !\\
 ! !INTERFACE:
 !
-  SUBROUTINE AEROSOL_CONC( Input_Opt,  State_Chm, State_Diag, &
-                           State_Grid, State_Met, RC )
+  SUBROUTINE AEROSOL_CONC( Input_Opt,  State_Chm, State_Diag,                &
+                           State_Grid, State_Met, RC                        )
 !
 ! !USES:
 !
@@ -164,72 +151,51 @@ CONTAINS
 !
 ! !LOCAL VARIABLES:
 !
-    ! SAVEd variables
-    LOGICAL,  SAVE      :: FIRST = .TRUE.
+    ! SAVEd scalars
+    LOGICAL,  SAVE         :: FIRST = .TRUE.
 
-    ! Non-SAVEd variables
-    INTEGER             :: I, J, L, N, NA, ND, K, IBINS
-    INTEGER             :: k_SO4
-    INTEGER             :: k_ORG
-    INTEGER             :: k_SSA
-    REAL(fp)            :: Rad_wet, Rad_dry
-    REAL(fp)            :: Rho_wet, Rho_dry
-    REAL(fp)            :: REFF
-
-    ! Logical flags
-    LOGICAL             :: LCARB
-    LOGICAL             :: LDUST
-    LOGICAL             :: LSSALT
-    LOGICAL             :: LSULF
+    ! Scalars
+    LOGICAL                :: FND
+    INTEGER                :: MONTH
+    INTEGER                :: I, J, L, N, K
+    INTEGER                :: k_SO4
+    INTEGER                :: k_ORG
+    INTEGER                :: k_SSA
+    INTEGER                :: previous_units
+    REAL(fp)               :: Rad_dry
+    REAL(fp)               :: Rad_wet
+    REAL(fp)               :: Rho_dry
+    REAL(fp)               :: Rho_wet
+    REAL(fp)               :: REFF
 
     ! Pointers
-    TYPE(SpcConc), POINTER   :: Spc(:)
-    REAL*8,        POINTER   :: REAA(:,:,:)
-    REAL(fp),      POINTER   :: AIRVOL(:,:,:)
-    REAL(fp),      POINTER   :: PMID(:,:,:)
-    REAL(fp),      POINTER   :: T(:,:,:)
-    REAL(fp),      POINTER   :: SOILDUST(:,:,:,:)
-    REAL(fp),      POINTER   :: KG_STRAT_AER(:,:,:,:)
+    TYPE(SpcConc), POINTER :: Spc(:)
+    REAL*8,        POINTER :: REAA(:,:,:)
+    REAL(fp),      POINTER :: AIRVOL(:,:,:)
+    REAL(fp),      POINTER :: PMID(:,:,:)
+    REAL(fp),      POINTER :: T(:,:,:)
+    REAL(fp),      POINTER :: SOILDUST(:,:,:,:)
+    REAL(fp),      POINTER :: KG_STRAT_AER(:,:,:,:)
 
-    ! Other variables
-    INTEGER             :: previous_units
-
-
-    ! For spatially and seasonally varying OM/OC
-    CHARACTER(LEN=255)  :: FIELDNAME
-    INTEGER             :: MONTH
-    LOGICAL             :: FND
-
-    ! For errors
-    CHARACTER(LEN=255)  :: ThisLoc
-    CHARACTER(LEN=1023) :: ErrMsg
+    ! Strings
+    CHARACTER(LEN=255)     :: fieldName
+    CHARACTER(LEN=255)     :: thisLoc
+    CHARACTER(LEN=1023)    :: errMsg
 !
 ! !DEFINED_PARAMETERS
 !
-    REAL(fp), PARAMETER :: P_SFC_STP = 1013.25_fp  ! hPa
-    REAL(fp), PARAMETER :: T_298_K   = 298.0_fp    ! K
+    REAL(fp), PARAMETER    :: P_SFC_STP = 1013.25_fp  ! hPa
+    REAL(fp), PARAMETER    :: T_298_K   = 298.0_fp    ! K
 
-    !=================================================================
+    !========================================================================
     ! AEROSOL_CONC begins here!
-    !=================================================================
+    !========================================================================
 
-    ! Assume success
-    RC      = GC_SUCCESS
-    ErrMsg  = ''
-    ThisLoc = ' -> at AEROSOL_CONC (in module GeosCore/aerosol_mod.F90)'
-
-    ! Copy fields from INPUT_OPT to local variables for use below
-    LCARB   = Input_Opt%LCARB
-    LDUST   = Input_Opt%LDUST
-    LSSALT  = Input_Opt%LSSALT
-    LSULF   = Input_Opt%LSULF
-
-#ifdef TOMAS
-    ! Number of size bins for TOMAS microphysics
-    IBINS   = State_Chm%nTomasBins
-#endif
-    ! Set pointers
-    REAA => State_Chm%Phot%REAA
+    ! Initialize
+    RC      =  GC_SUCCESS
+    REAA    => State_Chm%Phot%REAA
+    errMsg  =  ''
+    thisLoc =  ' -> at AEROSOL_CONC (in module GeosCore/aerosol_mod.F90)'
 
     ! Stop aerosol chem timer (so that unit conv can be timed separately)
     IF ( Input_Opt%useTimers ) THEN
@@ -249,8 +215,8 @@ CONTAINS
 
     ! Trap potential errors
     IF ( RC /= GC_SUCCESS ) THEN
-       ErrMsg = 'Unit conversion error at start of AEROSOL_CONC!'
-       CALL GC_Error( ErrMsg, RC, ThisLoc )
+       errMsg = 'Error encountered in "Convert_Spc_Units" (to kg)'
+       CALL GC_Error( errMsg, RC, thisLoc )
        RETURN
     ENDIF
 
@@ -286,10 +252,10 @@ CONTAINS
        FieldName = 'OMOC_SON'
     ENDIF
 
-    IF ( RC /= GC_SUCCESS ) RETURN
-
-#if !defined( MODEL_CESM )  && !defined( MODEL_BCC )
-    CALL HCO_GC_EvalFld( Input_Opt, State_Grid, Trim(FieldName), State_Chm%OMOC, RC, FOUND=FND )
+#if !defined( MODEL_CESM ) && !defined( MODEL_BCC )
+    CALL HCO_GC_EvalFld( Input_Opt,         State_Grid,                      &
+                         TRIM( FieldName ), State_Chm%OMOC,                  &
+                         RC, FOUND=FND                                       )
 #else
     FND = .True.
     RC  = GC_SUCCESS
@@ -333,11 +299,15 @@ CONTAINS
        Rho_wet    = 1000e+0_fp
 
        ! Growth factor for SO4 + NIT + NH4
-       Rad_dry    = REAA(1,k_SO4,State_Chm%Phot%DRg) ! DRg = 6. choice of dry size doesn't affect volume growth ratio (hzhu)
-       Rad_wet    = REAA(1,k_SO4,State_Chm%Phot%DRg) + 35e+0_fp * &
-                  ( REAA(2,k_SO4,State_Chm%Phot%DRg) - REAA(1,k_SO4,State_Chm%Phot%DRg) ) / 50e+0_fp
+       ! DRg = 6. choice of dry size doesn't affect volume growth ratio (hzhu)
+       Rad_dry    = REAA(1,k_SO4,State_Chm%Phot%DRg)
+       Rad_wet    = REAA(1,k_SO4,State_Chm%Phot%DRg)                         &
+                  + 35e+0_fp                                                 &
+                  * ( REAA(2,k_SO4,State_Chm%Phot%DRg) -                     &
+                      REAA(1,k_SO4,State_Chm%Phot%DRg)   )                   &
+                  / 50e+0_fp
        Rho_dry    = State_Chm%SpcData(id_SO4)%Info%Density
-       SIA_GROWTH = 1 + ( ( ( Rad_wet / Rad_dry ) ** 3 - 1 ) * &
+       SIA_GROWTH = 1 + ( ( ( Rad_wet / Rad_dry ) ** 3 - 1 ) *               &
                             ( Rho_wet / Rho_dry ) )
 
        ! Force SIA growth to 1.1 to treat as partially crystalline
@@ -345,22 +315,28 @@ CONTAINS
 
        ! Growth factor for OCPI + SOA
        Rad_dry    = REAA(1,k_ORG,State_Chm%Phot%DRg)
-       Rad_wet    = REAA(1,k_ORG,State_Chm%Phot%DRg) + 35e+0_fp * &
-                  ( REAA(2,k_ORG,State_Chm%Phot%DRg) - REAA(1,k_ORG,State_Chm%Phot%DRg) ) / 50e+0_fp
+       Rad_wet    = REAA(1,k_ORG,State_Chm%Phot%DRg)                         &
+                  + 35e+0_fp                                                 &
+                  * ( REAA(2,k_ORG,State_Chm%Phot%DRg) -                     &
+                      REAA(1,k_ORG,State_Chm%Phot%DRg)   )                   &
+                  / 50e+0_fp
        IF ( IS_POA ) THEN
-          Rho_dry    = State_Chm%SpcData(id_POA1)%Info%Density
+          Rho_dry = State_Chm%SpcData(id_POA1)%Info%Density
        ELSE IF ( IS_OCPI ) THEN
-          Rho_dry    = State_Chm%SpcData(id_OCPI)%Info%Density
+          Rho_dry = State_Chm%SpcData(id_OCPI)%Info%Density
        ENDIF
-       ORG_GROWTH = 1 + ( ( ( Rad_wet / Rad_dry ) ** 3 - 1 ) * &
+       ORG_GROWTH = 1 + ( ( ( Rad_wet / Rad_dry ) ** 3 - 1 ) *               &
                             ( Rho_wet / Rho_dry ) )
 
        ! Growth factor for SALA
        Rad_dry    = REAA(1,k_SSA,State_Chm%Phot%DRg)
-       Rad_wet    = REAA(1,k_SSA,State_Chm%Phot%DRg) + 35e+0_fp * &
-                  ( REAA(2,k_SSA,State_Chm%Phot%DRg) - REAA(1,k_SSA,State_Chm%Phot%DRg) ) / 50e+0_fp
+       Rad_wet    = REAA(1,k_SSA,State_Chm%Phot%DRg)                         &
+                  + 35e+0_fp                                                 &
+                  * ( REAA(2,k_SSA,State_Chm%Phot%DRg) -                     &
+                      REAA(1,k_SSA,State_Chm%Phot%DRg)   )                   &
+                  / 50e+0_fp
        Rho_dry    = State_Chm%SpcData(id_SALA)%Info%Density
-       SSA_GROWTH = 1 + ( ( ( Rad_wet / Rad_dry ) ** 3 - 1 ) * &
+       SSA_GROWTH = 1 + ( ( ( Rad_wet / Rad_dry ) ** 3 - 1 ) *               &
                             ( Rho_wet / Rho_dry ) )
 
        ! Print values to log file
@@ -393,8 +369,8 @@ CONTAINS
        ! to RDAER and then used for heterogeneous chemistry as well
        ! as photolysis rate calculations interatively.
        !
-       ! For the full-chemistry run, If LSULF=F, then we read these
-       ! aerosol data from Mian's simulation.  If LSULF=T then we use
+       ! For the full-chemistry run, If Input_Opt%LSULF=F, then we read these
+       ! aerosol data from Mian's simulation.  If Input_Opt%LSULF=T then we use
        ! the online tracers.
        !
        ! Now assume that all sulfate, ammonium, and nitrate are
@@ -405,7 +381,7 @@ CONTAINS
        !
        ! Units of SO4_NH4_NIT are [kg/m3].  (rjp, bmy, 3/23/03)
        !==============================================================
-       IF ( LSULF ) THEN
+       IF ( Input_Opt%LSULF ) THEN
 
           ! If we are using the full stratospheric chemistry mechanism,
           ! stratospheric NH4 is ignored, stratospheric NIT is taken
@@ -423,42 +399,60 @@ CONTAINS
              IF ( IS_HMS ) THEN
 
                 !%%%%% Fullchem simulations: add contribution from HMS
-                State_Chm%AerMass%SO4_NH4_NIT(I,J,L) = ( Spc(id_SO4)%Conc(I,J,L)     &
-                                   +   Spc(id_HMS)%Conc(I,J,L)     &
-                                   +   Spc(id_NH4)%Conc(I,J,L)     &
-                                   +   Spc(id_NIT)%Conc(I,J,L) )   &
-                                   / AIRVOL(I,J,L)
+                State_Chm%AerMass%SO4_NH4_NIT(I,J,L)                         &
+                   = ( Spc(id_SO4)%Conc(I,J,L) +                             &
+                       Spc(id_HMS)%Conc(I,J,L) +                             &
+                       Spc(id_NH4)%Conc(I,J,L) +                             &
+                       Spc(id_NIT)%Conc(I,J,L)   )                           &
+                   / AIRVOL(I,J,L)
 
-                State_Chm%AerMass%HMS(I,J,L) = Spc(id_HMS)%Conc(I,J,L) / AIRVOL(I,J,L)
+                State_Chm%AerMass%HMS(I,J,L)                                 &
+                   = Spc(id_HMS)%Conc(I,J,L)                                 &
+                   / AIRVOL(I,J,L)
 
              ELSE
 
                 !%%%%% Aerosol-only simulations: Skip contribution from HMS
-                State_Chm%AerMass%SO4_NH4_NIT(I,J,L) = ( Spc(id_SO4)%Conc(I,J,L)   &
-                                   +   Spc(id_NH4)%Conc(I,J,L)   &
-                                   +   Spc(id_NIT)%Conc(I,J,L) ) &
-                                   / AIRVOL(I,J,L)
+                State_Chm%AerMass%SO4_NH4_NIT(I,J,L)                         &
+                   = ( Spc(id_SO4)%Conc(I,J,L)  +                            &
+                       Spc(id_NH4)%Conc(I,J,L)  +                            &
+                       Spc(id_NIT)%Conc(I,J,L)    )                          &
+                   / AIRVOL(I,J,L)
 
                 State_Chm%AerMass%HMS(I,J,L) = 0.0_fp
              ENDIF
 
-             State_Chm%AerMass%SO4(I,J,L) = Spc(id_SO4)%Conc(I,J,L) / AIRVOL(I,J,L)
-             State_Chm%AerMass%NH4(I,J,L) = Spc(id_NH4)%Conc(I,J,L) / AIRVOL(I,J,L)
-             State_Chm%AerMass%NIT(I,J,L) = Spc(id_NIT)%Conc(I,J,L) / AIRVOL(I,J,L)
+             State_Chm%AerMass%SO4(I,J,L)                                    &
+                = Spc(id_SO4)%Conc(I,J,L)                                    &
+                / AIRVOL(I,J,L)
+
+             State_Chm%AerMass%NH4(I,J,L)                                    &
+                = Spc(id_NH4)%Conc(I,J,L)                                    &
+                / AIRVOL(I,J,L)
+
+             State_Chm%AerMass%NIT(I,J,L)                                    &
+                = Spc(id_NIT)%Conc(I,J,L)                                    &
+                / AIRVOL(I,J,L)
+
              State_Chm%AerMass%SLA(I,J,L) = 0.0_fp
              State_Chm%AerMass%SPA(I,J,L) = 0.0_fp
 
-
           ELSE
+
+             State_Chm%AerMass%SLA(I,J,L)                                    &
+                 = KG_STRAT_AER(I,J,L,1)                                     &
+                 / AIRVOL(I,J,L)
+
+             State_Chm%AerMass%SPA(I,J,L)                                    &
+                = KG_STRAT_AER(I,J,L,2)                                      &
+                / AIRVOL(I,J,L)
 
              ! Tropospheric sulfate is zero in stratosphere
              State_Chm%AerMass%SO4_NH4_NIT(I,J,L) = 0.0_fp
-             State_Chm%AerMass%SO4(I,J,L) = 0.0_fp
-             State_Chm%AerMass%HMS(I,J,L) = 0.0_fp ! (jmm, 06/30/18)
-             State_Chm%AerMass%NH4(I,J,L) = 0.0_fp
-             State_Chm%AerMass%NIT(I,J,L) = 0.0_fp
-             State_Chm%AerMass%SLA(I,J,L) = KG_STRAT_AER(I,J,L,1) / AIRVOL(I,J,L)
-             State_Chm%AerMass%SPA(I,J,L) = KG_STRAT_AER(I,J,L,2) / AIRVOL(I,J,L)
+             State_Chm%AerMass%SO4(I,J,L)         = 0.0_fp
+             State_Chm%AerMass%HMS(I,J,L)         = 0.0_fp
+             State_Chm%AerMass%NH4(I,J,L)         = 0.0_fp
+             State_Chm%AerMass%NIT(I,J,L)         = 0.0_fp
           ENDIF
 
           ! Add error check for safe division (bmy, 4/7/15)
@@ -468,21 +462,25 @@ CONTAINS
              ! until later when these may be treated independently
              ! Only use HMS if it is defined (for fullchem sims)
              IF ( IS_HMS ) THEN
-                State_Chm%AerMass%FRAC_SNA(I,J,L,1) = ( ( Spc(id_SO4)%Conc(I,J,L) +         &
-                                        Spc(id_HMS)%Conc(I,J,L) )         &
-                                  /   AIRVOL(I,J,L)              )        &
-                                  / State_Chm%AerMass%SO4_NH4_NIT(I,J,L)
+                State_Chm%AerMass%FRAC_SNA(I,J,L,1)                          &
+                   = ( ( Spc(id_SO4)%Conc(I,J,L) +                           &
+                         Spc(id_HMS)%Conc(I,J,L)   )                         &
+                       / AIRVOL(I,J,L)             )                         &
+                   / State_Chm%AerMass%SO4_NH4_NIT(I,J,L)
+
              ELSE
-                State_Chm%AerMass%FRAC_SNA(I,J,L,1) = ( Spc(id_SO4)%Conc(I,J,L) / AIRVOL(I,J,L) )&
-                                    / State_Chm%AerMass%SO4_NH4_NIT(I,J,L)
+                State_Chm%AerMass%FRAC_SNA(I,J,L,1)                          &
+                   = ( Spc(id_SO4)%Conc(I,J,L) / AIRVOL(I,J,L) )             &
+                   / State_Chm%AerMass%SO4_NH4_NIT(I,J,L)
              ENDIF
 
+             State_Chm%AerMass%FRAC_SNA(I,J,L,2)                             &
+                = ( Spc(id_NIT)%Conc(I,J,L) / AIRVOL(I,J,L) )                &
+                / State_Chm%AerMass%SO4_NH4_NIT(I,J,L)
 
-             State_Chm%AerMass%FRAC_SNA(I,J,L,2) = ( Spc(id_NIT)%Conc(I,J,L) / AIRVOL(I,J,L) ) &
-                               / State_Chm%AerMass%SO4_NH4_NIT(I,J,L)
-
-             State_Chm%AerMass%FRAC_SNA(I,J,L,3) = ( Spc(id_NH4)%Conc(I,J,L) / AIRVOL(I,J,L) ) &
-                               / State_Chm%AerMass%SO4_NH4_NIT(I,J,L)
+             State_Chm%AerMass%FRAC_SNA(I,J,L,3)                             &
+                = ( Spc(id_NH4)%Conc(I,J,L) / AIRVOL(I,J,L) )                &
+                / State_Chm%AerMass%SO4_NH4_NIT(I,J,L)
 
           ELSE
 
@@ -503,40 +501,53 @@ CONTAINS
        ! Compute hydrophilic and hydrophobic BC and OC in [kg/m3]
        ! Also add online 2ndary organics if necessary
        !==============================================================
-       IF ( LCARB ) THEN
+       IF ( Input_Opt%LCARB ) THEN
 
           ! Hydrophilic BC [kg/m3]
-          State_Chm%AerMass%BCPI(I,J,L) = Spc(id_BCPI)%Conc(I,J,L) / AIRVOL(I,J,L)
+          State_Chm%AerMass%BCPI(I,J,L)                                      &
+             = Spc(id_BCPI)%Conc(I,J,L)                                      &
+             / AIRVOL(I,J,L)
 
           ! Hydrophobic BC [kg/m3]
-          State_Chm%AerMass%BCPO(I,J,L) = Spc(id_BCPO)%Conc(I,J,L) / AIRVOL(I,J,L)
+          State_Chm%AerMass%BCPO(I,J,L)                                      &
+             = Spc(id_BCPO)%Conc(I,J,L)                                      &
+             / AIRVOL(I,J,L)
 
           ! Hydrophobic OC [kg/m3]
           ! Based on censensus from Aerosol WG, OM/OC ratio  is
           ! 1.4 for POA1/2 in ComplexSOA_SVPOA and OCPO in SimpleSOA
           ! 2.1 for OPOA1/2 in ComplexSOA_SVPOA and OCPI in SimpleSOA
           IF ( IS_POA ) THEN
-             State_Chm%AerMass%OCPO(I,J,L) = ( Spc(id_POA1)%Conc(I,J,L)     &
-                             + Spc(id_POA2)%Conc(I,J,L) ) &
-                           * State_Chm%AerMass%OCFPOA(I,J) / AIRVOL(I,J,L)
+             State_Chm%AerMass%OCPO(I,J,L)                                   &
+                = ( Spc(id_POA1)%Conc(I,J,L) + Spc(id_POA2)%Conc(I,J,L) )    &
+                * State_Chm%AerMass%OCFPOA(I,J)                              &
+                / AIRVOL(I,J,L)
           ELSE IF ( IS_OCPO ) THEN
-             State_Chm%AerMass%OCPO(I,J,L) = Spc(id_OCPO)%Conc(I,J,L) &
-                           * State_chm%AerMass%OCFPOA(I,J) / AIRVOL(I,J,L)
+             State_Chm%AerMass%OCPO(I,J,L)                                   &
+                = Spc(id_OCPO)%Conc(I,J,L)                                   &
+                * State_Chm%AerMass%OCFPOA(I,J)                              &
+                / AIRVOL(I,J,L)
           ENDIF
 
           ! Hydrophilic OC [kg/m3]
           IF ( IS_OCPI ) THEN
-             State_Chm%AerMass%OCPI(I,J,L) = Spc(id_OCPI)%Conc(I,J,L) &
-                           * State_chm%AerMass%OCFOPOA(I,J) / AIRVOL(I,J,L)
+             State_Chm%AerMass%OCPI(I,J,L)                                   &
+                = Spc(id_OCPI)%Conc(I,J,L)                                   &
+                * State_Chm%AerMass%OCFOPOA(I,J)                             &
+                / AIRVOL(I,J,L)
           ENDIF
 
           ! Now avoid division by zero (bmy, 4/20/04)
-          State_Chm%AerMass%BCPI(I,J,L)    = MAX( State_Chm%AerMass%BCPI(I,J,L), 1e-35_fp )
-          State_Chm%AerMass%OCPI(I,J,L)    = MAX( State_Chm%AerMass%OCPI(I,J,L), 1e-35_fp )
-          State_Chm%AerMass%BCPO(I,J,L)    = MAX( State_Chm%AerMass%BCPO(I,J,L), 1e-35_fp )
-          State_Chm%AerMass%OCPO(I,J,L)    = MAX( State_Chm%AerMass%OCPO(I,J,L), 1e-35_fp )
+          State_Chm%AerMass%BCPI(I,J,L)                                      &
+             = MAX( State_Chm%AerMass%BCPI(I,J,L), 1e-35_fp )
+          State_Chm%AerMass%OCPI(I,J,L)                                      &
+             = MAX( State_Chm%AerMass%OCPI(I,J,L), 1e-35_fp )
+          State_Chm%AerMass%BCPO(I,J,L)                                      &
+             = MAX( State_Chm%AerMass%BCPO(I,J,L), 1e-35_fp )
+          State_Chm%AerMass%OCPO(I,J,L)                                      &
+             = MAX( State_Chm%AerMass%OCPO(I,J,L), 1e-35_fp )
 
-       ENDIF ! LCARB
+       ENDIF ! Input_Opt%LCARB
 
        !===========================================================
        ! M I N E R A L   D U S T   A E R O S O L S
@@ -567,7 +578,7 @@ CONTAINS
        !-----------------------------------------------------------
        ! TOMAS simulations only
        !-----------------------------------------------------------
-       IF ( LDUST ) THEN
+       IF ( Input_Opt%LDUST ) THEN
 
           ! Zero SOILDUST
           SOILDUST(I,J,L,:) = 0.e0_fp
@@ -583,38 +594,38 @@ CONTAINS
 
              ! Bin #1
              IF ( REFF < 0.2e-6_fp ) THEN
-                SOILDUST(I,J,L,1) = SOILDUST(I,J,L,1) &
-                                    + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
+                SOILDUST(I,J,L,1) = SOILDUST(I,J,L,1)                        &
+                                  + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
 
              ! Bin #2
              ELSE IF ( REFF < 0.325e-6_fp ) THEN
-                SOILDUST(I,J,L,2) = SOILDUST(I,J,L,2) &
-                                    + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
+                SOILDUST(I,J,L,2) = SOILDUST(I,J,L,2)                        &
+                                  + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
 
              ! Bin #3
              ELSE IF ( REFF < 0.6e-6_fp ) THEN
-                SOILDUST(I,J,L,3) = SOILDUST(I,J,L,3) &
-                                    + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
+                SOILDUST(I,J,L,3) = SOILDUST(I,J,L,3)                        &
+                                  + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
 
              ! Bin #4
              ELSE IF ( REFF < 1.15e-6_fp ) THEN
-                SOILDUST(I,J,L,4) = SOILDUST(I,J,L,4) &
-                                    + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
+                SOILDUST(I,J,L,4) = SOILDUST(I,J,L,4)                        &
+                                  + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
 
              ! Bin #5
              ELSE IF ( REFF < 2.0e-6_fp ) THEN
-                SOILDUST(I,J,L,5) = SOILDUST(I,J,L,5) &
-                                    + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
+                SOILDUST(I,J,L,5) = SOILDUST(I,J,L,5)                        &
+                                  + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
 
              ! Bin #6
              ELSE IF ( REFF < 3.25e-6_fp ) THEN
-                SOILDUST(I,J,L,6) = SOILDUST(I,J,L,6) &
-                                    + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
+                SOILDUST(I,J,L,6) = SOILDUST(I,J,L,6)                        &
+                                   + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
 
              ! Bin #7
              ELSE
-                SOILDUST(I,J,L,7) = SOILDUST(I,J,L,7) &
-                                    + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
+                SOILDUST(I,J,L,7) = SOILDUST(I,J,L,7)                        &
+                                  + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
 
              ENDIF
           ENDDO
@@ -625,7 +636,7 @@ CONTAINS
        !-----------------------------------------------------------
        ! Preserve original code for non-TOMAS simulations
        !-----------------------------------------------------------
-       IF ( LDUST ) THEN
+       IF ( Input_Opt%LDUST ) THEN
           SOILDUST(I,J,L,1) = Spc(id_DSTbin1)%Conc(I,J,L) / AIRVOL(I,J,L)
           SOILDUST(I,J,L,2) = Spc(id_DSTbin2)%Conc(I,J,L) / AIRVOL(I,J,L)
           SOILDUST(I,J,L,3) = Spc(id_DSTbin3)%Conc(I,J,L) / AIRVOL(I,J,L)
@@ -642,22 +653,31 @@ CONTAINS
        !
        ! Compute accumulation & coarse mode concentration [kg/m3]
        !===========================================================
-       IF ( LSSALT ) THEN
+       IF ( Input_Opt%LSSALT ) THEN
 
           ! Accumulation mode seasalt aerosol [kg/m3]
-          State_Chm%AerMass%SALA(I,J,L) = Spc(id_SALA)%Conc(I,J,L) / AIRVOL(I,J,L)
+          State_Chm%AerMass%SALA(I,J,L)                                      &
+             = Spc(id_SALA)%Conc(I,J,L)                                      &
+             / AIRVOL(I,J,L)
 
           ! Coarse mode seasalt aerosol [kg/m3]
-          State_Chm%AerMass%SALC(I,J,L) = Spc(id_SALC)%Conc(I,J,L) / AIRVOL(I,J,L)
+          State_Chm%AerMass%SALC(I,J,L)                                      &
+             = Spc(id_SALC)%Conc(I,J,L)                                      &
+             / AIRVOL(I,J,L)
 
           ! Fine mode Cl-/sulfate interal mixed [kg/m3]
-          State_Chm%AerMass%ACL(I,J,L) = ( Spc(id_SALACL)%Conc(I,J,L) + &
-                         Spc(id_SALA)%Conc(I,J,L)*0.45e0_fp)/AIRVOL(I,J,L)
+          State_Chm%AerMass%ACL(I,J,L)                                       &
+             = ( Spc(id_SALACL)%Conc(I,J,L) +                                &
+                 Spc(id_SALA)%Conc(I,J,L)   * 0.45e0_fp )                    &
+             / AIRVOL(I,J,L)
 
           ! Avoid division by zero
-          State_Chm%AerMass%SALA(I,J,L) = MAX( State_Chm%AerMass%SALA(I,J,L), 1e-35_fp )
-          State_Chm%AerMass%SALC(I,J,L) = MAX( State_Chm%AerMass%SALC(I,J,L), 1e-35_fp )
-          State_Chm%AerMass%ACL(I,J,L) = MAX( State_Chm%AerMass%ACL(I,J,L), 1e-35_fp )
+          State_Chm%AerMass%SALA(I,J,L)                                      &
+             = MAX( State_Chm%AerMass%SALA(I,J,L), 1e-35_fp )
+          State_Chm%AerMass%SALC(I,J,L)                                      &
+             = MAX( State_Chm%AerMass%SALC(I,J,L), 1e-35_fp )
+          State_Chm%AerMass%ACL(I,J,L)                                       &
+             = MAX( State_Chm%AerMass%ACL(I,J,L), 1e-35_fp )
 
        ENDIF
 
@@ -673,7 +693,9 @@ CONTAINS
        IF ( Is_SimpleSOA ) THEN
 
           ! Simple SOA [kg/m3]
-          State_Chm%AerMass%SOAS(I,J,L) = Spc(id_SOAS)%Conc(I,J,L) / AIRVOL(I,J,L)
+          State_Chm%AerMass%SOAS(I,J,L)                                      &
+             = Spc(id_SOAS)%Conc(I,J,L)                                      &
+             / AIRVOL(I,J,L)
 
        ENDIF
 
@@ -684,27 +706,31 @@ CONTAINS
 
           ! TSOA (terpene SOA) [kg/m3]
           IF ( IS_TSOA ) THEN
-             State_Chm%AerMass%TSOA(I,J,L) = ( Spc(id_TSOA1)%Conc(I,J,L)    &
-                           + Spc(id_TSOA2)%Conc(I,J,L)    &
-                           + Spc(id_TSOA3)%Conc(I,J,L)    &
-                           + Spc(id_TSOA0)%Conc(I,J,L) )  &
-                           / AIRVOL(I,J,L)
+             State_Chm%AerMass%TSOA(I,J,L)                                   &
+                = ( Spc(id_TSOA1)%Conc(I,J,L) +                              &
+                    Spc(id_TSOA2)%Conc(I,J,L) +                              &
+                    Spc(id_TSOA3)%Conc(I,J,L) +                              &
+                    Spc(id_TSOA0)%Conc(I,J,L)   )                            &
+                / AIRVOL(I,J,L)
           ENDIF
 
           ! ASOA (benz, tolu, xyle, + NAP/IVOC SOA) [kg/m3]
           IF ( IS_ASOA ) THEN
-             State_Chm%AerMass%ASOA(I,J,L) = ( Spc(id_ASOAN)%Conc(I,J,L)   &
-                           + Spc(id_ASOA1)%Conc(I,J,L)   &
-                           + Spc(id_ASOA2)%Conc(I,J,L)   &
-                           + Spc(id_ASOA3)%Conc(I,J,L) ) &
-                           / AIRVOL(I,J,L)
+             State_Chm%AerMass%ASOA(I,J,L)                                   &
+                = ( Spc(id_ASOAN)%Conc(I,J,L) +                              &
+                    Spc(id_ASOA1)%Conc(I,J,L) +                              &
+                    Spc(id_ASOA2)%Conc(I,J,L) +                              &
+                    Spc(id_ASOA3)%Conc(I,J,L)   )                            &
+                / AIRVOL(I,J,L)
           ENDIF
 
           ! OPOA [kg/m3]
           IF ( IS_OPOA ) THEN
-             State_Chm%AerMass%OPOA(I,J,L) = ( Spc(id_OPOA1)%Conc(I,J,L)    &
-                           + Spc(id_OPOA2)%Conc(I,J,L) )  &
-                           * State_chm%AerMass%OCFOPOA(I,J) / AIRVOL(I,J,L)
+             State_Chm%AerMass%OPOA(I,J,L)                                   &
+                = ( Spc(id_OPOA1)%Conc(I,J,L) +                              &
+                    Spc(id_OPOA2)%Conc(I,J,L)   )                            &
+                * State_Chm%AerMass%OCFOPOA(I,J)                             &
+                / AIRVOL(I,J,L)
           ENDIF
        ENDIF
 
@@ -714,13 +740,17 @@ CONTAINS
 
        ! Glyoxal
        IF ( id_SOAGX > 0 ) THEN
-          State_Chm%AerMass%ISOAAQ(I,J,L) = Spc(id_SOAGX)%Conc(I,J,L) / AIRVOL(I,J,L)
+          State_Chm%AerMass%ISOAAQ(I,J,L)                                    &
+             = Spc(id_SOAGX)%Conc(I,J,L)                                     &
+             / AIRVOL(I,J,L)
        ENDIF
 
        ! IEPOX
        IF ( id_SOAIE > 0 ) THEN
-          State_Chm%AerMass%ISOAAQ(I,J,L) = State_Chm%AerMass%ISOAAQ(I,J,L) &
-                          + Spc(id_SOAIE)%Conc(I,J,L) / AIRVOL(I,J,L)
+          State_Chm%AerMass%ISOAAQ(I,J,L)                                    &
+             = State_Chm%AerMass%ISOAAQ(I,J,L)                               &
+             + Spc(id_SOAIE)%Conc(I,J,L)                                     &
+             / AIRVOL(I,J,L)
        ENDIF
 
        !-----------------------------------------------------------------------
@@ -728,17 +758,14 @@ CONTAINS
        ! lost mass. As noted in Fisher et al. (2016, ACP), this is a source of
        ! uncertainty and would benefit from an update when more information
        ! about this process becomes available. (eam, jaf, mps, 3/5/18)
-       !! SOA from alkyl nitrates (some contribution
-       !! from non-isoprene sources)
-       !IF ( id_INDIOL > 0 ) THEN
-       !   State_Chm%AerMass%ISOAAQ(I,J,L) = State_Chm%AerMass%ISOAAQ(I,J,L) + Spc(id_INDIOL)%Conc(I,J,L) / AIRVOL(I,J,L)
-       !ENDIF
        !-----------------------------------------------------------------------
 
        ! SOA from ISOPOOH oxidation product
        IF ( id_LVOCOA > 0 ) THEN
-          State_Chm%AerMass%ISOAAQ(I,J,L) = State_Chm%AerMass%ISOAAQ(I,J,L) &
-                          + Spc(id_LVOCOA)%Conc(I,J,L) / AIRVOL(I,J,L)
+          State_Chm%AerMass%ISOAAQ(I,J,L)                                    &
+             = State_Chm%AerMass%ISOAAQ(I,J,L)                               &
+             + Spc(id_LVOCOA)%Conc(I,J,L)                                    &
+             / AIRVOL(I,J,L)
        ENDIF
 
        !-------------------------------------------------------
@@ -766,22 +793,27 @@ CONTAINS
 
        ! Use simple SOA by default over complex SOA in calculations
        IF ( Is_SimpleSOA ) THEN
-          State_Chm%AerMass%OCPISOA(I,J,L) = State_Chm%AerMass%OCPI(I,J,L) + &
-                                             State_Chm%AerMass%SOAS(I,J,L)
 
-       ELSEIF ( Is_ComplexSOA ) THEN
+          State_Chm%AerMass%OCPISOA(I,J,L)                                   &
+             = State_Chm%AerMass%OCPI(I,J,L)                                 &
+             + State_Chm%AerMass%SOAS(I,J,L)
 
-          State_Chm%AerMass%OCPISOA(I,J,L) = State_Chm%AerMass%TSOA(I,J,L) + &
-                                             State_Chm%AerMass%ASOA(I,J,L)
+       ELSE IF ( Is_ComplexSOA ) THEN
+
+          State_Chm%AerMass%OCPISOA(I,J,L)                                   &
+             = State_Chm%AerMass%TSOA(I,J,L)                                 &
+             + State_Chm%AerMass%ASOA(I,J,L)
 
           IF ( IS_OCPI ) THEN  ! hotp 7/28/10
-             State_Chm%AerMass%OCPISOA(I,J,L) = State_Chm%AerMass%OCPISOA(I,J,L) + &
-                                                State_Chm%AerMass%OCPI(I,J,L)
+             State_Chm%AerMass%OCPISOA(I,J,L)                                &
+                = State_Chm%AerMass%OCPISOA(I,J,L)                           &
+                + State_Chm%AerMass%OCPI(I,J,L)
           ENDIF
 
           IF ( IS_OPOA ) THEN ! hotp 7/28/10
-             State_Chm%AerMass%OCPISOA(I,J,L) = State_Chm%AerMass%OCPISOA(I,J,L) + &
-                                                State_Chm%AerMass%OPOA(I,J,L)
+             State_Chm%AerMass%OCPISOA(I,J,L)                                &
+                = State_Chm%AerMass%OCPISOA(I,J,L)                           &
+                + State_Chm%AerMass%OPOA(I,J,L)
           ENDIF
 
           ! Add mechanistic isoprene OA (eam, 08/2015)
@@ -789,18 +821,24 @@ CONTAINS
           ! benchmark OCPISOA follows simpleSOA and
           ! should exculde ISOAAQ to avoid double-counting
           ! (yuanjianz, 8 Jun 2024)
-          State_Chm%AerMass%OCPISOA(I,J,L) = State_Chm%AerMass%OCPISOA(I,J,L) + State_Chm%AerMass%ISOAAQ(I,J,L)
+          State_Chm%AerMass%OCPISOA(I,J,L)                                   &
+             = State_Chm%AerMass%OCPISOA(I,J,L)                              &
+             + State_Chm%AerMass%ISOAAQ(I,J,L)
 
        ENDIF
 
        ! Now avoid division by zero (bmy, 4/20/04)
-       State_Chm%AerMass%OCPISOA(I,J,L) = MAX( State_Chm%AerMass%OCPISOA(I,J,L), 1e-35_fp )
+       State_Chm%AerMass%OCPISOA(I,J,L)                                      &
+          = MAX( State_Chm%AerMass%OCPISOA(I,J,L), 1e-35_fp )
 
        !===========================================================
        ! SOAGX [kg/m3]
        !===========================================================
        IF ( IS_SOAGX ) THEN
-          State_Chm%AerMass%SOAGX(I,J,L) = Spc(id_SOAGX)%Conc(I,J,L) * OCFG / AIRVOL(I,J,L)
+          State_Chm%AerMass%SOAGX(I,J,L)                                     &
+             = Spc(id_SOAGX)%Conc(I,J,L)                                     &
+             * OCFG                                                          &
+             / AIRVOL(I,J,L)
        ENDIF
 
        !=====================================================================
@@ -905,126 +943,136 @@ CONTAINS
           ( P_SFC_STP / PMID(I,J,L) )                         *              &
           ( T(I,J,L)  / T_298_K     )
 
-      !===========================================================
-      ! PDER [um] ! (hzhu, 04/05/2024)
-      ! Parameterized dry effective radius for SNA and OM
-      !===========================================================
-      IF ( State_Chm%AerMass%SO4_NH4_NIT(I,J,L) > 0e+0_fp ) THEN
-         ! dry SNA and OM mass, in unit of ug/m3
-         State_Chm%AerMass%SNAOM(I,J,L) = ( State_Chm%AerMass%SO4_NH4_NIT(I,J,L) + &
-                                            State_Chm%AerMass%OCPO(I,J,L) + &
-                                            State_Chm%AerMass%OCPISOA(I,J,L) ) * 1.0e+9_fp
 
-         ! ratio between OM and SNA, unitless
-         State_Chm%AerMass%R_OMSNA(I,J,L) = ( State_Chm%AerMass%OCPO(I,J,L) + &
-                                              State_Chm%AerMass%OCPISOA(I,J,L) ) / &
-                                              State_Chm%AerMass%SO4_NH4_NIT(I,J,L)
+       !=====================================================================
+       ! PDER [um]: parameterized dry effective radius for SNA and OM
+       ! (hzhu, 04/05/2024)
+       !=====================================================================
+       IF ( State_Chm%AerMass%SO4_NH4_NIT(I,J,L) > 0.0_fp ) THEN
 
-         ! Parameterized dry effective radius, in unit of um
-         State_Chm%AerMass%PDER(I,J,L) = (exp( 4.36_fp + 0.20_fp*log(State_Chm%AerMass%SNAOM(I,J,L)) + 0.065_fp*log(State_Chm%AerMass%R_OMSNA(I,J,L)) ) *0.001_fp )/0.9_fp ;  
-         
-         IF (State_Chm%AerMass%PDER(I,J,L) == 0.0_fp) THEN
-            State_Chm%AerMass%PDER(I,J,L) = 0.005_fp ! give it a small value to avoid divided by 0
-         ENDIF
+          ! Dry SNA and OM mass [ug/m3]
+          State_Chm%AerMass%SNAOM(I,J,L)                                     &
+             = ( State_Chm%AerMass%SO4_NH4_NIT(I,J,L) +                      &
+                 State_Chm%AerMass%OCPO(I,J,L)        +                      &
+                 State_Chm%AerMass%OCPISOA(I,J,L)       )                    &
+             * 1.0e+9_fp
 
-      ELSE
-         State_Chm%AerMass%SNAOM(I,J,L) = 0.0_fp;
-         State_Chm%AerMass%R_OMSNA(I,J,L) = 0.0_fp;
-         State_Chm%AerMass%PDER(I,J,L) = 0.005_fp;
-         
-      ENDIF
-      !===========================================================
+          ! Ratio of OM to SNA [unitless]
+          State_Chm%AerMass%R_OMSNA(I,J,L)                                   &
+             = ( State_Chm%AerMass%OCPO(I,J,L)    +                          &
+                 State_Chm%AerMass%OCPISOA(I,J,L)   )                        &
+             / State_Chm%AerMass%SO4_NH4_NIT(I,J,L)
 
+          ! Parameterized dry effective radius [um]
+          State_Chm%AerMass%PDER(I,J,L)                                      &
+             = ( EXP( 4.36_fp                                                &
+                    + 0.20_fp  * LOG( State_Chm%AerMass%SNAOM(I,J,L)   )     &
+                    + 0.065_fp * LOG( State_Chm%AerMass%R_OMSNA(I,J,L) ) )   &
+                    * 0.001_fp                                           )   &
+             / 0.9_fp
+
+          ! Give PDER a small value to avoid division by zero
+          IF ( State_Chm%AerMass%PDER(I,J,L) == 0.0_fp ) THEN
+             State_Chm%AerMass%PDER(I,J,L) = 0.005_fp
+          ENDIF
+
+       ELSE
+
+          State_Chm%AerMass%SNAOM(I,J,L)   = 0.0_fp
+          State_Chm%AerMass%R_OMSNA(I,J,L) = 0.0_fp
+          State_Chm%AerMass%PDER(I,J,L)    = 0.005_fp
+
+       ENDIF
 
 #ifdef MODEL_GEOS
        ! PM2.5 sulfates
        IF ( State_Diag%Archive_PM25su ) THEN
           State_Diag%PM25su(I,J,L)                                           &
-               = ( State_Chm%AerMass%SO4(I,J,L)    * SIA_GROWTH  )           &
-               * ( P_SFC_STP                       / PMID(I,J,L) )           &
-               * ( T(I,J,L)                        / T_298_K     )           &
-               * 1.0e+9_fp
+             = ( State_Chm%AerMass%SO4(I,J,L)    * SIA_GROWTH    )           &
+             * ( P_SFC_STP                       / PMID(I,J,L)   )           &
+             * ( T(I,J,L)                        / T_298_K       )           &
+             * 1.0e+9_fp
        ENDIF
 
        ! PM2.5 nitrates
        IF ( State_Diag%Archive_PM25ni ) THEN
           State_Diag%PM25ni(I,J,L)                                           &
-               = ( State_Chm%AerMass%NH4(I,J,L)    * SIA_GROWTH              &
-               +   State_Chm%AerMass%NIT(I,J,L)    * SIA_GROWTH  )           &
-               * ( P_SFC_STP                       / PMID(I,J,L) )           &
-               * ( T(I,J,L)                        / T_298_K     )           &
-               * 1.0e+9_fp
+             = ( State_Chm%AerMass%NH4(I,J,L)    * SIA_GROWTH  +             &
+                 State_Chm%AerMass%NIT(I,J,L)    * SIA_GROWTH    )           &
+             * ( P_SFC_STP                       / PMID(I,J,L)   )           &
+             * ( T(I,J,L)                        / T_298_K       )           &
+             * 1.0e+9_fp
        ENDIF
 
        ! PM2.5 BC
        IF ( State_Diag%Archive_PM25bc  ) THEN
           State_Diag%PM25bc(I,J,L)                                           &
-               = ( State_Chm%AerMass%BCPI(I,J,L)                             &
-               +  State_Chm%AerMass%BCPO(I,J,L)                  )           &
-               * ( P_SFC_STP                       / PMID(I,J,L) )           &
-               * ( T(I,J,L)                        / T_298_K     )           &
-               * 1.0e+9_fp
+             = ( State_Chm%AerMass%BCPI(I,J,L)   +                           &
+                 State_Chm%AerMass%BCPO(I,J,L)                   )           &
+             * ( P_SFC_STP                       / PMID(I,J,L)   )           &
+             * ( T(I,J,L)                        / T_298_K       )           &
+             * 1.0e+9_fp
        ENDIF
 
        ! PM2.5 OC
        IF ( State_Diag%Archive_PM25oc  ) THEN
           State_Diag%PM25oc(I,J,L)                                           &
-               = ( State_Chm%AerMass%OCPO(I,J,L)                             &
-               +   State_Chm%AerMass%OCPI(I,J,L)   * ORG_GROWTH  )           &
-               * ( P_SFC_STD                       / PMID(I,J,L) )           &
-               * ( T(I,J,L)                        / T_298_K     )           &
-               * 1.0e+9_fp
+             = ( State_Chm%AerMass%OCPO(I,J,L)   +                           &
+                 State_Chm%AerMass%OCPI(I,J,L)   * ORG_GROWTH    )           &
+             * ( P_SFC_STD                       / PMID(I,J,L)   )           &
+             * ( T(I,J,L)                        / T_298_K       )           &
+             * 1.0e+9_fp
        ENDIF
 
        ! PM2.5 dust
        IF ( State_Diag%Archive_PM25du  ) THEN
           State_Diag%PM25du(I,J,L)                                           &
-               = ( SOILDUST(I,J,L,1)                                         &
-               +   SOILDUST(I,J,L,2)                                         &
-               +   SOILDUST(I,J,L,3)                                         &
-               +   SOILDUST(I,J,L,4)               * 0.546       )           & 
-               * ( P_SFC_STD                       / PMID(I,J,L) )           &
-               * ( T(I,J,L)                        / T_298_K     )           &
-              * 1.0e+9_fp
+             = ( SOILDUST(I,J,L,1)               +                           &
+                 SOILDUST(I,J,L,2)               +                           &
+                 SOILDUST(I,J,L,3)               +                           &
+                 SOILDUST(I,J,L,4)               * 0.546         )           &
+             * ( P_SFC_STD                       / PMID(I,J,L)   )           &
+             * ( T(I,J,L)                        / T_298_K       )           &
+             * 1.0e+9_fp
        ENDIF
 
        ! PM2.5 sea salt
        IF ( State_Diag%Archive_PM25ss  ) THEN
           State_Diag%PM25ss(I,J,L)                                           &
-               = ( State_Chm%AerMass%SALA(I,J,L)   * SSA_GROWTH  )           &
-               * ( P_SFC_STD                       / PMID(I,J,L) )           &
-               * ( T(I,J,L)                        / T_298_K     )           &
-               * 1.0e+9_fp
+             = ( State_Chm%AerMass%SALA(I,J,L)   * SSA_GROWTH    )           &
+             * ( P_SFC_STD                       / PMID(I,J,L)   )           &
+             * ( T(I,J,L)                        / T_298_K       )           &
+             * 1.0e+9_fp
        ENDIF
 
        ! PM2.5 SOA
        IF ( State_Diag%Archive_PM25soa ) THEN
           State_Diag%PM25soa(I,J,L) &
-               = ( State_Chm%AerMass%TSOA(I,J,L)   * ORG_GROWTH              &
-               +   State_Chm%AerMass%ASOA(I,J,L)   * ORG_GROWTH              &
-               +   State_Chm%AerMass%SOAS(I,J,L)   * ORG_GROWTH              &
-               +   State_Chm%AerMass%ISOAAQ(I,J,L) * ORG_GROWTH  )           &
-               * ( P_SFC_STD                       / PMID(I,J,L) )           &
-               * ( T(I,J,L)                        / T_298_K     )           &
-               * 1.0e+9_fp
+             = ( State_Chm%AerMass%TSOA(I,J,L)   * ORG_GROWTH  +             &
+                 State_Chm%AerMass%ASOA(I,J,L)   * ORG_GROWTH  +             &
+                 State_Chm%AerMass%SOAS(I,J,L)   * ORG_GROWTH  +             &
+                 State_Chm%AerMass%ISOAAQ(I,J,L) * ORG_GROWTH    )           &
+             * ( P_SFC_STD                       / PMID(I,J,L)   )           &
+             * ( T(I,J,L)                        / T_298_K       )           &
+             * 1.0e+9_fp
        ENDIF
 
        ! PM2.5 nitrate 
        IF ( State_Diag%Archive_PM25nit ) THEN
           State_Diag%PM25nit(I,J,L)                                          &
-               = ( State_Chm%AerMass%NIT(I,J,L)    * SIA_GROWTH   )          &
-               * ( P_SFC_STD                       / PMID(I,J,L)  )          &
-               * ( T(I,J,L)                        / T_298_K      )          &
-               * 1.0e+9_fp
+             = ( State_Chm%AerMass%NIT(I,J,L)    * SIA_GROWTH    )           &
+             * ( P_SFC_STD                       / PMID(I,J,L)   )           &
+             * ( T(I,J,L)                        / T_298_K       )           &
+             * 1.0e+9_fp
        ENDIF
 
        ! PM2.5 ammonium 
        IF ( State_Diag%Archive_PM25nh4 ) THEN
           State_Diag%PM25nh4(I,J,L)                                          &
-               = ( State_Chm%AerMass%NH4(I,J,L)    * SIA_GROWTH  )           &
-               * ( P_SFC_STD                       / PMID(I,J,L) )           &
-               * ( T(I,J,L)                        / T_298_K     )           &
-               * 1.0e+9_fp
+             = ( State_Chm%AerMass%NH4(I,J,L)    * SIA_GROWTH    )           &
+             * ( P_SFC_STD                       / PMID(I,J,L)   )           &
+             * ( T(I,J,L)                        / T_298_K       )           &
+             * 1.0e+9_fp
        ENDIF
 #endif
 
@@ -1049,8 +1097,8 @@ CONTAINS
          RC         = RC                                                    )
 
     IF ( RC /= GC_SUCCESS ) THEN
-       CALL GC_Error('Unit conversion error', RC, &
-                     'End of AEROSOL_CONC in aerosol_mod.F90')
+       errMsg = 'Error encountered in "Convert_Spc_Units" (from kg)'
+       CALL GC_Error( errMsg, Rc, thisLoc )
        RETURN
     ENDIF
 
@@ -1060,12 +1108,13 @@ CONTAINS
     ENDIF
 
     ! Free pointers
-    Spc      => NULL()
-    REAA     => NULL()
-    AIRVOL   => NULL()
-    PMID     => NULL()
-    T        => NULL()
-    SOILDUST => NULL()
+    AIRVOL       => NULL()
+    KG_STRAT_AER => NULL()
+    PMID         => NULL()
+    REAA         => NULL()
+    Spc          => NULL()
+    SOILDUST     => NULL()
+    T            => NULL()
 
   END SUBROUTINE AEROSOL_CONC
 !EOC
@@ -1092,19 +1141,14 @@ CONTAINS
 !
     USE CMN_SIZE_Mod,   ONLY : NAER, NRH, NDUST, NRHAER, NSTRATAER
     USE ErrCode_Mod
-    USE ERROR_MOD,      ONLY : ERROR_STOP, Safe_Div
+    USE ERROR_MOD,      ONLY : Safe_Div
     USE Input_Opt_Mod,  ONLY : OptInput
     USE PhysConstants,  ONLY : CONSVAP
     USE State_Chm_Mod,  ONLY : ChmState
     USE State_Diag_Mod, ONLY : DgnState
     USE State_Grid_Mod, ONLY : GrdState
     USE State_Met_Mod,  ONLY : MetState
-    USE TIME_MOD,       ONLY : ITS_A_NEW_MONTH
-    USE TIME_MOD,       ONLY : SYSTEM_TIMESTAMP
     USE UCX_MOD,        ONLY : GET_STRAT_OPT
-    USE Species_Mod,    ONLY : Species
-
-    IMPLICIT NONE
 !
 ! !INPUT PARAMETERS:
 !
@@ -1138,21 +1182,12 @@ CONTAINS
 !
 ! !LOCAL VARIABLES:
 !
-    LOGICAL             :: FIRST = .TRUE.
+    LOGICAL, SAVE       :: FIRST = .TRUE.
     LOGICAL             :: LINTERP
-    CHARACTER(LEN=16)   :: STAMP
-    INTEGER             :: I, J, L, N, R, IRH, W, IRHN, NA, SpcID, g
-    INTEGER             :: AA, IWV, IIWV, NWVS, IR, NRT, S
-    REAL*4              :: TEMP( State_Grid%NX,State_Grid%NY,State_Grid%NZ)
-    REAL(fp)            :: TEMP2(State_Grid%NX,State_Grid%NY,State_Grid%NZ)
+    INTEGER             :: I, J, L, N, R, IRH, W, NA, g
+    INTEGER             :: IWV, IIWV, NWVS, IR, NRT, S
     REAL(fp)            :: MSDENS(NAER), DRYAREA, VDRY, VH2O
-    REAL(f8)            :: XTAU
     REAL*8              :: BCSCAT_AE  !(xnw, 8/24/15)
-
-    ! Variables for speed diagnostics
-    INTEGER             :: ITIMEVALS(8)
-    REAL*8              :: OLDSECS, NEWSECS
-    REAL*8              :: OLDSECST, NEWSECST
 
     ! Effective radius at RH bins read in from "FJX_spec.dat"
     REAL(fp)            :: RW(NRH)
@@ -1169,7 +1204,6 @@ CONTAINS
     REAL(fp)            :: QW0
     REAL(fp)            :: SSW0
     REAL(fp)            :: ASYW0
-    REAL(fp)            :: DENOM,NUMER
 
     ! Used to interpolate between sizes
     REAL(fp)            :: FRAC
@@ -1207,15 +1241,6 @@ CONTAINS
     ! Aqueous aerosol volume (cm3/cm3):
     REAL(fp)            :: TAERVOL
 
-    ! Local variables for quantities from Input_Opt
-    LOGICAL             :: LCARB
-    LOGICAL             :: LSSALT
-    LOGICAL             :: LSULF
-    LOGICAL             :: LSTRATOD
-    LOGICAL             :: LRAD
-    LOGICAL             :: LBCAE  ! (xnw, 8/24/15)
-    REAL(fp)            :: GF_RH
-    REAL(fp)            :: BCAE_1, BCAE_2
 
     ! Pointers to State_Chm%Phot
     INTEGER,  POINTER   :: IWVREQUIRED(:)
@@ -1251,32 +1276,14 @@ CONTAINS
     LOGICAL                :: IsWL3
     LOGICAL                :: IsSLA
     LOGICAL                :: IsPSC
-    CHARACTER(LEN=255)     :: ErrMsg
-    TYPE(Species), POINTER :: SpcInfo
 
     !=================================================================
     ! RDAER begins here!
     !=================================================================
 
-    ! speed diagnostic
-    !CALL DATE_AND_TIME( VALUES=ITIMEVALS )
-    !OLDSECS=real(ITIMEVALS(5))*3600.0+real(ITIMEVALS(6))*60.0+ &
-    !        real(ITIMEVALS(7))+real(ITIMEVALS(8))/1000.0
-
+    ! Initialize
     ! Assume success
-    RC                   = GC_SUCCESS
-
-    ! Copy fields from INPUT_OPT to local variables for use below
-    LCARB                = Input_Opt%LCARB
-    LSSALT               = Input_Opt%LSSALT
-    LSULF                = Input_Opt%LSULF
-    LSTRATOD             = Input_Opt%LSTRATOD
-    LRAD                 = Input_Opt%LRAD
-    LBCAE                = Input_Opt%LBCAE !(xnw, 8/24/15)
-    BCAE_1               = Input_Opt%BCAE_1
-    BCAE_2               = Input_Opt%BCAE_2
-
-    ! Initialize pointers
+    RC          =  GC_SUCCESS
     IWVREQUIRED => State_Chm%Phot%IWVREQUIRED ! WL indexes for interpolation
     IWVSELECT   => State_Chm%Phot%IWVSELECT   ! Indexes of requested WLs
     IRHARR      => State_Chm%Phot%IRHARR      ! Relative humidity indexes
@@ -1294,27 +1301,27 @@ CONTAINS
     RTSSAER     => State_Chm%Phot%RTSSAER
     RTASYMAER   => State_Chm%Phot%RTASYMAER
 #endif
-    BXHEIGHT    => State_Met%BXHEIGHT    ! Grid box height [m]
-    ERADIUS     => State_Chm%AeroRadi    ! Aerosol Radius [cm]
-    TAREA       => State_Chm%AeroArea    ! Aerosol Area [cm2/cm3]
-    WERADIUS    => State_Chm%WetAeroRadi ! Wet Aerosol Radius [cm]
-    WTAREA      => State_Chm%WetAeroArea ! Wet Aerosol Area [cm2/cm3]
-    ACLRADIUS   => State_Chm%AClRadi     ! Fine Cl- Radius [cm]
-    ACLAREA     => State_Chm%AClArea     ! Fine Cl- Area [cm2/cm3]
+    BXHEIGHT    => State_Met%BXHEIGHT         ! Grid box height [m]
+    ERADIUS     => State_Chm%AeroRadi         ! Aerosol Radius [cm]
+    TAREA       => State_Chm%AeroArea         ! Aerosol Area [cm2/cm3]
+    WERADIUS    => State_Chm%WetAeroRadi      ! Wet Aerosol Radius [cm]
+    WTAREA      => State_Chm%WetAeroArea      ! Wet Aerosol Area [cm2/cm3]
+    ACLRADIUS   => State_Chm%AClRadi          ! Fine Cl- Radius [cm]
+    ACLAREA     => State_Chm%AClArea          ! Fine Cl- Area [cm2/cm3]
 
     !=================================================================
     ! S U L F A T E   A E R O S O L S
     !
-    ! If LSULF = TRUE, then take the lumped SO4, NH4, NIT
+    ! If Input_Opt%LSULF = TRUE, then take the lumped SO4, NH4, NIT
     ! concentrations [kg/m3] computed by AEROSOL_CONC, and save
     ! into WAERSL(:,:,:,1) for use w/ FAST-J and hetchem.  This is
     ! updated every timestep.  (For fullchem and offline runs)
     !
-    ! If LSULF = FALSE, then read monthly mean offline sulfate aerosol
+    ! If Input_Opt%LSULF = FALSE, then read monthly mean offline sulfate aerosol
     ! concentrations [kg/m3] from disk at the start of each month.
     ! (For fullchem simulations only)
     !=================================================================
-    IF ( LSULF ) THEN
+    IF ( Input_Opt%LSULF ) THEN
 
        !-----------------------------------
        ! Use online aerosol concentrations
@@ -1332,7 +1339,8 @@ CONTAINS
        DO L = 1, State_Grid%NZ
        DO J = 1, State_Grid%NY
        DO I = 1, State_Grid%NX
-          State_Chm%AerMass%WAERSL(I,J,L,1) = State_Chm%AerMass%SO4_NH4_NIT(I,J,L)
+          State_Chm%AerMass%WAERSL(I,J,L,1)                                  &
+             = State_Chm%AerMass%SO4_NH4_NIT(I,J,L)
        ENDDO
        ENDDO
        ENDDO
@@ -1343,18 +1351,18 @@ CONTAINS
     !=================================================================
     ! C A R B O N  &  2 n d A R Y   O R G A N I C   A E R O S O L S
     !
-    ! If LCARB = TRUE, then take Hydrophilic OC, Hydrophobic OC,
+    ! If Input_Opt%LCARB = TRUE, then take Hydrophilic OC, Hydrophobic OC,
     ! Hydropilic BC, and Hydrophobic BC, and 2ndary organic aerosol
     ! concentrations [kg/m3] that have been computed by AEROSOL_CONC.
     ! Save these into DAERSL and WAERSL for use w/ FAST-J and hetchem.
     ! These fields are updated every chemistry timestep.
     ! (For both fullchem and offline simulations)
     !
-    ! If LCARB = FALSE, then read monthly mean carbon aerosol
+    ! If Input_Opt%LCARB = FALSE, then read monthly mean carbon aerosol
     ! concentrations [kg/m3] from disk at the start of each month.
     ! (For full chemistry simulations only)
     !=================================================================
-    IF ( LCARB ) THEN
+    IF ( Input_Opt%LCARB ) THEN
 
        !-----------------------------------
        ! Use online aerosol concentrations
@@ -1395,19 +1403,19 @@ CONTAINS
     !=================================================================
     ! S E A S A L T   A E R O S O L S
     !
-    ! If LSSALT = TRUE, then take accumulation and coarse mode
+    ! If Input_Opt%LSSALT = TRUE, then take accumulation and coarse mode
     ! seasalt aerosol concentrations [kg/m3] that are passed from
     ! KPP.  Save these into WAERSL for use w/ FAST-J and
     ! hetchem.  These fields are updated every chemistry timestep.
     ! (For both fullchem and offline simulations)
     !
-    ! If LSSALT = FALSE, then read monthly-mean coarse sea-salt
+    ! If Input_Opt%LSSALT = FALSE, then read monthly-mean coarse sea-salt
     ! aerosol concentrations [kg/m3] from the binary punch file.
     ! Also merge the coarse sea salt aerosols into a combined bin
     ! rather than carrying them separately.
     ! (For fullchem simulations only)
     !=================================================================
-    IF ( LSSALT ) THEN
+    IF ( Input_Opt%LSSALT ) THEN
 
        !-----------------------------------
        ! Use online aerosol concentrations
@@ -1499,7 +1507,7 @@ CONTAINS
     IF (ODSWITCH .EQ. 0) THEN !this is the call for Fast_JX at 1000nm
        NWVS   = 1
     ELSE
-       IF ( LRAD ) THEN
+       IF ( Input_Opt%LRAD ) THEN
           !Loop over all RT wavelengths (30)
           ! plus any required for calculating the AOD
           NWVS = State_Chm%Phot%NWVAA - State_Chm%Phot%NWVAA0 + &
@@ -1519,7 +1527,7 @@ CONTAINS
           ! N.B. NWVS is fixed to 1 above - only one wavelength
           IWV=State_Chm%Phot%IWV1000
        ELSE
-          IF ( LRAD ) THEN
+          IF ( Input_Opt%LRAD ) THEN
              ! RRTMG wavelengths begin after NWVAA0 standard wavelengths
              ! but add on any others required
              IF (IIWV.LE.30) THEN
@@ -1627,7 +1635,6 @@ CONTAINS
              SCALEQ    = 0.0_fp
              SCALESSA  = 0.0_fp
              SCALEASY  = 0.0_fp
-             FRAC      = 0.0_fp
              SCALER    = 0.0_fp
              SCALEOD   = 0.0_fp
              SCALEVOL  = 0.0_fp
@@ -1799,11 +1806,11 @@ CONTAINS
                 !Include BC absorption enhancement (xnw, 8/24/15)
                 IF (N.eq.2) THEN
 
-                   IF (LBCAE) THEN
+                   IF (Input_Opt%LBCAE) THEN
                       BCSCAT_AE = ODAER(I,J,L,IWV,N)*SCALESSA*SSAA(IWV,1,N,State_Chm%Phot%DRg)
                       ODAER(I,J,L,IWV,N) = ODAER(I,J,L,IWV,N) * &
-                                ( BCAE_1 + SCALESSA*SSAA(IWV,1,N,State_Chm%Phot%DRg) - &
-                                  SCALESSA*SSAA(IWV,1,N,State_Chm%Phot%DRg)*BCAE_1 )
+                                ( Input_Opt%BCAE_1 + SCALESSA*SSAA(IWV,1,N,State_Chm%Phot%DRg) - &
+                                  SCALESSA*SSAA(IWV,1,N,State_Chm%Phot%DRg)*Input_Opt%BCAE_1 )
 
                       !now combine with hydrophilic OD as before
                       BCSCAT_AE = BCSCAT_AE + SSAA(IWV,1,N,State_Chm%Phot%DRg) * &
@@ -1811,7 +1818,7 @@ CONTAINS
                                   State_Chm%AerMass%DAERSL(I,J,L,N-1) * QW(1)   / &
                                   ( MSDENS(N) * REAA(1,N,State_Chm%Phot%DRg) * 1.0D-6 )
                       ODAER(I,J,L,IWV,N)= ODAER(I,J,L,IWV,N) + &
-                           (BCAE_2+SSAA(IWV,1,N,State_Chm%Phot%DRg) - SSAA(IWV,1,N,State_Chm%Phot%DRg)*BCAE_2) * &
+                           (Input_Opt%BCAE_2+SSAA(IWV,1,N,State_Chm%Phot%DRg) - SSAA(IWV,1,N,State_Chm%Phot%DRg)*Input_Opt%BCAE_2) * &
                                   0.75d0 * BXHEIGHT(I,J,L) * &
                                   State_Chm%AerMass%DAERSL(I,J,L,N-1) * QW(1)   / &
                                   ( MSDENS(N) * REAA(1,N,State_Chm%Phot%DRg) * 1.0D-6 )
@@ -1882,7 +1889,7 @@ CONTAINS
                 RTODAER(I,J,L,IWV,NRT)     = ODAER(I,J,L,IWV,N)
                 RTSSAER(I,J,L,IWV,NRT)     = SCALESSA*SSAA(IWV,1,N,State_Chm%Phot%DRg)
                 !for BC SSA with absorption enhancement (xnw 8/24/15)
-                IF ((N .EQ. 2) .AND. (LBCAE)) THEN
+                IF ((N .EQ. 2) .AND. (Input_Opt%LBCAE)) THEN
                    RTSSAER(I,J,L,IWV,NRT)  = BCSCAT_AE / &
                                              ODAER(I,J,L,IWV,N)
                 ENDIF
@@ -2343,36 +2350,10 @@ CONTAINS
     ENDIF
 
     ! Turn off radiative effects of stratospheric aerosols?
-    IF ( .not. LSTRATOD ) THEN
-       ODAER(:,:,:,:,NRH+1) = 0.d0
-       ODAER(:,:,:,:,NRH+2) = 0.d0
+    IF ( .not. Input_Opt%LSTRATOD ) THEN
+       ODAER(:,:,:,:,NRHAER+1) = 0.d0
+       ODAER(:,:,:,:,NRHAER+2) = 0.d0
     ENDIF
-
-    !=================================================================
-    ! To turn off the radiative effects of different aerososl
-    ! uncomment the following lines
-    !=================================================================
-    !DO R = 1,NRH
-    !  ODAER(:,:,:,R)       = 0.d0  !sulfate
-    !  ODAER(:,:,:,R+NRH)   = 0.d0  !BC
-    !  ODAER(:,:,:,R+2*NRH) = 0.d0  !OC
-    !  ODAER(:,:,:,R+3*NRH) = 0.d0  !SS(accum)
-    !  ODAER(:,:,:,R+4*NRH) = 0.d0  !SS(coarse)
-    !ENDDO
-    !ODAER(:,:,:,NRHAER*NRH+1) = 0.d0   !SLA
-    !ODAER(:,:,:,NRHAER*NRH+2) = 0.d0   !SPA
-
-    !=================================================================
-    ! To turn off heterogeneous chemistry on different aerosols
-    ! uncomment the following lines
-    !=================================================================
-    !TAREA(:,NDUST+1) = 0.d0	!Sulfate
-    !TAREA(:,NDUST+2) = 0.d0	!BC
-    !TAREA(:,NDUST+3) = 0.d0	!OC
-    !TAREA(:,NDUST+4) = 0.d0	!SS (accum)
-    !TAREA(:,NDUST+5) = 0.d0	!SS (coarse)
-    !TAREA(:,NDUST+NRHAER+1) = 0.d0 !SLA
-    !TAREA(:,NDUST+NRHAER+2) = 0.d0 !SPA
 
     ! Free pointers
     IWVREQUIRED => NULL()
@@ -2493,9 +2474,7 @@ CONTAINS
        id_SALC       = Ind_( 'SALC'    )
        id_SALACL     = Ind_( 'SALACL'  )
        id_SO4        = Ind_( 'SO4'     )
-       id_SO4s       = Ind_( 'SO4s'    )
        id_HMS        = Ind_( 'HMS'     )
-       id_NITs       = Ind_( 'NITs'    )
        id_POA1       = Ind_( 'POA1'    )
        id_POA2       = Ind_( 'POA2'    )
        id_OPOA1      = Ind_( 'OPOA1'   )
@@ -2510,28 +2489,20 @@ CONTAINS
        id_ASOA3      = Ind_( 'ASOA3'   )
        id_SOAGX      = Ind_( 'SOAGX'   )
        id_SOAIE      = Ind_( 'SOAIE'   )
-       id_INDIOL     = Ind_( 'INDIOL'  )
        id_LVOCOA     = Ind_( 'LVOCOA'  )
        
        ! Define logical flags
-       IS_OCPI       = ( id_OCPI     > 0                                    )
-       IS_OCPO       = ( id_OCPO     > 0                                    )
-       IS_BC         = ( id_BCPI     > 0 .and. id_BCPO    > 0               )
-       IS_SO4        = ( id_SO4      > 0                                    )
-       IS_HMS        = ( id_HMS      > 0                                    )
-       IS_NH4        = ( id_NH4      > 0                                    )
-       IS_NIT        = ( id_NIT      > 0                                    )
-       IS_DST        = ( id_DSTbin1  > 0 .and. id_DSTbin2 > 0 .and.          &
-                         id_DSTbin3  > 0 .and. id_DSTbin4 > 0               )
-       IS_SAL        = ( id_SALA     > 0 .and. id_SALC    > 0               )
-       IS_POA        = ( id_POA1     > 0 .and. id_POA2    > 0               )
-       IS_OPOA       = ( id_OPOA1    > 0 .and. id_OPOA2   > 0               )
-       IS_TSOA       = ( id_TSOA1    > 0 .and. id_TSOA2   > 0 .and.          &
-                         id_TSOA3    > 0 .and. id_TSOA0   > 0               )
-       IS_ASOA       = ( id_ASOAN    > 0 .and. id_ASOA1   > 0 .and.          &
-                         id_ASOA2    > 0 .and. id_ASOA3 > 0                 )
-       IS_SOAGX      = ( id_SOAGX    > 0                                    )
-       Is_SimpleSOA  = ( id_SOAS     > 0                                    )
+       IS_OCPI       = ( id_OCPI  > 0                                       )
+       IS_OCPO       = ( id_OCPO  > 0                                       )
+       IS_HMS        = ( id_HMS   > 0                                       )
+       IS_POA        = ( id_POA1  > 0 .and. id_POA2  > 0                    )
+       IS_OPOA       = ( id_OPOA1 > 0 .and. id_OPOA2 > 0                    )
+       IS_TSOA       = ( id_TSOA1 > 0 .and. id_TSOA2 > 0 .and.               &
+                         id_TSOA3 > 0 .and. id_TSOA0 > 0                    )
+       IS_ASOA       = ( id_ASOAN > 0 .and. id_ASOA1 > 0 .and.               &
+                         id_ASOA2 > 0 .and. id_ASOA3 > 0                    )
+       IS_SOAGX      = ( id_SOAGX > 0                                       )
+       Is_SimpleSOA  = ( id_SOAS  > 0                                       )
        Is_ComplexSOA = Input_Opt%LSOA
 
        !---------------------------------------------------------------------
@@ -2687,7 +2658,7 @@ CONTAINS
     ! Scalars
     INTEGER            :: I, J, K, N, g
     INTEGER            :: IOS, NJ1
-    LOGICAL            :: LBRC, FileExists
+    LOGICAL            :: FileExists
 
     ! Strings
     CHARACTER(LEN=78 ) :: TITLE0
@@ -2722,8 +2693,7 @@ CONTAINS
     ! Initialize
     RC       = GC_SUCCESS
     ErrMsg   = ''
-    ThisLoc  = ' -> at RD_AOD (in module GeosCore/photolysis_mod.F90)'
-    LBRC     = Input_Opt%LBRC
+    ThisLoc  = ' -> at RD_AOD (in module GeosCore/aerosol_mod.F90)'
     DATA_DIR = TRIM( Input_Opt%AER_OPTICS_DIR )
 
     ! Set Pointers
@@ -2903,6 +2873,7 @@ CONTAINS
 !
 ! !USES:
 !
+    USE ErrCode_Mod
     USE Input_Opt_Mod, ONLY : OptInput
 #ifdef RRTMG
     USE PARRRTM,       ONLY : NBNDLW
@@ -2919,7 +2890,7 @@ CONTAINS
 !
 ! !OUTPUT PARAMETERS:
 !
-    INTEGER,        INTENT(IN)    :: RC
+    INTEGER,        INTENT(OUT)   :: RC
 !
 ! !REMARKS:
 !  Now the user is able to select any 3 wavelengths for optics
@@ -2973,15 +2944,12 @@ CONTAINS
     ! CALC_AOD begins here!
     !================================================================
 
-    ! Constants State_Chm%Phot
-    NWVAA         = State_Chm%Phot%NWVAA
-    NWVAA0        = State_Chm%Phot%NWVAA0
-
-    ! Scalars in State_Chm%Phot that will be set in this subroutine
-    NWVREQUIRED   = State_Chm%Phot%NWVREQUIRED
-    NRTWVREQUIRED = State_Chm%Phot%NRTWVREQUIRED
-
-    ! Set pointers
+    ! Initialize
+    RC            =  GC_SUCCESS
+    NWVAA         =  State_Chm%Phot%NWVAA           ! Constant
+    NWVAA0        =  State_Chm%Phot%NWVAA0          ! Constant
+    NWVREQUIRED   =  State_Chm%Phot%NWVREQUIRED     ! Will be set here
+    NRTWVREQUIRED =  State_Chm%Phot%NRTWVREQUIRED   ! Will be set here
     IWVREQUIRED   => State_Chm%Phot%IWVREQUIRED
     IRTWVREQUIRED => State_Chm%Phot%IRTWVREQUIRED
     IWVSELECT     => State_Chm%Phot%IWVSELECT
@@ -3044,7 +3012,7 @@ CONTAINS
           ! requested wavelength is longer than min wv in LUT
           ! set to max
           write(6,*) 'ERROR requested wavelength is too long!!'
-          write(6,*) 'Defaulting to LUT min: ',WVAA(NWVAA0,1)
+          write(6,*) 'Defaulting to LUT max: ',WVAA(NWVAA0,1)
           IWVSELECT(1,W)=NWVAA0
           IWVSELECT(2,W)=NWVAA0 !1020nm
           NWVREQUIRED=NWVREQUIRED-1
@@ -3128,7 +3096,7 @@ CONTAINS
           ! requested wavelength is longer than min wv in LUT
           ! set to max
           write(6,*) 'ERROR requested wavelength is too long!!'
-          write(6,*) 'Defaulting to LUT min: ',WVAA(NWVAA0+1,1)
+          write(6,*) 'Defaulting to LUT max: ',WVAA(NWVAA0+1,1)
           IRTWVSELECT(1,W)=NWVAA0+1
           IRTWVSELECT(2,W)=NWVAA0+1
           NRTWVREQUIRED=NRTWVREQUIRED-1
@@ -3157,7 +3125,7 @@ CONTAINS
           write(6,*) 'RT WAVELENGTH REQUIRED:', NRTWVREQUIRED
           write(6,*) IRTWVSELECT(1,W),WVAA(IRTWVSELECT(1,W)+NWVAA0+NBNDLW,1)
           write(6,*) IRTWVSELECT(2,W),WVAA(IRTWVSELECT(2,W)+NWVAA0+NBNDLW,1)
-          write(6,*) ACOEF_WV(W),BCOEF_WV(W),CCOEF_WV(W)
+          write(6,*) ACOEF_RTWV(W),BCOEF_RTWV(W),CCOEF_RTWV(W)
           write(6,*) '*********************************'
        ENDIF
     ENDDO !Input_Opt%NWVSELECT
