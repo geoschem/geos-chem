@@ -36,6 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Updated MAPL3 code for compatibility with latest MAPL develop branch without breaking changes for MAPL2
 - Optimized parallel loops in `GeosUtil`, `History`, and `ObsPack` source code modules
 - Updated `GeosCore/timers_mod.F90` to use `OMP_GET_MAX_THREADS` instead of `OMP_GET_NUM_THREADS`
+- Refactored `GeosCore/aerosol_mod.F90` for clarity and improved performance
 
 ### Fixed
 - Fixed parallelization errors in `GeosCore/apm_driv_mod.F90`
