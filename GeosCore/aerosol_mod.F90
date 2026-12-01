@@ -151,26 +151,15 @@ CONTAINS
 !
 ! !LOCAL VARIABLES:
 !
-    ! SAVEd scalars
-    LOGICAL,  SAVE         :: FIRST = .TRUE.
-
     ! Scalars
     LOGICAL                :: FND
     INTEGER                :: MONTH
     INTEGER                :: I, J, L, N, K
-    INTEGER                :: k_SO4
-    INTEGER                :: k_ORG
-    INTEGER                :: k_SSA
     INTEGER                :: previous_units
-    REAL(fp)               :: Rad_dry
-    REAL(fp)               :: Rad_wet
-    REAL(fp)               :: Rho_dry
-    REAL(fp)               :: Rho_wet
     REAL(fp)               :: REFF
 
     ! Pointers
     TYPE(SpcConc), POINTER :: Spc(:)
-    REAL*8,        POINTER :: REAA(:,:,:)
     REAL(fp),      POINTER :: AIRVOL(:,:,:)
     REAL(fp),      POINTER :: PMID(:,:,:)
     REAL(fp),      POINTER :: T(:,:,:)
@@ -193,7 +182,6 @@ CONTAINS
 
     ! Initialize
     RC      =  GC_SUCCESS
-    REAA    => State_Chm%Phot%REAA
     errMsg  =  ''
     thisLoc =  ' -> at AEROSOL_CONC (in module GeosCore/aerosol_mod.F90)'
 
@@ -266,93 +254,24 @@ CONTAINS
 
        ! Set OM/OC using spatially and seasonally varying data from
        ! Philip et al. (2014)
-       State_Chm%AerMass%OCFPOA(:,:)  = State_Chm%OMOC(:,:) ! OM/OC for POA and OCPO
-       State_chm%AerMass%OCFOPOA(:,:) = State_Chm%OMOC(:,:) ! OM/OC for OPOA and OCPI
+       State_Chm%AerMass%OCFPOA  = State_Chm%OMOC ! OM/OC for POA and OCPO
+       State_chm%AerMass%OCFOPOA = State_Chm%OMOC ! OM/OC for OPOA and OCPI
 
     ELSE
 
        ! Use default global mean OM/OC recommended by the Aerosols WG
-       State_Chm%AerMass%OCFPOA(:,:)  = 1.4e+0_fp ! OM/OC for POA and OCPO
-       State_chm%AerMass%OCFOPOA(:,:) = 2.1e+0_fp ! OM/OC for OPOA and OCPI
+       State_Chm%AerMass%OCFPOA  = 1.4e+0_fp      ! OM/OC for POA and OCPO
+       State_chm%AerMass%OCFOPOA = 2.1e+0_fp      ! OM/OC for OPOA and OCPI
 
     ENDIF
 
     ! Save OM/OC
-    State_Chm%OMOC_POA(:,:) = State_Chm%AerMass%OCFPOA(:,:)
-    State_Chm%OMOC_OPOA(:,:) = State_chm%AerMass%OCFOPOA(:,:)
+    State_Chm%OMOC_POA  = State_Chm%AerMass%OCFPOA
+    State_Chm%OMOC_OPOA = State_chm%AerMass%OCFOPOA
 
-    !=================================================================
-    ! Compute growth factors at 35% RH
-    !
-    ! GF = 1 + [ ( r_wet / r_dry )^3 -1 ] * [ rho_wet / rho_dry ]
-    !
-    ! and use rho_wet = 1000 kg/m3
-    !=================================================================
-    IF ( FIRST ) THEN
-
-       ! Species index of REAA from RD_AOD (in fast_jx_mod.F90)
-       k_SO4      = 1
-       k_ORG      = 3
-       k_SSA      = 4
-
-       ! Density of H2O [kg/m3]
-       Rho_wet    = 1000e+0_fp
-
-       ! Growth factor for SO4 + NIT + NH4
-       ! DRg = 6. choice of dry size doesn't affect volume growth ratio (hzhu)
-       Rad_dry    = REAA(1,k_SO4,State_Chm%Phot%DRg)
-       Rad_wet    = REAA(1,k_SO4,State_Chm%Phot%DRg)                         &
-                  + 35e+0_fp                                                 &
-                  * ( REAA(2,k_SO4,State_Chm%Phot%DRg) -                     &
-                      REAA(1,k_SO4,State_Chm%Phot%DRg)   )                   &
-                  / 50e+0_fp
-       Rho_dry    = State_Chm%SpcData(id_SO4)%Info%Density
-       SIA_GROWTH = 1 + ( ( ( Rad_wet / Rad_dry ) ** 3 - 1 ) *               &
-                            ( Rho_wet / Rho_dry ) )
-
-       ! Force SIA growth to 1.1 to treat as partially crystalline
-       SIA_GROWTH = 1.1_fp
-
-       ! Growth factor for OCPI + SOA
-       Rad_dry    = REAA(1,k_ORG,State_Chm%Phot%DRg)
-       Rad_wet    = REAA(1,k_ORG,State_Chm%Phot%DRg)                         &
-                  + 35e+0_fp                                                 &
-                  * ( REAA(2,k_ORG,State_Chm%Phot%DRg) -                     &
-                      REAA(1,k_ORG,State_Chm%Phot%DRg)   )                   &
-                  / 50e+0_fp
-       IF ( IS_POA ) THEN
-          Rho_dry = State_Chm%SpcData(id_POA1)%Info%Density
-       ELSE IF ( IS_OCPI ) THEN
-          Rho_dry = State_Chm%SpcData(id_OCPI)%Info%Density
-       ENDIF
-       ORG_GROWTH = 1 + ( ( ( Rad_wet / Rad_dry ) ** 3 - 1 ) *               &
-                            ( Rho_wet / Rho_dry ) )
-
-       ! Growth factor for SALA
-       Rad_dry    = REAA(1,k_SSA,State_Chm%Phot%DRg)
-       Rad_wet    = REAA(1,k_SSA,State_Chm%Phot%DRg)                         &
-                  + 35e+0_fp                                                 &
-                  * ( REAA(2,k_SSA,State_Chm%Phot%DRg) -                     &
-                      REAA(1,k_SSA,State_Chm%Phot%DRg)   )                   &
-                  / 50e+0_fp
-       Rho_dry    = State_Chm%SpcData(id_SALA)%Info%Density
-       SSA_GROWTH = 1 + ( ( ( Rad_wet / Rad_dry ) ** 3 - 1 ) *               &
-                            ( Rho_wet / Rho_dry ) )
-
-       ! Print values to log file
-       IF ( Input_Opt%Verbose ) THEN
-          WRITE( 6,'(a)') 'Growth factors at 35% RH:'
-          WRITE( 6, 100 ) SIA_GROWTH, ' for SO4, NIT, and NH4'
-          WRITE( 6, 100 ) ORG_GROWTH, ' for OCPI and SOA'
-          WRITE( 6, 100 ) SSA_GROWTH, ' for SALA'
-100       FORMAT(F5.2,A)
-       ENDIF
-
-       ! Reset first-time flag
-       FIRST = .FALSE.
-
-    ENDIF
-
+    !========================================================================
+    ! Loop over grid boxes
+    !========================================================================
     !$OMP PARALLEL DO                                                        &
     !$OMP DEFAULT( SHARED                                                   )&
     !$OMP PRIVATE( I, J, L, N, K, REFF                                      )&
@@ -1057,7 +976,7 @@ CONTAINS
              * 1.0e+9_fp
        ENDIF
 
-       ! PM2.5 nitrate 
+       ! PM2.5 nitrate
        IF ( State_Diag%Archive_PM25nit ) THEN
           State_Diag%PM25nit(I,J,L)                                          &
              = ( State_Chm%AerMass%NIT(I,J,L)    * SIA_GROWTH    )           &
@@ -1066,7 +985,7 @@ CONTAINS
              * 1.0e+9_fp
        ENDIF
 
-       ! PM2.5 ammonium 
+       ! PM2.5 ammonium
        IF ( State_Diag%Archive_PM25nh4 ) THEN
           State_Diag%PM25nh4(I,J,L)                                          &
              = ( State_Chm%AerMass%NH4(I,J,L)    * SIA_GROWTH    )           &
@@ -1111,7 +1030,6 @@ CONTAINS
     AIRVOL       => NULL()
     KG_STRAT_AER => NULL()
     PMID         => NULL()
-    REAA         => NULL()
     Spc          => NULL()
     SOILDUST     => NULL()
     T            => NULL()
@@ -1624,7 +1542,7 @@ CONTAINS
              QW        = 0.0_fp
              AW        = 0.0_fp
              SSW       = 0.0_fp
-             ASYW      = 0.0_fp 
+             ASYW      = 0.0_fp
              FRAC      = 0.0_fp
              AW0       = 0.0_fp
              QW0       = 0.0_fp
@@ -1689,7 +1607,7 @@ CONTAINS
 
                       SSW(R) = FRAC*SSAA(IWV,R,N,g) + &
                                (1.d0-FRAC)*SSAA(IWV,R,N,g-1)
-                        
+
                       ASYW(R)= FRAC*ASYMAA(IWV,R,N,g)+ &
                                (1.d0-FRAC)*ASYMAA(IWV,R,N,g-1)
                    END DO
@@ -1868,7 +1786,7 @@ CONTAINS
                 ! radius and blowing up
 
                 ! Aerosol optical depth
-                ODAER(I,J,L,IWV,N) = BXHEIGHT(I,J,L) * XSASTRAT * QW(1) 
+                ODAER(I,J,L,IWV,N) = BXHEIGHT(I,J,L) * XSASTRAT * QW(1)
 
              ENDIF
 
@@ -2439,7 +2357,7 @@ CONTAINS
     CHARACTER(LEN=512)     :: ErrMsg
 
     TYPE(Species), POINTER :: SpcInfo
-    
+
     !========================================================================
     ! INIT_AEROSOL begins here!
     !========================================================================
@@ -2490,7 +2408,7 @@ CONTAINS
        id_SOAGX      = Ind_( 'SOAGX'   )
        id_SOAIE      = Ind_( 'SOAIE'   )
        id_LVOCOA     = Ind_( 'LVOCOA'  )
-       
+
        ! Define logical flags
        IS_OCPI       = ( id_OCPI  > 0                                       )
        IS_OCPO       = ( id_OCPO  > 0                                       )
@@ -2576,16 +2494,27 @@ CONTAINS
     ENDIF
 
     !========================================================================
-    ! Compute the required wavelengths in the lookup table to
-    ! calculate the requested AOD (skip for dry-run simulations)
+    ! Continue initialization (skip for dry-run)
     !========================================================================
     IF ( .not. Input_Opt%DryRun ) THEN
+
+       ! Initialize the growth factors (skip for dry-run)
+       CALL Init_Growth_Factors( Input_Opt, State_Chm, RC )
+       IF ( RC /= GC_SUCCESS ) THEN
+          ErrMsg = 'Error encountered in routine "Init_Growth_Factors"!'
+          CALL GC_Error( ErrMsg, RC, ThisLoc )
+          RETURN
+       ENDIF
+
+       ! Compute the required wavelengths in the lookup table to
+       ! calculate the requested AOD (skip for dry-run)
        CALL CALC_AOD( Input_Opt, State_Chm, RC )
        IF ( RC /= GC_SUCCESS ) THEN
           ErrMsg = 'Error encountered in routine "CALC_AOD"!'
           CALL GC_Error( ErrMsg, RC, ThisLoc )
           RETURN
        ENDIF
+
     ENDIF
 
   END SUBROUTINE INIT_AEROSOL
@@ -3149,5 +3078,166 @@ CONTAINS
     WVAA          => NULL()
 
   END SUBROUTINE CALC_AOD
+!EOC
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
+! !IROUTINE: Init_Growth_Factors
+!
+! !DESCRIPTION: Initializes the SIA_GROWTH, ORG_GROWTH, and SSA_GROWTH
+!  factors at 35% relative humidity.
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE Init_Growth_Factors( Input_Opt, State_Chm, RC )
+!
+! !USES:
+!
+    USE ErrCode_Mod
+    USE Input_Opt_Mod, ONLY : OptInput
+    USE State_Chm_Mod, ONLY : ChmState
+!
+! !INPUT PARAMETERS:
+!
+    TYPE(OptInput), INTENT(IN)    :: Input_Opt   ! Input Options object
+!
+! !INPUT/OUTPUT PARAMETERS:
+!
+    TYPE(ChmState), INTENT(INOUT) :: State_Chm   ! Chemistry state object
+!
+! !OUTPUT PARAMETERS:
+!
+    INTEGER,        INTENT(OUT)   :: RC          ! Success or failure?
+!
+! !REVISION HISTORY:
+!  01 Dec 2026 - R. Yantosca - Initial version
+!  See the subsequent Git history with the gitk browser!
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    ! Scalars
+    REAL(fp)            :: rad_dry
+    REAL(fp)            :: rad_wet
+    REAL(fp)            :: rho_dry
+
+    ! Pointers
+    REAL*8,   POINTER   :: REAA(:,:,:)
+
+    ! Strings
+    CHARACTER(LEN=255)  :: errMsg
+    CHARACTER(LEN=255)  :: thisLoc
+!
+! !DEFINED PARAMETERS:
+!
+!%%%INTEGER,  PARAMETER :: k_SO4   = 1          ! Index of SO4 in REAA
+    INTEGER,  PARAMETER :: k_ORG   = 3          ! Index of ORG in REAA
+    INTEGER,  PARAMETER :: k_SSA   = 4          ! Index of SSA in REAA
+    REAL(fp), PARAMETER :: rho_wet = 1000.0_fp  ! Density of H2O [kg/m3]
+
+    !========================================================================
+    ! Init_Growth_Factors begins here!
+    !========================================================================
+
+    ! Initialize
+    RC      =  GC_SUCCESS
+    REAA    => State_Chm%Phot%REAA
+    errMsg  =  ''
+    thisLoc =  &
+     ' -> at Init_Growth_Factors (in module GeosCore/aerosol_mod.F90)'
+
+    !========================================================================
+    ! Compute growth factors at 35% RH
+    !
+    ! GF = 1 + [ ( r_wet / r_dry )^3 -1 ] * [ rho_wet / rho_dry ]
+    !
+    ! and use rho_wet = 1000 kg/m3
+    !========================================================================
+
+    !------------------------------------------------------------------------
+    ! Growth factor for SO4 + NIT + NH4
+    ! DRg = 6. choice of dry size doesn't affect volume growth ratio (hzhu)
+    !------------------------------------------------------------------------
+    !%%% NOTE: Leave this code here in case we want to restore it one day,
+    !%%% Also be sure to uncomment k_SO4 in the parameters section above.
+    !Rad_dry    = REAA(1,k_SO4,State_Chm%Phot%DRg)
+    !
+    !Rad_wet    =  REAA(1,k_SO4,State_Chm%Phot%DRg)                           &
+    !           + 35.0_fp                                                     &
+    !           * ( REAA(2,k_SO4,State_Chm%Phot%DRg) -                        &
+    !               REAA(1,k_SO4,State_Chm%Phot%DRg)   )                      &
+    !           / 50.0_fp
+    !
+    !rho_dry    = State_Chm%SpcData(id_SO4)%Info%Density
+    !
+    !SIA_GROWTH = 1 + ( ( ( Rad_wet / Rad_dry )**3 - 1 ) *                    &
+    !                     ( Rho_wet / Rho_dry )            )
+
+    ! Force SIA growth to 1.1 to treat as partially crystalline
+    SIA_GROWTH = 1.1_fp
+
+    !------------------------------------------------------------------------
+    ! Growth factor for OCPI + SOA
+    !------------------------------------------------------------------------
+    rad_dry    = REAA(1,k_ORG,State_Chm%Phot%DRg)
+
+    rad_wet    = REAA(1,k_ORG,State_Chm%Phot%DRg)                            &
+               + 35.0_fp                                                     &
+               * ( REAA(2,k_ORG,State_Chm%Phot%DRg) -                        &
+                   REAA(1,k_ORG,State_Chm%Phot%DRg)   )                      &
+               / 50.0_fp
+
+    IF ( IS_POA ) THEN
+       rho_dry = State_Chm%SpcData(id_POA1)%Info%Density
+    ELSE IF ( IS_OCPI ) THEN
+       rho_dry = State_Chm%SpcData(id_OCPI)%Info%Density
+    ELSE
+       errMsg = 'Cannot set ORG_GROWTH scale factor because both ' //        &
+                'POA1 and OCPI species are undefined!'
+       CALL GC_Error( errMsg, RC, thisLoc )
+       REAA => NULL()
+       RETURN
+    ENDIF
+
+    ORG_GROWTH = 1 + ( ( ( rad_wet / rad_dry )**3 - 1 ) *                    &
+                         ( rho_wet / rho_dry )            )
+
+    !------------------------------------------------------------------------
+    ! Growth factor for SALA
+    !------------------------------------------------------------------------
+    rad_dry    = REAA(1,k_SSA,State_Chm%Phot%DRg)
+
+    rad_wet    = REAA(1,k_SSA,State_Chm%Phot%DRg)                            &
+               + 35.0_fp                                                     &
+               * ( REAA(2,k_SSA,State_Chm%Phot%DRg) -                        &
+                   REAA(1,k_SSA,State_Chm%Phot%DRg)   )                      &
+               / 50.0_fp
+
+    rho_dry    = State_Chm%SpcData(id_SALA)%Info%Density
+
+    SSA_GROWTH = 1 + ( ( ( rad_wet / rad_dry )**3 - 1 ) *                    &
+                         ( rho_wet / rho_dry )            )
+
+    !========================================================================
+    ! Print values to log file
+    !========================================================================
+    IF ( Input_Opt%Verbose ) THEN
+       WRITE( 6, '(a)'       ) 'Growth factors at 35% RH:'
+       WRITE( 6, '(f5.2, a)' ) SIA_GROWTH, ' for SO4, NIT, and NH4'
+       WRITE( 6, '(f5.2, a)' ) ORG_GROWTH, ' for OCPI and SOA'
+       WRITE( 6, '(f5.2, a)' ) SSA_GROWTH, ' for SALA'
+    ENDIF
+
+    !========================================================================
+    ! Cleanup and quit
+    !========================================================================
+    REAA => NULL()
+
+  END SUBROUTINE Init_Growth_Factors
 !EOC
 END MODULE AEROSOL_MOD
