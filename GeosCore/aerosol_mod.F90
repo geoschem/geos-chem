@@ -17,6 +17,7 @@ MODULE AEROSOL_MOD
 ! !USES:
 !
   USE PRECISION_MOD
+  USE CMN_SIZE_MOD, ONLY : NAER, NRHAER
 
   IMPLICIT NONE
   PRIVATE
@@ -43,6 +44,10 @@ MODULE AEROSOL_MOD
   LOGICAL, PUBLIC :: IS_SimpleSOA
   LOGICAL, PUBLIC :: IS_ComplexSOA
 !
+! !DEFINED PARAMETERS:
+!
+  REAL(fp), PUBLIC, PARAMETER :: OCFG = 1.0_fp  ! Aerosol mass / Glyoxal mass
+!
 ! !REMARKS:
 !  References:
 !  ============================================================================
@@ -54,6 +59,12 @@ MODULE AEROSOL_MOD
 !      N.A. Krotkov, "Spatially and seasonally resolved estimate of the ratio
 !      of global organic mass to organic carbon", Atmospheric Environment, 87,
 !      34-40, doi:10.1016/j.atmosenv.2013.11.065, 2014
+!
+!  Map_NRHAER:
+!  ============================================================================
+!  Increasing NRHAER in CMN_SIZE_Mod.F90 (e.g. for a new hygroscopic
+!  species) requires a manual update of this mapping in Init_Aerosol.
+!    -- Elizabeth Lundgren (23 Jan 2017)
 !
 ! !REVISION HISTORY:
 !  20 Jul 2004 - R. Yantosca - Initial version
@@ -76,16 +87,15 @@ MODULE AEROSOL_MOD
   REAL(fp), PRIVATE :: ORG_GROWTH, SIA_GROWTH, SSA_GROWTH
 
   ! Arrays
-  ! Index to map between NRHAER and species database hygroscopic species
-  ! NOTE: Increasing value of NRHAER in CMN_SIZE_Mod.F90 (e.g. if there is
-  ! a new hygroscopic species) requires manual update of this mapping
-  ! (ewl, 1/23/17)
-  INTEGER, PRIVATE  :: Map_NRHAER(5)
-!
-! !DEFINED PARAMETERS:
-!
-  ! For SOAGX, assume total aerosol mass/glyoxal mass = 1.0 (tmf, 1/7/09)
-  REAL(fp), PUBLIC, PARAMETER :: OCFG = 1.0_fp
+  INTEGER,  PRIVATE :: Map_NRHAER(NRHAER)     ! Aerosol type index in the
+                                              ! RD_AOD optics table (1=SO4,
+                                              ! 2=BC, 3=OC, 4=SALA, 5=SALC)
+                                              ! for each hygroscopic species,
+                                              ! in species-database order
+#ifdef TOMAS
+  INTEGER,  PRIVATE :: TomasDustReffBin(40)   ! Index for TOMAS dust bins
+#endif
+  REAL(fp), PRIVATE :: MSDENS(NAER)           ! Aerosol densities [kg/m3]
 
 CONTAINS
 !EOC
@@ -156,7 +166,6 @@ CONTAINS
     INTEGER                :: MONTH
     INTEGER                :: I, J, L, N, K
     INTEGER                :: previous_units
-    REAL(fp)               :: REFF
 
     ! Pointers
     TYPE(SpcConc), POINTER :: Spc(:)
@@ -274,7 +283,7 @@ CONTAINS
     !========================================================================
     !$OMP PARALLEL DO                                                        &
     !$OMP DEFAULT( SHARED                                                   )&
-    !$OMP PRIVATE( I, J, L, N, K, REFF                                      )&
+    !$OMP PRIVATE( I, J, L, N, K                                            )&
     !$OMP COLLAPSE( 3                                                       )&
     !$OMP SCHEDULE( STATIC                                                  )
     DO L = 1, State_Grid%NZ
@@ -468,93 +477,41 @@ CONTAINS
 
        ENDIF ! Input_Opt%LCARB
 
-       !===========================================================
-       ! M I N E R A L   D U S T   A E R O S O L S
-       !
-       ! NOTE: We can do better than this! Currently we carry 4
-       ! dust tracers...but het. chem and fast-j use 7 dust bins
-       ! hardwired from Ginoux.
-       !
-       ! Now, I apportion the first dust tracer into four smallest
-       ! dust bins equally in mass for het. chem and fast-j.
-       !
-       ! Maybe we need to think about chaning our fast-j and het.
-       ! chem to use just four dust bins or more flexible
-       ! calculations depending on the number of dust bins.
-       ! (rjp, 03/27/04)
-       !
-       ! Now splitting mass into bins in fractions derived from
-       ! Highwood et al. (2003).  Data is from log-normal fit of
-       ! PCASP measurements of Saharan dust (Solid line in Fig.4b)
-       ! (dar, 04/25/10) [see Ridley et al., 2012, JGR]
-       !
-       ! Updated for TOMAS (Jeffrey Pierce, 6/17/14)
-       !
-       ! Now get dust radius from species database (bmy, 3/16/17)
-       !===========================================================
+       !=====================================================================
+       !            M I N E R A L   D U S T   A E R O S O L S
+       !=====================================================================
 #ifdef TOMAS
 
-       !-----------------------------------------------------------
-       ! TOMAS simulations only
-       !-----------------------------------------------------------
+       !---------------------------------------------------------------------
+       ! %%%%%% TOMAS SIMULATIONS %%%%%
+       !
+       ! Add the contribution of each TOMAS soil dust species to the
+       ! SOILDUST array.  Use the pre-computed size bin indices stored
+       ! in the TomasDustReffBin array.
+       !---------------------------------------------------------------------
        IF ( Input_Opt%LDUST ) THEN
 
           ! Zero SOILDUST
-          SOILDUST(I,J,L,:) = 0.e0_fp
+          SOILDUST(I,J,L,:) = 0.0_fp
 
-          ! Loop over the # of TOMAS dust bins
+          ! Add each TOMAS dust bin into its precomputed SOILDUST bin
           DO K = 1, State_Chm%nTomasBins
-
-             ! Get the overall species index for species K
-             N    = id_DUST01 + K - 1
-
-             ! Effective aerosol radius [m]
-             REFF = State_Chm%SpcData(N)%Info%Radius
-
-             ! Bin #1
-             IF ( REFF < 0.2e-6_fp ) THEN
-                SOILDUST(I,J,L,1) = SOILDUST(I,J,L,1)                        &
-                                  + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
-
-             ! Bin #2
-             ELSE IF ( REFF < 0.325e-6_fp ) THEN
-                SOILDUST(I,J,L,2) = SOILDUST(I,J,L,2)                        &
-                                  + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
-
-             ! Bin #3
-             ELSE IF ( REFF < 0.6e-6_fp ) THEN
-                SOILDUST(I,J,L,3) = SOILDUST(I,J,L,3)                        &
-                                  + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
-
-             ! Bin #4
-             ELSE IF ( REFF < 1.15e-6_fp ) THEN
-                SOILDUST(I,J,L,4) = SOILDUST(I,J,L,4)                        &
-                                  + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
-
-             ! Bin #5
-             ELSE IF ( REFF < 2.0e-6_fp ) THEN
-                SOILDUST(I,J,L,5) = SOILDUST(I,J,L,5)                        &
-                                  + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
-
-             ! Bin #6
-             ELSE IF ( REFF < 3.25e-6_fp ) THEN
-                SOILDUST(I,J,L,6) = SOILDUST(I,J,L,6)                        &
-                                   + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
-
-             ! Bin #7
-             ELSE
-                SOILDUST(I,J,L,7) = SOILDUST(I,J,L,7)                        &
-                                  + Spc(N)%Conc(I,J,L) / AIRVOL(I,J,L)
-
-             ENDIF
+             N = id_DUST01 + K - 1
+             SOILDUST(I,J,L,TomasDustReffBin(K))                             &
+                = SOILDUST(I,J,L,TomasDustReffBin(K))                        &
+                + Spc(N)%Conc(I,J,L)                                         &
+                / AIRVOL(I,J,L)
           ENDDO
 
        ENDIF
+
 #else
 
-       !-----------------------------------------------------------
-       ! Preserve original code for non-TOMAS simulations
-       !-----------------------------------------------------------
+       !---------------------------------------------------------------------
+       ! %%%%% NON-TOMAS SIMULATIONS %%%%%
+       !
+       ! Add each dust species into the corresponding slot of SOILDUST.
+       !---------------------------------------------------------------------
        IF ( Input_Opt%LDUST ) THEN
           SOILDUST(I,J,L,1) = Spc(id_DSTbin1)%Conc(I,J,L) / AIRVOL(I,J,L)
           SOILDUST(I,J,L,2) = Spc(id_DSTbin2)%Conc(I,J,L) / AIRVOL(I,J,L)
@@ -1100,11 +1057,10 @@ CONTAINS
 !
 ! !LOCAL VARIABLES:
 !
-    LOGICAL, SAVE       :: FIRST = .TRUE.
     LOGICAL             :: LINTERP
     INTEGER             :: I, J, L, N, R, IRH, W, NA, g
     INTEGER             :: IWV, IIWV, NWVS, IR, NRT, S
-    REAL(fp)            :: MSDENS(NAER), DRYAREA, VDRY, VH2O
+    REAL(fp)            :: DRYAREA, VDRY, VH2O
     REAL*8              :: BCSCAT_AE  !(xnw, 8/24/15)
 
     ! Effective radius at RH bins read in from "FJX_spec.dat"
@@ -1189,11 +1145,11 @@ CONTAINS
     REAL(fp), POINTER   :: ACLAREA  (:,:,:)
 
     ! For diagnostics
-    LOGICAL                :: IsWL1
-    LOGICAL                :: IsWL2
-    LOGICAL                :: IsWL3
-    LOGICAL                :: IsSLA
-    LOGICAL                :: IsPSC
+    LOGICAL             :: IsWL1
+    LOGICAL             :: IsWL2
+    LOGICAL             :: IsWL3
+    LOGICAL             :: IsSLA
+    LOGICAL             :: IsPSC
 
     !=================================================================
     ! RDAER begins here!
@@ -1244,11 +1200,6 @@ CONTAINS
        !-----------------------------------
        ! Use online aerosol concentrations
        !-----------------------------------
-       IF ( FIRST ) THEN
-          IF ( Input_Opt%amIRoot .and. Input_Opt%Verbose ) WRITE( 6, 100 )
-100       FORMAT( '     - RDAER: Using online SO4 NH4 NIT!' )
-       ENDIF
-
        !$OMP PARALLEL DO                                                     &
        !$OMP DEFAULT( SHARED                                                )&
        !$OMP PRIVATE( I, J, L                                               )&
@@ -1285,11 +1236,6 @@ CONTAINS
        !-----------------------------------
        ! Use online aerosol concentrations
        !-----------------------------------
-       IF ( FIRST ) THEN
-          IF ( Input_Opt%amIRoot .and. Input_Opt%Verbose ) WRITE( 6, 110 )
-110       FORMAT( '     - RDAER: Using online BCPI OCPI BCPO OCPO!' )
-       ENDIF
-
        !$OMP PARALLEL DO                                                     &
        !$OMP DEFAULT( SHARED                                                )&
        !$OMP PRIVATE( I, J, L                                               )&
@@ -1338,13 +1284,6 @@ CONTAINS
        !-----------------------------------
        ! Use online aerosol concentrations
        !-----------------------------------
-       IF ( FIRST ) THEN
-          IF ( Input_Opt%amIRoot .and. Input_Opt%Verbose ) THEN
-             WRITE( 6, 120 )
-120          FORMAT( '     - RDAER: Using online SALA SALC' )
-          ENDIF
-       ENDIF
-
        !$OMP PARALLEL DO                                                     &
        !$OMP DEFAULT( SHARED                                                )&
        !$OMP PRIVATE( I, J, L                                               )&
@@ -1383,20 +1322,6 @@ CONTAINS
     !
     ! Scaling is sufficient for the surface area calculation
     !=================================================================
-    ! Representative aerosol densities (kg/m3):
-    MSDENS(1) = State_Chm%SpcData(id_SO4)%Info%Density
-    MSDENS(2) = State_Chm%SpcData(id_BCPI)%Info%Density
-    IF ( IS_POA ) THEN
-       MSDENS(3) = State_Chm%SpcData(id_POA1)%Info%Density
-    ELSE IF ( IS_OCPI ) THEN
-       MSDENS(3) = State_Chm%SpcData(id_OCPI)%Info%Density
-    ENDIF
-    MSDENS(4) = State_Chm%SpcData(id_SALA)%Info%Density
-    MSDENS(5) = State_Chm%SpcData(id_SALC)%Info%Density
-
-    ! These default values unused (actively retrieved from ucx_mod)
-    MSDENS(NRHAER+1) = 1700.0d0 ! SSA/STS
-    MSDENS(NRHAER+2) = 1000.0d0 ! NAT/ice PSC
 
     !set default values for RH index array
     IRHARR(:,:,:)=1
@@ -2299,9 +2224,6 @@ CONTAINS
     ACLRADIUS   => NULL()
     ACLAREA     => NULL()
 
-    ! Reset first-time flag
-    FIRST = .FALSE.
-
   END SUBROUTINE RDAER
 !EOC
 !------------------------------------------------------------------------------
@@ -2460,6 +2382,43 @@ CONTAINS
           SpcInfo => NULL()
 
        ENDDO
+
+       !---------------------------------------------------------------------
+       ! Precompute representative aerosol densities (kg/m3):
+       !---------------------------------------------------------------------
+       MSDENS(1) = State_Chm%SpcData(id_SO4)%Info%Density
+       MSDENS(2) = State_Chm%SpcData(id_BCPI)%Info%Density
+       IF ( IS_POA ) THEN
+          MSDENS(3) = State_Chm%SpcData(id_POA1)%Info%Density
+       ELSE IF ( IS_OCPI ) THEN
+          MSDENS(3) = State_Chm%SpcData(id_OCPI)%Info%Density
+       ENDIF
+       MSDENS(4) = State_Chm%SpcData(id_SALA)%Info%Density
+       MSDENS(5) = State_Chm%SpcData(id_SALC)%Info%Density
+
+       ! These default values unused (actively retrieved from ucx_mod)
+       MSDENS(NRHAER+1) = 1700.0d0 ! SSA/STS
+       MSDENS(NRHAER+2) = 1000.0d0 ! NAT/ice PSC
+
+       !---------------------------------------------------------------------
+       ! Echo verbose output, moved from RDAER
+       !---------------------------------------------------------------------
+       IF ( Input_Opt%amIRoot .and. Input_Opt%Verbose ) THEN
+          IF ( Input_Opt%LSULF  ) WRITE( 6, 100 )
+          IF ( Input_Opt%LCARB  ) WRITE( 6, 110 )
+          IF ( Input_Opt%LSSALT ) WRITE( 6, 120 )
+ 100      FORMAT( '     - INIT_AEROSOL: Using online SO4 NH4 NIT!'          )
+ 110      FORMAT( '     - INIT_AEROSOL: Using online BCPI OCPI BCPO OCPO!'  )
+ 120      FORMAT( '     - INIT_AEROSOL: Using online SALA SALC'             )
+
+       ENDIF
+
+#ifdef TOMAS
+       !---------------------------------------------------------------------
+       ! Compute bin indices for each of the TOMAS dust species
+       !---------------------------------------------------------------------
+       CALL Precompute_TOMAS_Dust_Reff_Bins( Input_Opt, State_Chm )
+#endif
     ENDIF
 
     !========================================================================
@@ -3239,5 +3198,84 @@ CONTAINS
     REAA => NULL()
 
   END SUBROUTINE Init_Growth_Factors
+!EOC
+#ifdef TOMAS
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
+! !IROUTINE: Precompute_TOMAS_Dust_Reff_Bins
+!
+! !DESCRIPTION: Compute the TOMAS dust bin index for each TOMAS dust species
+!  as a function of effective radius.  This only needs to be done at startup.
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE Precompute_TOMAS_Dust_Reff_Bins( Input_Opt, State_Chm )
+!
+! !USES:
+!
+    USE Input_Opt_Mod, ONLY : OptInput
+    USE State_Chm_Mod, ONLY : ChmState
+!
+! !INPUT PARAMETERS:
+!
+    TYPE(OptInput), INTENT(IN) :: Input_Opt
+    TYPE(ChmState), INTENT(IN) :: State_Chm
+!
+! !REVISION HISTORY:
+!  02 Dec 2026 - R. Yantosca - Initial version
+!  See the subsequent Git history with the gitk browser!
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    ! Scalars
+    INTEGER  :: K, N
+    REAL(fp) :: Reff
+
+    !========================================================================
+    ! Precompute_TOMAS_Dust_Reff_Bins begins here!
+    !========================================================================
+
+    ! Initialize
+    TomasDustReffBin = 0
+
+    ! Exit if dust species aren't used in this run
+    IF ( .not. Input_Opt%LDUST ) RETURN
+
+    ! Loop over the # of TOMAS dust bins
+    DO K = 1, State_Chm%nTomasBins
+
+       ! Get the overall species index for species K
+       N    = id_DUST01 + K - 1
+
+       ! Effective aerosol radius [m]
+       Reff = State_Chm%SpcData(N)%Info%Radius
+
+       ! Determine the bin index
+       IF ( Reff < 0.2e-6_fp   ) THEN
+          TomasDustReffBin(K) = 1
+       ELSE IF ( Reff < 0.325e-6_fp ) THEN
+          TomasDustReffBin(K) = 2
+       ELSE IF ( Reff < 0.6e-6_fp ) THEN
+          TomasDustReffBin(K) = 3
+       ELSE IF ( Reff < 1.15e-6_fp ) THEN
+          TomasDustReffBin(K) = 4
+       ELSE IF ( Reff < 2.0e-6_fp ) THEN
+          TomasDustReffBin(K) = 5
+       ELSE IF ( Reff < 3.25e-6_fp ) THEN
+          TomasDustReffBin(K) = 6
+       ELSE
+          TomasDustReffBin(K) = 7
+       ENDIF
+    ENDDO
+
+  END SUBROUTINE Precompute_TOMAS_Dust_Reff_Bins
+#endif
 !EOC
 END MODULE AEROSOL_MOD
