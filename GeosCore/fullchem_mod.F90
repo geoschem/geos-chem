@@ -2424,7 +2424,8 @@ CONTAINS
        ENDDO
        !$OMP END PARALLEL DO
 
-       IF ( Input_Opt%amIRoot ) THEN
+       ! Per-timestep diagnostic line (verbose runs only)
+       IF ( Input_Opt%amIRoot .and. Input_Opt%Verbose ) THEN
           WRITE( 6, '(a,i4,a,i7,a,i5,a,f8.3,a,f8.3,a,f8.3,a,f9.2,a,f9.2)' )  &
                'GC_GPU_CHEM: call', GpuNcalls, ' nCell=', nCell,             &
                ' nFail=', nFail, ' api_s=', gpuTa, ' kernel_s=', gpuTk,      &
@@ -2707,7 +2708,8 @@ CONTAINS
        HybCellsCpu = HybCellsCpu + nCpu
        HybTcpu     = HybTcpu     + tCpuMax
        HybTsolve   = HybTsolve   + tRegion
-       IF ( Input_Opt%amIRoot ) THEN
+       ! Per-timestep diagnostic lines (verbose runs only)
+       IF ( Input_Opt%amIRoot .and. Input_Opt%Verbose ) THEN
           WRITE( 6, '(a,i4,a,i7,a,i7,a,f6.3,a,i2,a,f8.3,a,f8.3,a,f8.3,a,f8.3,a,i4,a,f9.2,a,f9.2,a,f9.2)' ) &
                'GC_HYB_CHEM: call', GpuNcalls, ' nGpu=', nGpu,               &
                ' nCpu=', nCpu, ' frac=', HybWorkFrac, ' ndev=', nDevUse,     &
@@ -3265,10 +3267,13 @@ CONTAINS
        GpuTapi    = GpuTapi    + gpuTa
        GpuTkernel = GpuTkernel + gpuTk
        GpuTwall   = GpuTwall   + gpuTw
-       WRITE( 6, '(a,i3,a,i4,a,i7,a,i7,a,f8.3,a,f8.3,a,i4,a,f9.2)' )        &
-            'GC_HYB_GCHP: rank', shm_rank, ' call', GpuNcalls,              &
-            ' nGpu=', nGpu, ' of', NCELL_total, ' t_gpu=', gpuTw,           &
-            ' kernel=', gpuTk, ' nFail=', nFail, ' cum_gpu=', GpuTwall
+       ! Per-timestep diagnostic line (verbose runs only)
+       IF ( Input_Opt%Verbose ) THEN
+          WRITE( 6, '(a,i3,a,i4,a,i7,a,i7,a,f8.3,a,f8.3,a,i4,a,f9.2)' )     &
+               'GC_HYB_GCHP: rank', shm_rank, ' call', GpuNcalls,           &
+               ' nGpu=', nGpu, ' of', NCELL_total, ' t_gpu=', gpuTw,        &
+               ' kernel=', gpuTk, ' nFail=', nFail, ' cum_gpu=', GpuTwall
+       ENDIF
        DEALLOCATE( BatchC0, BatchISTAT8, BatchRSTAT3, BatchIERR, BatchPerm )
     ENDIF
 #endif
@@ -3505,7 +3510,8 @@ CONTAINS
        CALL SYSTEM_CLOCK( hybC1 )
        tRegion   = REAL( hybC1 - hybC0, dp ) / REAL( gpuRate, dp )
        HybTsolve = HybTsolve + tRegion
-       IF ( shm_rank == 0 ) THEN
+       ! Per-timestep diagnostic line (verbose runs only)
+       IF ( shm_rank == 0 .and. Input_Opt%Verbose ) THEN
           WRITE( 6, '(a,i7,a,f8.3,a,f9.2)' ) 'GC_HYB_GCHP: node solve ncell=', &
                NCELL_total, ' t_loop=', tRegion, ' cum_loop=', HybTsolve
        ENDIF
