@@ -63,13 +63,13 @@ So an emissions change belongs in HEMCO, not here; a photolysis-rate change belo
 
 ### Host-model preprocessor macros
 
-Beyond GCClassic and GCHP, this code is also coupled into several external host models, each gated by its own macro. Rough usage, by occurrence count (`git grep -ow <MACRO> -- ':!*.md' | wc -l`, as of 14.8.0):
+Beyond GCClassic and GCHP, this code is also coupled into several external host models, each gated by its own macro. Rough usage, by occurrence count (`git grep -ow <MACRO> -- ':!*.md' | wc -l`, as of 14.8.1):
 
 | Macro | Uses | Set by |
 |---|---|---|
 | `MODEL_GEOS` | 215 | NASA GMAO GEOS (see `Interfaces/GEOS/`) |
 | `MODEL_CLASSIC` | 143 | this repo's CMake, via the GCClassic superproject |
-| `MODEL_CESM` | 120 | CESM/CAM-chem build (config templates in `run/CESM/`) |
+| `MODEL_CESM` | 121 | CESM/CAM-chem build (config templates in `run/CESM/`) |
 | `MODEL_WRF` | 77 | WRF-GC (`run/WRF/`) |
 | `MODEL_GCHP` | 34 | this repo's CMake, via the GCHP superproject |
 | `MODEL_BCC` | 14 | BCC (Beijing Climate Center) coupling |
@@ -88,7 +88,7 @@ Source is organized by role, not by scientific topic — a given "feature" (e.g.
 | `History/` | The netCDF diagnostics framework (`history_mod.F90` and the `histcontainer_`/`histitem_`/`metahist*` container types) that HISTORY.rc/diagnostics are built on |
 | `KPP/` | Chemical mechanisms — see "Modifying a chemical mechanism" below. Never hand-edit KPP-generated solver files (`gckpp_*`) |
 | `Interfaces/GCClassic/` | GEOS-Chem Classic driver (`main.F90`), built only when `MODEL_CLASSIC` |
-| `Interfaces/GCHP/` | GCHP gridded-component glue (`Chem_GridCompMod.F90`, `gchp_chunk_mod.F90`), built only when `MODEL_GCHP` |
+| `Interfaces/GCHP/` | GCHP gridded-component glue (`Chem_GridCompMod.F90`, `gchp_chunk_mod.F90`), built only when `MODEL_GCHP`. With the experimental `MAPL3` switch, `Interfaces/GCHP/CMakeLists.txt` builds `Chem_GridCompMod.mapl3.F90` instead, as a shared library whose state specs are generated from `GEOSChem_StateSpecs.acg` |
 | `Interfaces/GEOS/` | NASA GMAO GEOS glue (`geos_interface.F90`, `geos_aerocoupler.F90`, …), built by the GEOS build system, not by this CMake |
 | `GeosUtil/` | Generic utilities with no science content: grid (`gc_grid_mod.F90`), time (`time_mod.F90`), pressure, unit conversion, regridding, error handling, timers |
 | `NcdfUtil/` | netCDF I/O wrappers (`ncdf_mod.F90`, `m_netcdf_io_*.F90`) |
@@ -117,7 +117,7 @@ make -j && make install
 
 ### Configuration switches
 
-**This repo declares no `option()` at all.** The user-facing switches are declared by the superproject — for GCClassic, in `CMakeScripts/GC-ConfigureClassic.cmake` — and are only *consumed* here. The names, which is what matters when reading `#ifdef`s and CMake generator expressions:
+**This repo declares no `option()` at all.** The user-facing switches are declared by the superproject — for GCClassic, in `CMakeScripts/GC-ConfigureClassic.cmake` — and are only *consumed* here. The one exception is the experimental GCHP-with-MAPL3 build: inside `if(MAPL3)` + `if(MODEL_GCHP)`, the root `CMakeLists.txt` itself declares `RRTMG`, `TOMAS`, `LUO_WETDEP`, `FASTJX`, `KPPSA`, `MAPL3` and `MECH` as cache entries and sets the compile definitions (under MAPL2 that block lives in the GCHP repo). `MAPL3` is described in-source as "in development, not supported", and the `createRunDir.sh` option for it appears only when `GCHP_MAPL3_DEV=y` is set; its run-directory templates are in `run/GCHP/mapl3_config/`. The names, which is what matters when reading `#ifdef`s and CMake generator expressions:
 
 | Switch | Default | Effect |
 |---|---|---|
@@ -170,7 +170,7 @@ The script takes the mechanism *directory name* and only checks that the directo
 
 As of 14.8.0 the minimum KPP version is **3.5.0**, and the checked-in `fullchem`, `carbon`, and `Hg` solver files were generated with 3.5.0. The authoritative declaration is the `#MINVERSION` directive on line 1 of each mechanism's `<mech>.kpp` file (`gckpp.kpp` is a symlink to it), and **KPP itself enforces it** — `build_mechanism.sh` does no version checking of its own (its header comment still claims 2.3.0_gc), so the error you get from a too-old KPP comes from KPP, not the script.
 
-Always read `#MINVERSION` rather than the root `CHANGELOG.md` for this, and check every mechanism's — they can disagree. The 14.8.0 changelog section illustrates why: two bullets name 3.4.0 ("Regenerated fullchem solver files with KPP 3.4.0", "Updated the minimum version … from 3.2.0 to 3.4.0"), and a later bullet in the same section supersedes both ("Changed `#MINVERSION` to 3.5.0 in `Hg.kpp`, `fullchem.kpp` and `carbon.kpp`"). That bullet left out `custom`, whose `custom.kpp` stayed at 3.4.0 until it was bumped to 3.5.0 after the release (see `## [Unreleased]` in `CHANGELOG.md`). All four buildable mechanisms now declare 3.5.0. Note that `custom/` has no checked-in `gckpp_*` solver files, so it must be generated with `build_mechanism.sh custom` before it can be built.
+Always read `#MINVERSION` rather than the root `CHANGELOG.md` for this, and check every mechanism's — they can disagree. The 14.8.0 changelog section illustrates why: two bullets name 3.4.0 ("Regenerated fullchem solver files with KPP 3.4.0", "Updated the minimum version … from 3.2.0 to 3.4.0"), and a later bullet in the same section supersedes both ("Changed `#MINVERSION` to 3.5.0 in `Hg.kpp`, `fullchem.kpp` and `carbon.kpp`"). That bullet left out `custom`, whose `custom.kpp` was bumped to 3.5.0 only in 14.8.1. All four buildable mechanisms now declare 3.5.0. Note that `custom/` has no checked-in `gckpp_*` solver files, so it must be generated with `build_mechanism.sh custom` before it can be built.
 
 ### The mechanism symlink farm
 
@@ -235,7 +235,7 @@ There is a `README.md` at every level of `test/`.
 ## Contributing
 
 - **Target a development branch, not `main`.** Updates that do not change model output ("zero-diff" updates) go to `dev/no-diff-to-benchmark`. Updates that change model output go to the target version's branch, `dev/X.Y.Z` (e.g. `dev/14.9.0`). `main` receives only released versions. See `GOVERNANCE.md`.
-- **There is no build or test CI.** The only GitHub Actions workflow is `.github/workflows/stale.yml`, which runs on a schedule and never marks PRs stale. Nothing gates a PR automatically, so the `test/` drivers above plus GCST benchmark simulations are the whole verification story — do not wait for CI to report.
+- **There is no build or test CI.** The only GitHub Actions workflow is `.github/workflows/stale.yml`, which runs on a schedule and never marks PRs stale. `.github/dependabot.yml` is not a workflow: it opens monthly grouped PRs that bump GitHub Actions versions (today only those used by `stale.yml`). Those PRs target `main`, the default branch, so they are the one routine exception to the dev-branch rule above. Nothing gates a PR automatically, so the `test/` drivers above plus GCST benchmark simulations are the whole verification story — do not wait for CI to report.
 - `.github/PULL_REQUEST_TEMPLATE.md` requires: name and institution, a description of the update, **expected changes** (how it affects model output, with plots or tables), references for a science update, the related GitHub issue, and an **AI disclosure** section — "Please disclose if AI tools (e.g. Claude, ChatGPT) were used in the preparation of this pull request." Fill that in on any PR prepared with Claude Code.
 - `.gitattributes` sets `* text=auto eol=lf`. Never introduce CRLF line endings into `.sh`, `.F90`, `.rc`, or `.yml` files — they break shebangs and Fortran preprocessing on the Linux/HPC systems this is built on.
 - Issue reports go through the forms in `.github/ISSUE_TEMPLATE/`; blank issues are disabled.
@@ -253,7 +253,7 @@ There is a `README.md` at every level of `test/`.
   cd .release
   ./changeVersionNumbers.sh 14.9.0
   ```
-  It updates only three files — `CHANGELOG.md`, `KPP/fullchem/CHANGELOG_fullchem.md`, and `CITATION.cff` — and it stamps today's date, not the release date. Because `sed` exits 0 whether or not its pattern matched, the changelog edits report success even when a file has no `[Unreleased]` heading and nothing changed. Check that those edits actually landed. The script turns each `[Unreleased]` heading into the version heading, so after a release add a fresh `## [Unreleased] - TBD` to both changelogs. `CHANGELOG_fullchem.md` went through the 14.8.0 release without one. (The `CITATION.cff` edits are checked with `grep` and exit with an error if they did not land.) It does **not** touch the `Version:` headers in `KPP/fullchem/fullchem.eqn` and `KPP/custom/custom.eqn`, nor the `GC_X.Y.Z/` restart-data paths in `run/GCHP/createRunDir.sh` and `run/shared/download_data.yml` (those should change only when new benchmark restart files exist). `.zenodo.json` has no version field — Zenodo takes it from the git tag. After a bump, `git grep` the old version to confirm nothing was missed.
+  It updates only three files — `CHANGELOG.md`, `KPP/fullchem/CHANGELOG_fullchem.md`, and `CITATION.cff` — and it stamps today's date, not the release date. Because `sed` exits 0 whether or not its pattern matched, the changelog edits report success even when a file has no `[Unreleased]` heading and nothing changed. Check that those edits actually landed. The script turns each `[Unreleased]` heading into the version heading, so after a release add a fresh `## [Unreleased] - TBD` to both changelogs. The script converts `CHANGELOG_fullchem.md`'s heading even when it has no entries, which leaves an empty version section; for a release that does not change the mechanism, either remove that empty section afterwards or bump the main changelog by hand and leave the fullchem `[Unreleased]` heading in place. Its progress messages say "GCClassic version updated" even though it is editing this repo's files. (The `CITATION.cff` edits are checked with `grep` and exit with an error if they did not land.) It does **not** touch the `Version:` headers in `KPP/fullchem/fullchem.eqn` and `KPP/custom/custom.eqn`, nor the `GC_X.Y.Z/` restart-data paths in `run/GCHP/createRunDir.sh` and `run/shared/download_data.yml` (those should change only when new benchmark restart files exist). `.zenodo.json` has no version field — Zenodo takes it from the git tag. After a bump, `git grep` the old version to confirm nothing was missed.
 
 ## Documentation
 

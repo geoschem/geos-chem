@@ -79,7 +79,7 @@ function main() {
     for file in ${files[@]}; do
 	replace "${pattern}" "\[${version}\] - ${date}" "${file}"
         [[ $? -ne 0 ]] && exitWithError "${file}"
-        echo "GCClassic version updated to ${version} in ${file}"
+        echo "GEOS-Chem version updated to ${version} in ${file}"
     done
 
     #========================================================================
@@ -98,7 +98,7 @@ function main() {
     # sed exits 0 even when nothing matched, so confirm both edits landed
     grep -qx "version: ${version}" "CITATION.cff"    || exitWithError "CITATION.cff"
     grep -qx "date-released: ${date}" "CITATION.cff" || exitWithError "CITATION.cff"
-    echo "GCClassic version updated to ${version} in CITATION.cff"
+    echo "GEOS-Chem version updated to ${version} in CITATION.cff"
 
     # Return to the starting directory
     cd "${thisDir}"

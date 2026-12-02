@@ -32,10 +32,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Updated `SET_SO2` in `KPP/fullchem/fullchem_SulfurChemFuncs.F90` to ensure `RC` and `size_res` are defined before exiting
 - Changed scheduling from `DYNAMIC` to `STATIC` in parallel loops with uniform work per grid box (`aerosol_mod`, `sulfate_mod`, `ucx_mod`, `diagnostics_mod`, `wetscav_mod`)
 - Changed scheduling to `SCHEDULE( STATIC, State_Grid%NX  )`, in parallel loops where most of the work is done near the top of the atmosphere
- - Updated the Intel VTune scripts (for Harvard Cannon) to move profiling output to its own folder and to generate reports automatically
 - Updated MAPL3 code for compatibility with latest MAPL develop branch without breaking changes for MAPL2
 - Optimized parallel loops in `GeosUtil`, `History`, and `ObsPack` source code modules
-- Updated `GeosCore/timers_mod.F90` to use `OMP_GET_MAX_THREADS` instead of `OMP_GET_NUM_THREADS`
+- Updated `GeosUtil/timers_mod.F90` to use `OMP_GET_MAX_THREADS` instead of `OMP_GET_NUM_THREADS`
 
 ### Fixed
 - Fixed parallelization errors in `GeosCore/apm_driv_mod.F90`
@@ -51,17 +50,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Fixed race condition on longitude & latitude in routine `Ocean_Mercury_Flux` (in `GeosCore/ocean_mercury_mod.F90`)
 - Fixed nondeterministic APM results caused by the uninitialized counter `NCOAG4` in `APM_PHYS`; it is now stored in `NCOAG3D` between timesteps
 - Fixed copy-paste errors in `INIT_APM3D` and `APM_RADFDRIV` that prevented certain variables from being initialized before being used
-- Fixed incorrect POG1, POG2, and STYR entries in the`GFED4_CLIMATOLOGY` sections of the `HEMCO_Config.rc.fullchem` template files
+- Fixed incorrect POG1, POG2, and STYR entries in the `GFED4_CLIMATOLOGY` sections of the `HEMCO_Config.rc.fullchem` template files
 
 ### Removed
 - Removed invalid OpenMP directives from the `MPI_LOAD_BALANCE` block of `GeosCore/fullchem_mod.F90`, which caused GCHP compilation to fail with `-DOMP=ON`
 - Removed confusing comments from `KPP/fullchem/fullchem_HetStateFuncs.F90`
-- Took out (((METEOROLOGY brackets in HEMCO_Config.rc.carbon, as GCHP uses ExtData instead. 
+- Took out `(((METEOROLOGY` brackets in `HEMCO_Config.rc.carbon`, as GCHP uses ExtData instead. 
 - Removed TAB characters in `HEMCO_Config.rc.carbon` templates for GC-Classic and GCHP
 - Removed redundant zeroing of the `FSOL` array, which was a significant computational bottleneck
 - Removed unused variables `ISTATUS`, `RCNTRL`, and `RSTATE` from `GeosCore/carbon_gases_mod.F90`
 - Removed nested parallel loops in `GeosCore/vdiff_mod.F90` and `GeosCore/tpcore_fvdas_mod.F90`; they just add overhead
-- Removed `USE` statement importing `OCEAN_MERCURY_FLUX` from routine `EMISSMERCURY`; it not called and is thus dead code
+- Removed `USE` statement importing `OCEAN_MERCURY_FLUX` from routine `EMISSMERCURY`; it's not called and is thus dead code
 - Removed nested `!$OMP PARALLEL` clauses from `ConvertBox*` routines in `GeosUtil/unitconv_mod.F90`
 
 ## [14.8.0] - 2026-09-11
