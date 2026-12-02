@@ -2483,6 +2483,246 @@ CONTAINS
 !------------------------------------------------------------------------------
 !BOP
 !
+! !IROUTINE: Init_Growth_Factors
+!
+! !DESCRIPTION: Initializes the SIA_GROWTH, ORG_GROWTH, and SSA_GROWTH
+!  factors at 35% relative humidity.
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE Init_Growth_Factors( Input_Opt, State_Chm, RC )
+!
+! !USES:
+!
+    USE ErrCode_Mod
+    USE Input_Opt_Mod, ONLY : OptInput
+    USE State_Chm_Mod, ONLY : ChmState
+!
+! !INPUT PARAMETERS:
+!
+    TYPE(OptInput), INTENT(IN)    :: Input_Opt   ! Input Options object
+!
+! !INPUT/OUTPUT PARAMETERS:
+!
+    TYPE(ChmState), INTENT(INOUT) :: State_Chm   ! Chemistry state object
+!
+! !OUTPUT PARAMETERS:
+!
+    INTEGER,        INTENT(OUT)   :: RC          ! Success or failure?
+!
+! !REVISION HISTORY:
+!  01 Dec 2026 - R. Yantosca - Initial version
+!  See the subsequent Git history with the gitk browser!
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    ! Scalars
+    REAL(fp)            :: rad_dry
+    REAL(fp)            :: rad_wet
+    REAL(fp)            :: rho_dry
+
+    ! Pointers
+    REAL*8,   POINTER   :: REAA(:,:,:)
+
+    ! Strings
+    CHARACTER(LEN=255)  :: errMsg
+    CHARACTER(LEN=255)  :: thisLoc
+!
+! !DEFINED PARAMETERS:
+!
+!%%%INTEGER,  PARAMETER :: k_SO4   = 1          ! Index of SO4 in REAA
+    INTEGER,  PARAMETER :: k_ORG   = 3          ! Index of ORG in REAA
+    INTEGER,  PARAMETER :: k_SSA   = 4          ! Index of SSA in REAA
+    REAL(fp), PARAMETER :: rho_wet = 1000.0_fp  ! Density of H2O [kg/m3]
+
+    !========================================================================
+    ! Init_Growth_Factors begins here!
+    !========================================================================
+
+    ! Initialize
+    RC      =  GC_SUCCESS
+    REAA    => State_Chm%Phot%REAA
+    errMsg  =  ''
+    thisLoc =  &
+     ' -> at Init_Growth_Factors (in module GeosCore/aerosol_mod.F90)'
+
+    !========================================================================
+    ! Compute growth factors at 35% RH
+    !
+    ! GF = 1 + [ ( r_wet / r_dry )^3 -1 ] * [ rho_wet / rho_dry ]
+    !
+    ! and use rho_wet = 1000 kg/m3
+    !========================================================================
+
+    !------------------------------------------------------------------------
+    ! Growth factor for SO4 + NIT + NH4
+    ! DRg = 6. choice of dry size doesn't affect volume growth ratio (hzhu)
+    !------------------------------------------------------------------------
+    !%%% NOTE: Leave this code here in case we want to restore it one day,
+    !%%% Also be sure to uncomment k_SO4 in the parameters section above.
+    !Rad_dry    = REAA(1,k_SO4,State_Chm%Phot%DRg)
+    !
+    !Rad_wet    =  REAA(1,k_SO4,State_Chm%Phot%DRg)                           &
+    !           + 35.0_fp                                                     &
+    !           * ( REAA(2,k_SO4,State_Chm%Phot%DRg) -                        &
+    !               REAA(1,k_SO4,State_Chm%Phot%DRg)   )                      &
+    !           / 50.0_fp
+    !
+    !rho_dry    = State_Chm%SpcData(id_SO4)%Info%Density
+    !
+    !SIA_GROWTH = 1 + ( ( ( Rad_wet / Rad_dry )**3 - 1 ) *                    &
+    !                     ( Rho_wet / Rho_dry )            )
+
+    ! Force SIA growth to 1.1 to treat as partially crystalline
+    SIA_GROWTH = 1.1_fp
+
+    !------------------------------------------------------------------------
+    ! Growth factor for OCPI + SOA
+    !------------------------------------------------------------------------
+    rad_dry    = REAA(1,k_ORG,State_Chm%Phot%DRg)
+
+    rad_wet    = REAA(1,k_ORG,State_Chm%Phot%DRg)                            &
+               + 35.0_fp                                                     &
+               * ( REAA(2,k_ORG,State_Chm%Phot%DRg) -                        &
+                   REAA(1,k_ORG,State_Chm%Phot%DRg)   )                      &
+               / 50.0_fp
+
+    IF ( IS_POA ) THEN
+       rho_dry = State_Chm%SpcData(id_POA1)%Info%Density
+    ELSE IF ( IS_OCPI ) THEN
+       rho_dry = State_Chm%SpcData(id_OCPI)%Info%Density
+    ELSE
+       errMsg = 'Cannot set ORG_GROWTH scale factor because both ' //        &
+                'POA1 and OCPI species are undefined!'
+       CALL GC_Error( errMsg, RC, thisLoc )
+       REAA => NULL()
+       RETURN
+    ENDIF
+
+    ORG_GROWTH = 1 + ( ( ( rad_wet / rad_dry )**3 - 1 ) *                    &
+                         ( rho_wet / rho_dry )            )
+
+    !------------------------------------------------------------------------
+    ! Growth factor for SALA
+    !------------------------------------------------------------------------
+    rad_dry    = REAA(1,k_SSA,State_Chm%Phot%DRg)
+
+    rad_wet    = REAA(1,k_SSA,State_Chm%Phot%DRg)                            &
+               + 35.0_fp                                                     &
+               * ( REAA(2,k_SSA,State_Chm%Phot%DRg) -                        &
+                   REAA(1,k_SSA,State_Chm%Phot%DRg)   )                      &
+               / 50.0_fp
+
+    rho_dry    = State_Chm%SpcData(id_SALA)%Info%Density
+
+    SSA_GROWTH = 1 + ( ( ( rad_wet / rad_dry )**3 - 1 ) *                    &
+                         ( rho_wet / rho_dry )            )
+
+    !========================================================================
+    ! Print values to log file
+    !========================================================================
+    IF ( Input_Opt%Verbose ) THEN
+       WRITE( 6, '(a)'       ) 'Growth factors at 35% RH:'
+       WRITE( 6, '(f5.2, a)' ) SIA_GROWTH, ' for SO4, NIT, and NH4'
+       WRITE( 6, '(f5.2, a)' ) ORG_GROWTH, ' for OCPI and SOA'
+       WRITE( 6, '(f5.2, a)' ) SSA_GROWTH, ' for SALA'
+    ENDIF
+
+    !========================================================================
+    ! Cleanup and quit
+    !========================================================================
+    REAA => NULL()
+
+  END SUBROUTINE Init_Growth_Factors
+!EOC
+#ifdef TOMAS
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
+! !IROUTINE: Precompute_TOMAS_Dust_Reff_Bins
+!
+! !DESCRIPTION: Compute the TOMAS dust bin index for each TOMAS dust species
+!  as a function of effective radius.  This only needs to be done at startup.
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE Precompute_TOMAS_Dust_Reff_Bins( Input_Opt, State_Chm )
+!
+! !USES:
+!
+    USE Input_Opt_Mod, ONLY : OptInput
+    USE State_Chm_Mod, ONLY : ChmState
+!
+! !INPUT PARAMETERS:
+!
+    TYPE(OptInput), INTENT(IN) :: Input_Opt
+    TYPE(ChmState), INTENT(IN) :: State_Chm
+!
+! !REVISION HISTORY:
+!  02 Dec 2026 - R. Yantosca - Initial version
+!  See the subsequent Git history with the gitk browser!
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    ! Scalars
+    INTEGER  :: K, N
+    REAL(fp) :: Reff
+
+    !========================================================================
+    ! Precompute_TOMAS_Dust_Reff_Bins begins here!
+    !========================================================================
+
+    ! Initialize
+    TomasDustReffBin = 0
+
+    ! Exit if dust species aren't used in this run
+    IF ( .not. Input_Opt%LDUST ) RETURN
+
+    ! Loop over the # of TOMAS dust bins
+    DO K = 1, State_Chm%nTomasBins
+
+       ! Get the overall species index for species K
+       N    = id_DUST01 + K - 1
+
+       ! Effective aerosol radius [m]
+       Reff = State_Chm%SpcData(N)%Info%Radius
+
+       ! Determine the bin index
+       IF ( Reff < 0.2e-6_fp   ) THEN
+          TomasDustReffBin(K) = 1
+       ELSE IF ( Reff < 0.325e-6_fp ) THEN
+          TomasDustReffBin(K) = 2
+       ELSE IF ( Reff < 0.6e-6_fp ) THEN
+          TomasDustReffBin(K) = 3
+       ELSE IF ( Reff < 1.15e-6_fp ) THEN
+          TomasDustReffBin(K) = 4
+       ELSE IF ( Reff < 2.0e-6_fp ) THEN
+          TomasDustReffBin(K) = 5
+       ELSE IF ( Reff < 3.25e-6_fp ) THEN
+          TomasDustReffBin(K) = 6
+       ELSE
+          TomasDustReffBin(K) = 7
+       ENDIF
+    ENDDO
+
+  END SUBROUTINE Precompute_TOMAS_Dust_Reff_Bins
+!EOC
+#endif
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
 ! !IROUTINE: rd_aod
 !
 ! !DESCRIPTION: Subroutine RD\_AOD reads aerosol phase functions that are
@@ -3037,245 +3277,5 @@ CONTAINS
     WVAA          => NULL()
 
   END SUBROUTINE CALC_AOD
-!EOC
-!------------------------------------------------------------------------------
-!                  GEOS-Chem Global Chemical Transport Model                  !
-!------------------------------------------------------------------------------
-!BOP
-!
-! !IROUTINE: Init_Growth_Factors
-!
-! !DESCRIPTION: Initializes the SIA_GROWTH, ORG_GROWTH, and SSA_GROWTH
-!  factors at 35% relative humidity.
-!\\
-!\\
-! !INTERFACE:
-!
-  SUBROUTINE Init_Growth_Factors( Input_Opt, State_Chm, RC )
-!
-! !USES:
-!
-    USE ErrCode_Mod
-    USE Input_Opt_Mod, ONLY : OptInput
-    USE State_Chm_Mod, ONLY : ChmState
-!
-! !INPUT PARAMETERS:
-!
-    TYPE(OptInput), INTENT(IN)    :: Input_Opt   ! Input Options object
-!
-! !INPUT/OUTPUT PARAMETERS:
-!
-    TYPE(ChmState), INTENT(INOUT) :: State_Chm   ! Chemistry state object
-!
-! !OUTPUT PARAMETERS:
-!
-    INTEGER,        INTENT(OUT)   :: RC          ! Success or failure?
-!
-! !REVISION HISTORY:
-!  01 Dec 2026 - R. Yantosca - Initial version
-!  See the subsequent Git history with the gitk browser!
-!EOP
-!------------------------------------------------------------------------------
-!BOC
-!
-! !LOCAL VARIABLES:
-!
-    ! Scalars
-    REAL(fp)            :: rad_dry
-    REAL(fp)            :: rad_wet
-    REAL(fp)            :: rho_dry
-
-    ! Pointers
-    REAL*8,   POINTER   :: REAA(:,:,:)
-
-    ! Strings
-    CHARACTER(LEN=255)  :: errMsg
-    CHARACTER(LEN=255)  :: thisLoc
-!
-! !DEFINED PARAMETERS:
-!
-!%%%INTEGER,  PARAMETER :: k_SO4   = 1          ! Index of SO4 in REAA
-    INTEGER,  PARAMETER :: k_ORG   = 3          ! Index of ORG in REAA
-    INTEGER,  PARAMETER :: k_SSA   = 4          ! Index of SSA in REAA
-    REAL(fp), PARAMETER :: rho_wet = 1000.0_fp  ! Density of H2O [kg/m3]
-
-    !========================================================================
-    ! Init_Growth_Factors begins here!
-    !========================================================================
-
-    ! Initialize
-    RC      =  GC_SUCCESS
-    REAA    => State_Chm%Phot%REAA
-    errMsg  =  ''
-    thisLoc =  &
-     ' -> at Init_Growth_Factors (in module GeosCore/aerosol_mod.F90)'
-
-    !========================================================================
-    ! Compute growth factors at 35% RH
-    !
-    ! GF = 1 + [ ( r_wet / r_dry )^3 -1 ] * [ rho_wet / rho_dry ]
-    !
-    ! and use rho_wet = 1000 kg/m3
-    !========================================================================
-
-    !------------------------------------------------------------------------
-    ! Growth factor for SO4 + NIT + NH4
-    ! DRg = 6. choice of dry size doesn't affect volume growth ratio (hzhu)
-    !------------------------------------------------------------------------
-    !%%% NOTE: Leave this code here in case we want to restore it one day,
-    !%%% Also be sure to uncomment k_SO4 in the parameters section above.
-    !Rad_dry    = REAA(1,k_SO4,State_Chm%Phot%DRg)
-    !
-    !Rad_wet    =  REAA(1,k_SO4,State_Chm%Phot%DRg)                           &
-    !           + 35.0_fp                                                     &
-    !           * ( REAA(2,k_SO4,State_Chm%Phot%DRg) -                        &
-    !               REAA(1,k_SO4,State_Chm%Phot%DRg)   )                      &
-    !           / 50.0_fp
-    !
-    !rho_dry    = State_Chm%SpcData(id_SO4)%Info%Density
-    !
-    !SIA_GROWTH = 1 + ( ( ( Rad_wet / Rad_dry )**3 - 1 ) *                    &
-    !                     ( Rho_wet / Rho_dry )            )
-
-    ! Force SIA growth to 1.1 to treat as partially crystalline
-    SIA_GROWTH = 1.1_fp
-
-    !------------------------------------------------------------------------
-    ! Growth factor for OCPI + SOA
-    !------------------------------------------------------------------------
-    rad_dry    = REAA(1,k_ORG,State_Chm%Phot%DRg)
-
-    rad_wet    = REAA(1,k_ORG,State_Chm%Phot%DRg)                            &
-               + 35.0_fp                                                     &
-               * ( REAA(2,k_ORG,State_Chm%Phot%DRg) -                        &
-                   REAA(1,k_ORG,State_Chm%Phot%DRg)   )                      &
-               / 50.0_fp
-
-    IF ( IS_POA ) THEN
-       rho_dry = State_Chm%SpcData(id_POA1)%Info%Density
-    ELSE IF ( IS_OCPI ) THEN
-       rho_dry = State_Chm%SpcData(id_OCPI)%Info%Density
-    ELSE
-       errMsg = 'Cannot set ORG_GROWTH scale factor because both ' //        &
-                'POA1 and OCPI species are undefined!'
-       CALL GC_Error( errMsg, RC, thisLoc )
-       REAA => NULL()
-       RETURN
-    ENDIF
-
-    ORG_GROWTH = 1 + ( ( ( rad_wet / rad_dry )**3 - 1 ) *                    &
-                         ( rho_wet / rho_dry )            )
-
-    !------------------------------------------------------------------------
-    ! Growth factor for SALA
-    !------------------------------------------------------------------------
-    rad_dry    = REAA(1,k_SSA,State_Chm%Phot%DRg)
-
-    rad_wet    = REAA(1,k_SSA,State_Chm%Phot%DRg)                            &
-               + 35.0_fp                                                     &
-               * ( REAA(2,k_SSA,State_Chm%Phot%DRg) -                        &
-                   REAA(1,k_SSA,State_Chm%Phot%DRg)   )                      &
-               / 50.0_fp
-
-    rho_dry    = State_Chm%SpcData(id_SALA)%Info%Density
-
-    SSA_GROWTH = 1 + ( ( ( rad_wet / rad_dry )**3 - 1 ) *                    &
-                         ( rho_wet / rho_dry )            )
-
-    !========================================================================
-    ! Print values to log file
-    !========================================================================
-    IF ( Input_Opt%Verbose ) THEN
-       WRITE( 6, '(a)'       ) 'Growth factors at 35% RH:'
-       WRITE( 6, '(f5.2, a)' ) SIA_GROWTH, ' for SO4, NIT, and NH4'
-       WRITE( 6, '(f5.2, a)' ) ORG_GROWTH, ' for OCPI and SOA'
-       WRITE( 6, '(f5.2, a)' ) SSA_GROWTH, ' for SALA'
-    ENDIF
-
-    !========================================================================
-    ! Cleanup and quit
-    !========================================================================
-    REAA => NULL()
-
-  END SUBROUTINE Init_Growth_Factors
-!EOC
-#ifdef TOMAS
-!------------------------------------------------------------------------------
-!                  GEOS-Chem Global Chemical Transport Model                  !
-!------------------------------------------------------------------------------
-!BOP
-!
-! !IROUTINE: Precompute_TOMAS_Dust_Reff_Bins
-!
-! !DESCRIPTION: Compute the TOMAS dust bin index for each TOMAS dust species
-!  as a function of effective radius.  This only needs to be done at startup.
-!\\
-!\\
-! !INTERFACE:
-!
-  SUBROUTINE Precompute_TOMAS_Dust_Reff_Bins( Input_Opt, State_Chm )
-!
-! !USES:
-!
-    USE Input_Opt_Mod, ONLY : OptInput
-    USE State_Chm_Mod, ONLY : ChmState
-!
-! !INPUT PARAMETERS:
-!
-    TYPE(OptInput), INTENT(IN) :: Input_Opt
-    TYPE(ChmState), INTENT(IN) :: State_Chm
-!
-! !REVISION HISTORY:
-!  02 Dec 2026 - R. Yantosca - Initial version
-!  See the subsequent Git history with the gitk browser!
-!EOP
-!------------------------------------------------------------------------------
-!BOC
-!
-! !LOCAL VARIABLES:
-!
-    ! Scalars
-    INTEGER  :: K, N
-    REAL(fp) :: Reff
-
-    !========================================================================
-    ! Precompute_TOMAS_Dust_Reff_Bins begins here!
-    !========================================================================
-
-    ! Initialize
-    TomasDustReffBin = 0
-
-    ! Exit if dust species aren't used in this run
-    IF ( .not. Input_Opt%LDUST ) RETURN
-
-    ! Loop over the # of TOMAS dust bins
-    DO K = 1, State_Chm%nTomasBins
-
-       ! Get the overall species index for species K
-       N    = id_DUST01 + K - 1
-
-       ! Effective aerosol radius [m]
-       Reff = State_Chm%SpcData(N)%Info%Radius
-
-       ! Determine the bin index
-       IF ( Reff < 0.2e-6_fp   ) THEN
-          TomasDustReffBin(K) = 1
-       ELSE IF ( Reff < 0.325e-6_fp ) THEN
-          TomasDustReffBin(K) = 2
-       ELSE IF ( Reff < 0.6e-6_fp ) THEN
-          TomasDustReffBin(K) = 3
-       ELSE IF ( Reff < 1.15e-6_fp ) THEN
-          TomasDustReffBin(K) = 4
-       ELSE IF ( Reff < 2.0e-6_fp ) THEN
-          TomasDustReffBin(K) = 5
-       ELSE IF ( Reff < 3.25e-6_fp ) THEN
-          TomasDustReffBin(K) = 6
-       ELSE
-          TomasDustReffBin(K) = 7
-       ENDIF
-    ENDDO
-
-  END SUBROUTINE Precompute_TOMAS_Dust_Reff_Bins
-#endif
 !EOC
 END MODULE AEROSOL_MOD
