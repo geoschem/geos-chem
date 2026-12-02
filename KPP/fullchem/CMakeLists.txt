@@ -54,7 +54,10 @@ add_library(KPP
   fullchem_HetStateFuncs.F90
   fullchem_RateLawFuncs.F90
   fullchem_SulfurChemFuncs.F90
+  gckpp_BatchFunction.F90
   gckpp_BatchIntegrator.F90
+  gckpp_BatchJacobian.F90
+  gckpp_BatchLinearAlgebra.F90
   gckpp_Function.F90
   gckpp_Global.F90
   gckpp_Initialize.F90

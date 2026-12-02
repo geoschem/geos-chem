@@ -78,9 +78,9 @@ CONTAINS
     ! One grid cell: integrate Y over [Tstart,Tend] with rate constants
     ! RCONSTc and fixed species FIXc.  Workspace arrays (Kw..Yerr) are
     ! caller-provided per-cell slices; nothing here allocates.
-    USE gckpp_Function,      ONLY : Fun_SPLIT
-    USE gckpp_Jacobian,      ONLY : Jac_SP
-    USE gckpp_LinearAlgebra, ONLY : KppDecomp, KppSolve
+    USE gckpp_BatchFunction,      ONLY : Fun_SPLIT
+    USE gckpp_BatchJacobian,      ONLY : Jac_SP
+    USE gckpp_BatchLinearAlgebra, ONLY : KppDecomp, KppSolve
 
     REAL(dp), INTENT(INOUT) :: Y(NVAR)          ! in: initial, out: final
     REAL(dp), INTENT(IN)    :: FIXc(NFIX)
@@ -418,9 +418,9 @@ CONTAINS
     !   RSTAT(1)=Texit RSTAT(2)=Hexit RSTAT(3)=Hnew
     ! The numerics are IDENTICAL to Integrate_Cell (counter increments and
     ! output stores only; no floating-point expression changed).
-    USE gckpp_Function,      ONLY : Fun_SPLIT
-    USE gckpp_Jacobian,      ONLY : Jac_SP
-    USE gckpp_LinearAlgebra, ONLY : KppDecomp, KppSolve
+    USE gckpp_BatchFunction,      ONLY : Fun_SPLIT
+    USE gckpp_BatchJacobian,      ONLY : Jac_SP
+    USE gckpp_BatchLinearAlgebra, ONLY : KppDecomp, KppSolve
 
     REAL(dp), INTENT(INOUT) :: Y(NVAR)          ! in: initial, out: final
     REAL(dp), INTENT(IN)    :: FIXc(NFIX)

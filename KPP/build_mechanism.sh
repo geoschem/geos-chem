@@ -134,6 +134,15 @@ sed -i -e "s|${line1}|${line2}|" gckpp_Rates.F90
 python ../OHreact_parser.py ${mechName}
 
 #============================================================================
+# fullchem only: regenerate the copies of gckpp_Function, gckpp_Jacobian and
+# gckpp_LinearAlgebra used by the optional batched CPU/GPU chemistry solver
+# (GC_BATCH_CHEM).  The stock files above are only read, not modified.
+#============================================================================
+if [[ -f make_batch_sources.py ]]; then
+    python make_batch_sources.py
+fi
+
+#============================================================================
 # Change back to the prior directory and exit
 #============================================================================
 cd ..
