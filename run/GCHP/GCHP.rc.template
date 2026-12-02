@@ -23,6 +23,18 @@ LM: 72
 
 GEOSChem_CTM: 1
 
+# Option to conserve restart file tracer mass on the first time step
+# (1 = on, 0 = off). Applies only if the restart file contains a
+# non-zero delta dry pressure field (DELP_DRY). Tracer mixing ratios
+# are scaled by the ratio of restart file DELP_DRY to the delta dry
+# pressure from meteorology before advection on the first time step.
+# Note that using this feature will introduce small differences when
+# breaking up a GCHP run in time. This is due to expected numerical
+# differences in the delta pressure in the restart file and from
+# gridded component GCHPctmEnv. Those differences are caused by
+# pressure unit conversions between hPa and Pa in GEOS-Chem.
+SCALE_TRACERS_BY_RESTART_DELP_DRY: 1
+
 # Settings for vertical direction of imported met-fields
 # (false for processed files, true for raw GMAO files)
 #-----------------------------------------------------------------------
