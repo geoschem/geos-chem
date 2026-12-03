@@ -164,7 +164,7 @@ CONTAINS
     ! Scalars
     LOGICAL                :: FND
     INTEGER                :: MONTH
-    INTEGER                :: I, J, L, N, K
+    INTEGER                :: I, J, L
     INTEGER                :: previous_units
 
     ! Pointers
@@ -283,7 +283,7 @@ CONTAINS
     !========================================================================
     !$OMP PARALLEL DO                                                        &
     !$OMP DEFAULT( SHARED                                                   )&
-    !$OMP PRIVATE( I, J, L, N, K                                            )&
+    !$OMP PRIVATE( I, J, L                                                  )&
     !$OMP COLLAPSE( 3                                                       )&
     !$OMP SCHEDULE( STATIC                                                  )
     DO L = 1, State_Grid%NZ
@@ -478,51 +478,13 @@ CONTAINS
        ENDIF ! Input_Opt%LCARB
 
        !=====================================================================
-       !            M I N E R A L   D U S T   A E R O S O L S
+       ! M I N E R A L   D U S T   A E R O S O L S
+       !
+       ! Place dust into the correct slots of the State_Chm%SOILDUST array.
        !=====================================================================
-#ifdef TOMAS
-
-       !---------------------------------------------------------------------
-       ! %%%%%% TOMAS SIMULATIONS %%%%%
-       !
-       ! Add the contribution of each TOMAS soil dust species to the
-       ! SOILDUST array.  Use the pre-computed size bin indices stored
-       ! in the TomasDustReffBin array.
-       !---------------------------------------------------------------------
        IF ( Input_Opt%LDUST ) THEN
-
-          ! Zero SOILDUST
-          SOILDUST(I,J,L,:) = 0.0_fp
-
-          ! Add each TOMAS dust bin into its precomputed SOILDUST bin
-          DO K = 1, State_Chm%nTomasBins
-             N = id_DUST01 + K - 1
-             SOILDUST(I,J,L,TomasDustReffBin(K))                             &
-                = SOILDUST(I,J,L,TomasDustReffBin(K))                        &
-                + Spc(N)%Conc(I,J,L)                                         &
-                / AIRVOL(I,J,L)
-          ENDDO
-
+          CALL Bin_Soil_Dust( I, J, L, State_Chm, State_Met )
        ENDIF
-
-#else
-
-       !---------------------------------------------------------------------
-       ! %%%%% NON-TOMAS SIMULATIONS %%%%%
-       !
-       ! Add each dust species into the corresponding slot of SOILDUST.
-       !---------------------------------------------------------------------
-       IF ( Input_Opt%LDUST ) THEN
-          SOILDUST(I,J,L,1) = Spc(id_DSTbin1)%Conc(I,J,L) / AIRVOL(I,J,L)
-          SOILDUST(I,J,L,2) = Spc(id_DSTbin2)%Conc(I,J,L) / AIRVOL(I,J,L)
-          SOILDUST(I,J,L,3) = Spc(id_DSTbin3)%Conc(I,J,L) / AIRVOL(I,J,L)
-          SOILDUST(I,J,L,4) = Spc(id_DSTbin4)%Conc(I,J,L) / AIRVOL(I,J,L)
-          SOILDUST(I,J,L,5) = Spc(id_DSTbin5)%Conc(I,J,L) / AIRVOL(I,J,L)
-          SOILDUST(I,J,L,6) = Spc(id_DSTbin6)%Conc(I,J,L) / AIRVOL(I,J,L)
-          SOILDUST(I,J,L,7) = Spc(id_DSTbin7)%Conc(I,J,L) / AIRVOL(I,J,L)
-       ENDIF
-
-#endif
 
        !===========================================================
        ! S E A S A L T   A E R O S O L S
@@ -992,6 +954,113 @@ CONTAINS
     T            => NULL()
 
   END SUBROUTINE AEROSOL_CONC
+!EOC
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
+! !IROUTINE: Bin_Soil_Dust
+!
+! !DESCRIPTION: Adds soil dust concentrations into the State_Chm%SOILDUST
+!  array.  TOMAS dust species will be summed into the proper slot of
+!  State_Chm%SOILDUST.
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE Bin_Soil_Dust( I, J, L, State_Chm, State_Met )
+!
+! !USES:
+!
+    USE Species_Mod,   ONLY : SpcConc
+    USE State_Chm_Mod, ONLY : ChmState
+    USE State_Met_Mod, ONLY : MetState
+!
+! !INPUT PARAMETERS:
+!
+    INTEGER,        INTENT(IN)    :: I, J, L     ! Grid box indices
+    TYPE(MetState), INTENT(IN)    :: State_Met   ! Meteorology State object
+!
+! !INPUT/OUTPUT PARAMETERS:
+!
+    TYPE(ChmState), INTENT(INOUT) :: State_Chm   ! Chemistry State object
+!
+! !REVISION HISTORY:
+!  03 Dec 2026 - R. Yantosca - Initial version
+!  See the subsequent Git history with the gitk browser!
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+#ifdef TOMAS
+    ! Scalars
+    INTEGER                :: B, K, N
+#endif
+
+    ! Pointers
+    TYPE(SpcConc), POINTER :: Spc(:)
+
+    !========================================================================
+    ! Bin_Soil_Dust begins here!
+    !========================================================================
+
+    ! Set pointers
+    Spc => State_Chm%Species
+
+#ifdef TOMAS
+
+    !------------------------------------------------------------------------
+    ! %%%%%% TOMAS SIMULATIONS %%%%%
+    !
+    ! Add the contribution of each TOMAS soil dust species to the
+    ! SOILDUST array.  Use the pre-computed size bin indices stored
+    ! in the TomasDustReffBin array.
+    !------------------------------------------------------------------------
+
+    ! Zero SOILDUST
+    State_Chm%SOILDUST(I,J,L,:) = 0.0_fp
+
+    ! Add each TOMAS dust bin into its precomputed SOILDUST bin
+    DO K = 1, State_Chm%nTomasBins
+       B = TomasDustReffBin(K)
+       N = id_DUST01 + K - 1
+       State_Chm%SOILDUST(I,J,L,B)                                           &
+            = State_Chm%SOILDUST(I,J,L,B)                                    &
+            + Spc(N)%Conc(I,J,L)                                             &
+            / State_Met%AIRVOL(I,J,L)
+    ENDDO
+
+#else
+
+    !------------------------------------------------------------------------
+    ! %%%%% NON-TOMAS SIMULATIONS %%%%%
+    !
+    ! Add each dust species into the corresponding slot of SOILDUST.
+    !------------------------------------------------------------------------
+    State_Chm%SOILDUST(I,J,L,1) = Spc(id_DSTbin1)%Conc(I,J,L)                &
+                                / State_Met%AIRVOL(I,J,L)
+    State_Chm%SOILDUST(I,J,L,2) = Spc(id_DSTbin2)%Conc(I,J,L)                &
+                                / State_Met%AIRVOL(I,J,L)
+    State_Chm%SOILDUST(I,J,L,3) = Spc(id_DSTbin3)%Conc(I,J,L)                &
+                                / State_Met%AIRVOL(I,J,L)
+    State_Chm%SOILDUST(I,J,L,4) = Spc(id_DSTbin4)%Conc(I,J,L)                &
+                                / State_Met%AIRVOL(I,J,L)
+    State_Chm%SOILDUST(I,J,L,5) = Spc(id_DSTbin5)%Conc(I,J,L)                &
+                                / State_Met%AIRVOL(I,J,L)
+    State_Chm%SOILDUST(I,J,L,6) = Spc(id_DSTbin6)%Conc(I,J,L)                &
+                                / State_Met%AIRVOL(I,J,L)
+    State_Chm%SOILDUST(I,J,L,7) = Spc(id_DSTbin7)%Conc(I,J,L)                &
+                                / State_Met%AIRVOL(I,J,L)
+
+#endif
+
+    ! Free pointers
+    Spc => NULL()
+
+  END SUBROUTINE Bin_Soil_Dust
 !EOC
 !------------------------------------------------------------------------------
 !                  GEOS-Chem Global Chemical Transport Model                  !
