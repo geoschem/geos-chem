@@ -4,6 +4,65 @@ This file documents all notable changes to the GEOS-Chem repository starting in 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [14.8.1] - 2026-12-02
+### Added
+- Added `Is_DryAlt` flag for SO4, NIT, NH4, SOAS in `run/shared/species_database.yml` to enable the `SpeciesConcALT1` diagnostic for these species
+- Added `.gitattributes`, `CITATION.cff`, `GOVERNANCE.md`, `SECURITY.md` for GitHub
+- Added `CLAUDE.md`, which gives guidance to Claude Code AI
+- Added `.release/changeVersionNumbers.sh` to change version numbers in relevant files in this repository
+- Added AI disclosure section to `.github/PULL_REQUEST_TEMPLATE.md`
+- Added `.github/dependabot.yml` to open monthly version-update PRs for GitHub Actions against `main`
+- Added GCHP operational example environment file and run script for the Imperial College London (ICL) HX2 cluster in `run/GCHP/runScriptSamples/operational_examples/icl_hx2`
+- Added option to turn off pre-advection scaling of mixing ratios in GCHP that conserves mass in initial restart file
+- Added developer-only GCHP MAPL3 run directory option to `run/GCHP/createRunDir.sh`, offered only if `GCHP_MAPL3_DEV=y`
+
+### Changed
+- Updated the Hg0 soil emissions parameterization to improve the response of emissions to light availability
+- Disallowed the GC-Classic `SatDiagn` and `SatDiagnEdge` collections from being subset, or from being specified without `hrrange`
+- Improved error checks in GC-Classic History modules to mitigate side-effects caused by bad or missing input in `HISTORY.rc`
+- Standardized the format of error messages in GC-Classic History modules
+- Converted `GTMM/CMakeLists.txt` line endings from CRLF to LF, per `.gitattributes`
+- Changed `#MINVERSION` to 3.5.0 in `KPP/custom/custom.kpp`, to match the `fullchem`, `carbon`, and `Hg` mechanisms
+- Retitled `test/README.md` so it no longer names the GCClassic-only path `src/GEOS-Chem/test`
+- Added GitHub language-detection overrides to `.gitattributes` to avoid spurious CodeQL GitHub Action errors
+- Separated `CH4/CO2/CO/OCS_DATA` switches in `HEMCO_Config.rc.carbon` for GCHP to note they are not editable
+- Updated `keyValueUpdate` in `run/shared/singleCarbonSpecies.sh` to be tolerant of TABs and variable spacing; Added an error check as well.
+- Moved `FSOL` array from `GeosCore/convection_mod.F90` to `State_Chm%FSOL`, now dimensioned with `State_Chm%nWetDep`
+- Updated the Intel VTune scripts (for Harvard Cannon) to move profiling output to its own folder and to generate reports automatically
+- Updated `SET_SO2` in `KPP/fullchem/fullchem_SulfurChemFuncs.F90` to ensure `RC` and `size_res` are defined before exiting
+- Changed scheduling from `DYNAMIC` to `STATIC` in parallel loops with uniform work per grid box (`aerosol_mod`, `sulfate_mod`, `ucx_mod`, `diagnostics_mod`, `wetscav_mod`)
+- Changed scheduling to `SCHEDULE( STATIC, State_Grid%NX  )`, in parallel loops where most of the work is done near the top of the atmosphere
+- Updated MAPL3 code for compatibility with latest MAPL develop branch without breaking changes for MAPL2
+- Optimized parallel loops in `GeosUtil`, `History`, and `ObsPack` source code modules
+- Updated `GeosUtil/timers_mod.F90` to use `OMP_GET_MAX_THREADS` instead of `OMP_GET_NUM_THREADS`
+
+### Fixed
+- Fixed parallelization errors in `GeosCore/apm_driv_mod.F90`
+- Fixed several more parallelization issues in `GeosCore/*.F90` modules
+- Fixed date range in `HEMCO_Config.rc.gmao_metfields_0125`
+- Fixed minor issues with longer intervals in GC-Classic History diagnostics
+- Fixed vertical coordinate variables in `History/history_netcdf_mod.F90` for collections whose `levels` do not start at 1
+- Fixed `Set_Boundary_Conditions` so that the CH4 BC perturbation (carbon nested-grid simulations) is applied only once per BC update and is thread-safe
+- Fixed CodeQL security alert `py/incomplete-url-substring-sanitization` by using the `urlparse` in `run/shared/download_data.py`
+- Fixed bug preventing GC-Classic instantaneous diagnostics with frequency, duration, and heartbeat all equal
+- Fixed thread-unsafe error handling in the KPP parallel loops of `GeosCore/fullchem_mod.F90`, `GeosCore/mercury_mod.F90`, and `GeosCore/carbon_gases_mod.F90`
+- Fixed thread-unsafe error handling in several routines
+- Fixed race condition on longitude & latitude in routine `Ocean_Mercury_Flux` (in `GeosCore/ocean_mercury_mod.F90`)
+- Fixed nondeterministic APM results caused by the uninitialized counter `NCOAG4` in `APM_PHYS`; it is now stored in `NCOAG3D` between timesteps
+- Fixed copy-paste errors in `INIT_APM3D` and `APM_RADFDRIV` that prevented certain variables from being initialized before being used
+- Fixed incorrect POG1, POG2, and STYR entries in the `GFED4_CLIMATOLOGY` sections of the `HEMCO_Config.rc.fullchem` template files
+
+### Removed
+- Removed invalid OpenMP directives from the `MPI_LOAD_BALANCE` block of `GeosCore/fullchem_mod.F90`, which caused GCHP compilation to fail with `-DOMP=ON`
+- Removed confusing comments from `KPP/fullchem/fullchem_HetStateFuncs.F90`
+- Took out `(((METEOROLOGY` brackets in `HEMCO_Config.rc.carbon`, as GCHP uses ExtData instead. 
+- Removed TAB characters in `HEMCO_Config.rc.carbon` templates for GC-Classic and GCHP
+- Removed redundant zeroing of the `FSOL` array, which was a significant computational bottleneck
+- Removed unused variables `ISTATUS`, `RCNTRL`, and `RSTATE` from `GeosCore/carbon_gases_mod.F90`
+- Removed nested parallel loops in `GeosCore/vdiff_mod.F90` and `GeosCore/tpcore_fvdas_mod.F90`; they just add overhead
+- Removed `USE` statement importing `OCEAN_MERCURY_FLUX` from routine `EMISSMERCURY`; it's not called and is thus dead code
+- Removed nested `!$OMP PARALLEL` clauses from `ConvertBox*` routines in `GeosUtil/unitconv_mod.F90`
+
 ## [14.8.0] - 2026-09-11
 ### Added
 - Added PSO4AQ and PH2SO4 as a product to certain reactions; see `KPP/fullchem/CHANGELOG_fullchem.md`
