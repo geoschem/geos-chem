@@ -37,6 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Optimized parallel loops in `GeosUtil`, `History`, and `ObsPack` source code modules
 - Updated `GeosCore/timers_mod.F90` to use `OMP_GET_MAX_THREADS` instead of `OMP_GET_NUM_THREADS`
 - Refactored `GeosCore/aerosol_mod.F90` for clarity and improved performance
+- Moved PM2.5 component diagnostics outside of `#ifdef MODEL_GEOS` blocks so that all instances of GEOS-Chem may use them
 
 ### Fixed
 - Fixed parallelization errors in `GeosCore/apm_driv_mod.F90`
