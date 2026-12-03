@@ -43,9 +43,7 @@ MODULE AEROSOL_MOD
   LOGICAL, PUBLIC :: IS_SOAGX
   LOGICAL, PUBLIC :: IS_SimpleSOA
   LOGICAL, PUBLIC :: IS_ComplexSOA
-!
-! !DEFINED PARAMETERS:
-!
+
   REAL(fp), PUBLIC, PARAMETER :: OCFG = 1.0_fp  ! Aerosol mass / Glyoxal mass
 !
 ! !REMARKS:
@@ -75,27 +73,38 @@ MODULE AEROSOL_MOD
 ! !PRIVATE TYPES:
 !
   ! Scalars
-  INTEGER,  PRIVATE :: id_ASOA1,   id_ASOA2,   id_ASOA3,   id_ASOAN
-  INTEGER,  PRIVATE :: id_BCPI,    id_BCPO,    id_DSTbin1, id_DSTbin2
-  INTEGER,  PRIVATE :: id_DSTbin3, id_DSTbin4, id_DSTbin5, id_DSTbin6
-  INTEGER,  PRIVATE :: id_DSTbin7, id_DUST01,  id_HMS,     id_LVOCOA
-  INTEGER,  PRIVATE :: id_NH4,     id_NIT,     id_OCPI,    id_OCPO
-  INTEGER,  PRIVATE :: id_OPOA1,   id_OPOA2,   id_POA1,    id_POA2
-  INTEGER,  PRIVATE :: id_SALA,    id_SALACL,  id_SALC,    id_SO4
-  INTEGER,  PRIVATE :: id_SOAGX,   id_SOAIE,   id_SOAS,    id_TSOA0
-  INTEGER,  PRIVATE :: id_TSOA1,   id_TSOA2,   id_TSOA3
-  REAL(fp), PRIVATE :: ORG_GROWTH, SIA_GROWTH, SSA_GROWTH
+  INTEGER,  PRIVATE            :: id_ASOA1,   id_ASOA2,   id_ASOA3
+  INTEGER,  PRIVATE            :: id_ASOAN,   id_BCPI,    id_BCPO
+  INTEGER,  PRIVATE            :: id_DSTbin1, id_DSTbin2, id_DSTbin3
+  INTEGER,  PRIVATE            :: id_DSTbin4, id_DSTbin5, id_DSTbin6
+  INTEGER,  PRIVATE            :: id_DSTbin7, id_DUST01,  id_HMS
+  INTEGER,  PRIVATE            :: id_LVOCOA,  id_NH4,     id_NIT
+  INTEGER,  PRIVATE            :: id_OCPI,    id_OCPO,    id_OPOA1
+  INTEGER,  PRIVATE            :: id_OPOA2,   id_POA1,    id_POA2
+  INTEGER,  PRIVATE            :: id_SALA,    id_SALACL,  id_SALC
+  INTEGER,  PRIVATE            :: id_SO4,     id_SOAGX,   id_SOAIE
+  INTEGER,  PRIVATE            :: id_SOAS,    id_TSOA0,   id_TSOA1
+  INTEGER,  PRIVATE            :: id_TSOA2,   id_TSOA3
+  REAL(fp), PRIVATE            :: ORG_GROWTH, SIA_GROWTH, SSA_GROWTH
 
   ! Arrays
-  INTEGER,  PRIVATE :: Map_NRHAER(NRHAER)     ! Aerosol type index in the
-                                              ! RD_AOD optics table (1=SO4,
-                                              ! 2=BC, 3=OC, 4=SALA, 5=SALC)
-                                              ! for each hygroscopic species,
-                                              ! in species-database order
+  INTEGER,  PRIVATE            :: Map_NRHAER(NRHAER)     ! Aerosol type index
+                                                         ! in the RD_AOD optics
+                                                         ! table (1=SO4, 2=BC,
+                                                         ! 3=OC, 4=SALA, 5=SALC)
+                                                         ! for each hygroscopic
+                                                         ! species, in species
+                                                         ! database order
 #ifdef TOMAS
-  INTEGER,  PRIVATE :: TomasDustReffBin(40)   ! Index for TOMAS dust bins
+  INTEGER,  PRIVATE            :: TomasDustReffBin(40)   ! Index for TOMAS
+                                                         ! dust bins
 #endif
-  REAL(fp), PRIVATE :: MSDENS(NAER)           ! Aerosol densities [kg/m3]
+  REAL(fp), PRIVATE            :: MSDENS(NAER)           ! Aerosol densities
+                                                         ! [kg/m3]
+
+  ! Parameters
+  REAL(fp), PRIVATE, PARAMETER :: P_SFC_STP = 1013.25_fp ! STP pressure [hPa]
+  REAL(fp), PRIVATE, PARAMETER :: T_298_K   = 298.0_fp   ! STP temperature [K]
 
 CONTAINS
 !EOC
@@ -179,11 +188,6 @@ CONTAINS
     CHARACTER(LEN=255)     :: fieldName
     CHARACTER(LEN=255)     :: thisLoc
     CHARACTER(LEN=1023)    :: errMsg
-!
-! !DEFINED_PARAMETERS
-!
-    REAL(fp), PARAMETER    :: P_SFC_STP = 1013.25_fp  ! hPa
-    REAL(fp), PARAMETER    :: T_298_K   = 298.0_fp    ! K
 
     !========================================================================
     ! AEROSOL_CONC begins here!
@@ -822,97 +826,13 @@ CONTAINS
 
        ENDIF
 
-#ifdef MODEL_GEOS
-       ! PM2.5 sulfates
-       IF ( State_Diag%Archive_PM25su ) THEN
-          State_Diag%PM25su(I,J,L)                                           &
-             = ( State_Chm%AerMass%SO4(I,J,L)    * SIA_GROWTH    )           &
-             * ( P_SFC_STP                       / PMID(I,J,L)   )           &
-             * ( T(I,J,L)                        / T_298_K       )           &
-             * 1.0e+9_fp
+       !---------------------------------------------------------------------
+       ! Compute constituents of PM2.5 for the HISTORY diagnostics
+       !---------------------------------------------------------------------
+       IF ( State_Diag%Archive_PM25_Components ) THEN
+          CALL Compute_PM25_Components( I,         J,          L,            &
+                                        State_Chm, State_Diag, State_Met    )
        ENDIF
-
-       ! PM2.5 nitrates
-       IF ( State_Diag%Archive_PM25ni ) THEN
-          State_Diag%PM25ni(I,J,L)                                           &
-             = ( State_Chm%AerMass%NH4(I,J,L)    * SIA_GROWTH  +             &
-                 State_Chm%AerMass%NIT(I,J,L)    * SIA_GROWTH    )           &
-             * ( P_SFC_STP                       / PMID(I,J,L)   )           &
-             * ( T(I,J,L)                        / T_298_K       )           &
-             * 1.0e+9_fp
-       ENDIF
-
-       ! PM2.5 BC
-       IF ( State_Diag%Archive_PM25bc  ) THEN
-          State_Diag%PM25bc(I,J,L)                                           &
-             = ( State_Chm%AerMass%BCPI(I,J,L)   +                           &
-                 State_Chm%AerMass%BCPO(I,J,L)                   )           &
-             * ( P_SFC_STP                       / PMID(I,J,L)   )           &
-             * ( T(I,J,L)                        / T_298_K       )           &
-             * 1.0e+9_fp
-       ENDIF
-
-       ! PM2.5 OC
-       IF ( State_Diag%Archive_PM25oc  ) THEN
-          State_Diag%PM25oc(I,J,L)                                           &
-             = ( State_Chm%AerMass%OCPO(I,J,L)   +                           &
-                 State_Chm%AerMass%OCPI(I,J,L)   * ORG_GROWTH    )           &
-             * ( P_SFC_STD                       / PMID(I,J,L)   )           &
-             * ( T(I,J,L)                        / T_298_K       )           &
-             * 1.0e+9_fp
-       ENDIF
-
-       ! PM2.5 dust
-       IF ( State_Diag%Archive_PM25du  ) THEN
-          State_Diag%PM25du(I,J,L)                                           &
-             = ( SOILDUST(I,J,L,1)               +                           &
-                 SOILDUST(I,J,L,2)               +                           &
-                 SOILDUST(I,J,L,3)               +                           &
-                 SOILDUST(I,J,L,4)               * 0.546         )           &
-             * ( P_SFC_STD                       / PMID(I,J,L)   )           &
-             * ( T(I,J,L)                        / T_298_K       )           &
-             * 1.0e+9_fp
-       ENDIF
-
-       ! PM2.5 sea salt
-       IF ( State_Diag%Archive_PM25ss  ) THEN
-          State_Diag%PM25ss(I,J,L)                                           &
-             = ( State_Chm%AerMass%SALA(I,J,L)   * SSA_GROWTH    )           &
-             * ( P_SFC_STD                       / PMID(I,J,L)   )           &
-             * ( T(I,J,L)                        / T_298_K       )           &
-             * 1.0e+9_fp
-       ENDIF
-
-       ! PM2.5 SOA
-       IF ( State_Diag%Archive_PM25soa ) THEN
-          State_Diag%PM25soa(I,J,L) &
-             = ( State_Chm%AerMass%TSOA(I,J,L)   * ORG_GROWTH  +             &
-                 State_Chm%AerMass%ASOA(I,J,L)   * ORG_GROWTH  +             &
-                 State_Chm%AerMass%SOAS(I,J,L)   * ORG_GROWTH  +             &
-                 State_Chm%AerMass%ISOAAQ(I,J,L) * ORG_GROWTH    )           &
-             * ( P_SFC_STD                       / PMID(I,J,L)   )           &
-             * ( T(I,J,L)                        / T_298_K       )           &
-             * 1.0e+9_fp
-       ENDIF
-
-       ! PM2.5 nitrate
-       IF ( State_Diag%Archive_PM25nit ) THEN
-          State_Diag%PM25nit(I,J,L)                                          &
-             = ( State_Chm%AerMass%NIT(I,J,L)    * SIA_GROWTH    )           &
-             * ( P_SFC_STD                       / PMID(I,J,L)   )           &
-             * ( T(I,J,L)                        / T_298_K       )           &
-             * 1.0e+9_fp
-       ENDIF
-
-       ! PM2.5 ammonium
-       IF ( State_Diag%Archive_PM25nh4 ) THEN
-          State_Diag%PM25nh4(I,J,L)                                          &
-             = ( State_Chm%AerMass%NH4(I,J,L)    * SIA_GROWTH    )           &
-             * ( P_SFC_STD                       / PMID(I,J,L)   )           &
-             * ( T(I,J,L)                        / T_298_K       )           &
-             * 1.0e+9_fp
-       ENDIF
-#endif
 
     ENDDO
     ENDDO
@@ -1061,6 +981,145 @@ CONTAINS
     Spc => NULL()
 
   END SUBROUTINE Bin_Soil_Dust
+!EOC
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
+! !IROUTINE: Compute_PM25_Components
+!
+! !DESCRIPTION: Computes the individual contributions of PM2.5 for
+!  History diagnostic output.
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE Compute_PM25_Components( I,         J,          L,              &
+                                      State_Chm, State_Diag, State_Met      )
+!
+! !USES:
+!
+    USE State_Chm_Mod,  ONLY : ChmState
+    USE State_Diag_Mod, ONLY : DgnState
+    USE State_Met_Mod,  ONLY : MetState
+!
+! !INPUT PARAMETERS:
+!
+    INTEGER,        INTENT(IN)    :: I, J, L      ! Grid box indices
+    TYPE(ChmState), INTENT(IN)    :: State_Chm    ! Chemistry State object
+    TYPE(MetState), INTENT(IN)    :: State_Met    ! Meteorology State object
+!
+! !INPUT/OUTPUT PARAMETERS:
+!
+    TYPE(DgnState), INTENT(INOUT) :: State_Diag   ! Diagnostics State object
+!
+! !REMARKS:
+!  These were originally computed only in GEOS, but will be available
+!  to all instances of GEOS-Chem.
+!
+! !REVISION HISTORY:
+!  03 Dec 2026 - R. Yantosca - Initial version
+!  See the subsequent Git history with the gitk browser!
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    ! Scalars
+    REAL(fp) :: Convert_to_STP
+
+    !=========================================================================
+    ! Compute_PM25_Components begins here!
+    !=========================================================================
+
+    ! Conversion factor from current pressure & temperature to STP
+    Convert_to_STP = ( P_SFC_STP          / State_Met%PMID(I,J,L) )          &
+                   * ( State_Met%T(I,J,L) / T_298_K               )
+
+    ! PM2.5 sulfates
+    IF ( State_Diag%Archive_PM25su ) THEN
+       State_Diag%PM25su(I,J,L)                                              &
+          = ( State_Chm%AerMass%SO4(I,J,L)    * SIA_GROWTH        )          &
+          * Convert_To_STP                                                   &
+          * 1.0e+9_fp
+    ENDIF
+
+    ! PM2.5 nitrates
+    IF ( State_Diag%Archive_PM25ni ) THEN
+       State_Diag%PM25ni(I,J,L)                                              &
+          = ( State_Chm%AerMass%NH4(I,J,L)    * SIA_GROWTH  +                &
+              State_Chm%AerMass%NIT(I,J,L)    * SIA_GROWTH        )          &
+          * Convert_To_STP                                                   &
+          * 1.0e+9_fp
+    ENDIF
+
+    ! PM2.5 BC
+    IF ( State_Diag%Archive_PM25bc  ) THEN
+       State_Diag%PM25bc(I,J,L)                                              &
+          = ( State_Chm%AerMass%BCPI(I,J,L)   +                              &
+              State_Chm%AerMass%BCPO(I,J,L)                      )           &
+          * Convert_To_STP                                                   &
+          * 1.0e+9_fp
+    ENDIF
+
+    ! PM2.5 OC
+    IF ( State_Diag%Archive_PM25oc  ) THEN
+       State_Diag%PM25oc(I,J,L)                                              &
+          = ( State_Chm%AerMass%OCPO(I,J,L)   +                              &
+              State_Chm%AerMass%OCPI(I,J,L)   * ORG_GROWTH       )           &
+          * Convert_To_STP                                                   &
+          * 1.0e+9_fp
+    ENDIF
+
+    ! PM2.5 dust
+    IF ( State_Diag%Archive_PM25du  ) THEN
+       State_Diag%PM25du(I,J,L)                                              &
+          = ( State_Chm%SOILDUST(I,J,L,1)     +                              &
+              State_Chm%SOILDUST(I,J,L,2)     +                              &
+              State_Chm%SOILDUST(I,J,L,3)     +                              &
+              State_Chm%SOILDUST(I,J,L,4)     * 0.546_fp         )           &
+          * Convert_To_STP                                                   &
+          * 1.0e+9_fp
+    ENDIF
+
+    ! PM2.5 sea salt
+    IF ( State_Diag%Archive_PM25ss  ) THEN
+       State_Diag%PM25ss(I,J,L)                                              &
+          = ( State_Chm%AerMass%SALA(I,J,L)   * SSA_GROWTH       )           &
+          * Convert_To_STP                                                   &
+          * 1.0e+9_fp
+    ENDIF
+
+    ! PM2.5 SOA
+    IF ( State_Diag%Archive_PM25soa ) THEN
+       State_Diag%PM25soa(I,J,L) &
+          = ( State_Chm%AerMass%TSOA(I,J,L)   * ORG_GROWTH  +                &
+              State_Chm%AerMass%ASOA(I,J,L)   * ORG_GROWTH  +                &
+              State_Chm%AerMass%SOAS(I,J,L)   * ORG_GROWTH  +                &
+              State_Chm%AerMass%ISOAAQ(I,J,L) * ORG_GROWTH       )           &
+          * Convert_To_STP                                                   &
+          * 1.0e+9_fp
+    ENDIF
+
+    ! PM2.5 nitrate
+    IF ( State_Diag%Archive_PM25nit ) THEN
+       State_Diag%PM25nit(I,J,L)                                             &
+          = ( State_Chm%AerMass%NIT(I,J,L)    * SIA_GROWTH       )           &
+          * Convert_To_STP                                                   &
+          * 1.0e+9_fp
+    ENDIF
+
+    ! PM2.5 ammonium
+    IF ( State_Diag%Archive_PM25nh4 ) THEN
+       State_Diag%PM25nh4(I,J,L)                                             &
+          = ( State_Chm%AerMass%NH4(I,J,L)    * SIA_GROWTH       )           &
+          * Convert_To_STP                                                   &
+          * 1.0e+9_fp
+    ENDIF
+
+  END SUBROUTINE Compute_PM25_Components
 !EOC
 !------------------------------------------------------------------------------
 !                  GEOS-Chem Global Chemical Transport Model                  !

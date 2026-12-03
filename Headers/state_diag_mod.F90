@@ -653,6 +653,35 @@ MODULE State_Diag_Mod
      REAL(f4),           POINTER :: PM25(:,:,:)
      LOGICAL                     :: Archive_PM25
 
+     LOGICAL                     :: Archive_PM25_Components
+
+     REAL(f4),           POINTER :: PM25ni(:,:,:)     ! PM25 nitrate+ammonium
+     LOGICAL                     :: Archive_PM25ni
+
+     REAL(f4),           POINTER :: PM25nit(:,:,:)    ! PM25 nitrates
+     LOGICAL                     :: Archive_PM25nit
+
+     REAL(f4),           POINTER :: PM25nh4(:,:,:)    ! PM25 ammonium
+     LOGICAL                     :: Archive_PM25nh4
+
+     REAL(f4),           POINTER :: PM25su(:,:,:)     ! PM25 sulfates
+     LOGICAL                     :: Archive_PM25su
+
+     REAL(f4),           POINTER :: PM25oc(:,:,:)     ! PM25 OC
+     LOGICAL                     :: Archive_PM25oc
+
+     REAL(f4),           POINTER :: PM25bc(:,:,:)     ! PM25 BC
+     LOGICAL                     :: Archive_PM25bc
+
+     REAL(f4),           POINTER :: PM25du(:,:,:)     ! PM25 dust
+     LOGICAL                     :: Archive_PM25du
+
+     REAL(f4),           POINTER :: PM25ss(:,:,:)     ! PM25 sea salt
+     LOGICAL                     :: Archive_PM25ss
+
+     REAL(f4),           POINTER :: PM25soa(:,:,:)    ! PM25 SOA
+     LOGICAL                     :: Archive_PM25soa
+
      !zhaisx
      REAL(f4),           POINTER :: PM10(:,:,:)
      LOGICAL                     :: Archive_PM10
@@ -1403,35 +1432,6 @@ MODULE State_Diag_Mod
      REAL(f4),           POINTER :: RO2concAfterChem(:,:,:)
      LOGICAL                     :: Archive_RO2concAfterChem
 
-     !%%%%% PM2.5 diagnostics %%%%%
-
-     REAL(f4),           POINTER :: PM25ni(:,:,:)     ! PM25 nitrate+ammonium
-     LOGICAL                     :: Archive_PM25ni
-
-     REAL(f4),           POINTER :: PM25nit(:,:,:)     ! PM25 nitrates
-     LOGICAL                     :: Archive_PM25nit
-
-     REAL(f4),           POINTER :: PM25nh4(:,:,:)     ! PM25 ammonium
-     LOGICAL                     :: Archive_PM25nh4
-
-     REAL(f4),           POINTER :: PM25su(:,:,:)     ! PM25 sulfates
-     LOGICAL                     :: Archive_PM25su
-
-     REAL(f4),           POINTER :: PM25oc(:,:,:)     ! PM25 OC
-     LOGICAL                     :: Archive_PM25oc
-
-     REAL(f4),           POINTER :: PM25bc(:,:,:)     ! PM25 BC
-     LOGICAL                     :: Archive_PM25bc
-
-     REAL(f4),           POINTER :: PM25du(:,:,:)     ! PM25 dust
-     LOGICAL                     :: Archive_PM25du
-
-     REAL(f4),           POINTER :: PM25ss(:,:,:)     ! PM25 sea salt
-     LOGICAL                     :: Archive_PM25ss
-
-     REAL(f4),           POINTER :: PM25soa(:,:,:)    ! PM25 SOA
-     LOGICAL                     :: Archive_PM25soa
-
      !%%%%% Species diagnostics %%%%%
      REAL(f4),           POINTER :: PblCol(:,:,:)
      TYPE(DgnMap),       POINTER :: Map_PblCol
@@ -2104,6 +2104,35 @@ CONTAINS
 
     State_Diag%PM25                                => NULL()
     State_Diag%Archive_PM25                        = .FALSE.
+
+    State_Diag%Archive_PM25_Components             = .FALSE.
+
+    State_Diag%PM25ni                              => NULL()
+    State_Diag%Archive_PM25ni                      = .FALSE.
+
+    State_Diag%PM25nit                             => NULL()
+    State_Diag%Archive_PM25nit                     = .FALSE.
+
+    State_Diag%PM25nh4                             => NULL()
+    State_Diag%Archive_PM25nh4                     = .FALSE.
+
+    State_Diag%PM25su                              => NULL()
+    State_Diag%Archive_PM25su                      = .FALSE.
+
+    State_Diag%PM25oc                              => NULL()
+    State_Diag%Archive_PM25oc                      = .FALSE.
+
+    State_Diag%PM25bc                              => NULL()
+    State_Diag%Archive_PM25bc                      = .FALSE.
+
+    State_Diag%PM25du                              => NULL()
+    State_Diag%Archive_PM25du                      = .FALSE.
+
+    State_Diag%PM25ss                              => NULL()
+    State_Diag%Archive_PM25ss                      = .FALSE.
+
+    State_Diag%PM25soa                             => NULL()
+    State_Diag%Archive_PM25soa                     = .FALSE.
 
     !zhaisx
     State_Diag%PM10                                => NULL()
@@ -2779,33 +2808,6 @@ CONTAINS
 
     State_Diag%RO2concAfterChem                    => NULL()
     State_Diag%Archive_RO2concAfterChem            = .FALSE.
-
-    State_Diag%PM25ni                              => NULL()
-    State_Diag%Archive_PM25ni                      = .FALSE.
-
-    State_Diag%PM25nit                             => NULL()
-    State_Diag%Archive_PM25nit                     = .FALSE.
-
-    State_Diag%PM25nh4                             => NULL()
-    State_Diag%Archive_PM25nh4                     = .FALSE.
-
-    State_Diag%PM25su                              => NULL()
-    State_Diag%Archive_PM25su                      = .FALSE.
-
-    State_Diag%PM25oc                              => NULL()
-    State_Diag%Archive_PM25oc                      = .FALSE.
-
-    State_Diag%PM25bc                              => NULL()
-    State_Diag%Archive_PM25bc                      = .FALSE.
-
-    State_Diag%PM25du                              => NULL()
-    State_Diag%Archive_PM25du                      = .FALSE.
-
-    State_Diag%PM25ss                              => NULL()
-    State_Diag%Archive_PM25ss                      = .FALSE.
-
-    State_Diag%PM25soa                             => NULL()
-    State_Diag%Archive_PM25soa                     = .FALSE.
 
     State_Diag%PblCol                              => NULL()
     State_Diag%Map_PblCol                          => NULL()
@@ -9523,53 +9525,6 @@ CONTAINS
           RETURN
        ENDIF
 
-       !zhaisx
-       !-------------------------------------------------------------------
-       ! PM10, aka prticulate matter with (r < 10 um) [ug/m3]
-       !-------------------------------------------------------------------
-       diagID = 'PM10'
-       CALL Init_and_Register(                                               &
-            Input_Opt      = Input_Opt,                                      &
-            State_Chm      = State_Chm,                                      &
-            State_Diag     = State_Diag,                                     &
-            State_Grid     = State_Grid,                                     &
-            DiagList       = Diag_List,                                      &
-            TaggedDiagList = TaggedDiag_List,                                &
-            Ptr2Data       = State_Diag%PM10,                                &
-            archiveData    = State_Diag%Archive_PM10,                        &
-            diagId         = diagId,                                         &
-            RC             = RC                                             )
-
-       IF ( RC /= GC_SUCCESS ) THEN
-          errMsg = TRIM( errMsg_ir ) // TRIM( diagId )
-          CALL GC_Error( errMsg, RC, thisLoc )
-          RETURN
-       ENDIF
-
-       !-------------------------------------------------------------------
-       ! PDER, aka parameterized dry effective radius for SNA and OM [nm]
-       ! H. Zhu, April 05, 2024
-       !-------------------------------------------------------------------
-       diagID = 'PDER'
-       CALL Init_and_Register(                                               &
-            Input_Opt      = Input_Opt,                                      &
-            State_Chm      = State_Chm,                                      &
-            State_Diag     = State_Diag,                                     &
-            State_Grid     = State_Grid,                                     &
-            DiagList       = Diag_List,                                      &
-            TaggedDiagList = TaggedDiag_List,                                &
-            Ptr2Data       = State_Diag%PDER,                                &
-            archiveData    = State_Diag%Archive_PDER,                        &
-            diagId         = diagId,                                         &
-            RC             = RC                                             )
-
-       IF ( RC /= GC_SUCCESS ) THEN
-          errMsg = TRIM( errMsg_ir ) // TRIM( diagId )
-          CALL GC_Error( errMsg, RC, thisLoc )
-          RETURN
-       ENDIF
-
-#ifdef MODEL_GEOS
        !--------------------------------------------------------------------
        ! PM25 nitrates+ammonium
        !--------------------------------------------------------------------
@@ -9768,6 +9723,53 @@ CONTAINS
           RETURN
        ENDIF
 
+       !zhaisx
+       !-------------------------------------------------------------------
+       ! PM10, aka prticulate matter with (r < 10 um) [ug/m3]
+       !-------------------------------------------------------------------
+       diagID = 'PM10'
+       CALL Init_and_Register(                                               &
+            Input_Opt      = Input_Opt,                                      &
+            State_Chm      = State_Chm,                                      &
+            State_Diag     = State_Diag,                                     &
+            State_Grid     = State_Grid,                                     &
+            DiagList       = Diag_List,                                      &
+            TaggedDiagList = TaggedDiag_List,                                &
+            Ptr2Data       = State_Diag%PM10,                                &
+            archiveData    = State_Diag%Archive_PM10,                        &
+            diagId         = diagId,                                         &
+            RC             = RC                                             )
+
+       IF ( RC /= GC_SUCCESS ) THEN
+          errMsg = TRIM( errMsg_ir ) // TRIM( diagId )
+          CALL GC_Error( errMsg, RC, thisLoc )
+          RETURN
+       ENDIF
+
+       !-------------------------------------------------------------------
+       ! PDER, aka parameterized dry effective radius for SNA and OM [nm]
+       ! H. Zhu, April 05, 2024
+       !-------------------------------------------------------------------
+       diagID = 'PDER'
+       CALL Init_and_Register(                                               &
+            Input_Opt      = Input_Opt,                                      &
+            State_Chm      = State_Chm,                                      &
+            State_Diag     = State_Diag,                                     &
+            State_Grid     = State_Grid,                                     &
+            DiagList       = Diag_List,                                      &
+            TaggedDiagList = TaggedDiag_List,                                &
+            Ptr2Data       = State_Diag%PDER,                                &
+            archiveData    = State_Diag%Archive_PDER,                        &
+            diagId         = diagId,                                         &
+            RC             = RC                                             )
+
+       IF ( RC /= GC_SUCCESS ) THEN
+          errMsg = TRIM( errMsg_ir ) // TRIM( diagId )
+          CALL GC_Error( errMsg, RC, thisLoc )
+          RETURN
+       ENDIF
+
+#ifdef MODEL_GEOS
        diagID  = 'TotCol'
        CALL Init_and_Register(                                               &
             Input_Opt      = Input_Opt,                                      &
@@ -9927,7 +9929,7 @@ CONTAINS
        ! being requested as diagnostic output when the corresponding
        ! array has not been allocated.
        !-------------------------------------------------------------------
-       DO N = 1, 25
+       DO N = 1, 34
 
           ! Select the diagnostic ID
           SELECT CASE( N )
@@ -9962,27 +9964,47 @@ CONTAINS
                 diagID = 'LossHNO3onSeaSalt'
              CASE( 14 )
                 diagID = 'PM25'
-             CASE( 15 )
+             CASE( 15 ) 
+                diagID = 'PM25ni'
+             CASE( 15 ) 
+                diagID = 'PM25nit'
+             CASE( 16 ) 
+                diagID = 'PM25nh4' 
+             CASE( 17 ) 
+                diagID = 'PM25su'
+             CASE( 18 ) 
+                diagID = 'PM25oc'
+             CASE( 19 ) 
+                diagID = 'PM25bc'
+             CASE( 20 ) 
+                diagID = 'PM25du'
+             CASE( 21 ) 
+                diagID = 'PM25ss'
+             CASE( 22 )                 
+                diagID = 'PM25soa'
+             CASE( 23 )
+                diagID = 'PM10'
+             CASE( 24 )
                 diagID = 'AerMassBC'
-             CASE( 16 )
+             CASE( 25 )
                 diagID = 'AerMassNH4'
-             CASE( 17 )
+             CASE( 26 )
                 diagID = 'AerMassNIT'
-             CASE( 18 )
+             CASE( 27 )
                 diagID = 'AerMassSAL'
-             CASE( 19 )
+             CASE( 28 )
                 diagID = 'AerMassSO4'
-             CASE( 20 )
+             CASE( 29 )
                 diagID = 'TotalOA'
-             CASE( 21 )
+             CASE( 30 )
                 diagID = 'TotalOC'
-             CASE( 22 ) ! (jmm, 06/29/18)
+             CASE( 31 ) ! (jmm, 06/29/18)
                 diagID = 'ProdSO4fromHMSinCloud'
-             CASE( 23 ) ! (jmm, 06/29/18)
+             CASE( 32 ) ! (jmm, 06/29/18)
                 diagID = 'ProdHMSfromSO2andHCHOinCloud'
-             CASE( 24 ) ! (jmm, 06/29/18)
+             CASE( 33 ) ! (jmm, 06/29/18)
                 diagID = 'AerMassHMS'
-             CASE( 25 ) ! (jmm, 06/29/18)
+             CASE( 34 ) ! (jmm, 06/29/18)
                 diagID = 'ProdSO2andHCHOfromHMSinCloud'
           END SELECT
 
@@ -12476,6 +12498,17 @@ CONTAINS
          State_Diag%Archive_OHwgtByAirMassColumnFull                    .or. &
          State_Diag%Archive_OHwgtByAirMassColumnTrop                        )
 
+    State_Diag%Archive_PM25_Components = (                                   &
+         State_Diag%Archive_PM25ni                                      .or. &
+         State_Diag%Archive_PM25nit                                     .or. &
+         State_Diag%Archive_PM25nh4                                     .or. &
+         State_Diag%Archive_PM25su                                      .or. &
+         State_Diag%Archive_PM25oc                                      .or. &
+         State_Diag%Archive_PM25bc                                      .or. &
+         State_Diag%Archive_PM25du                                      .or. &
+         State_Diag%Archive_PM25ss                                      .or. &
+         State_Diag%Archive_PM25soa                                         )
+
     !========================================================================
     ! Work array used to to calculate budget diagnostics, if needed
     ! 4th dimension is column region: Full, Trop, PBL respectively
@@ -13810,6 +13843,51 @@ CONTAINS
                    RC       = RC                                            )
     IF ( RC /= GC_SUCCESS ) RETURN
 
+    CALL Finalize( diagId   = 'PM25ni',                                      &
+                   Ptr2Data = State_Diag%PM25ni,                             &
+                   RC       = RC                                            )
+    IF ( RC /= GC_SUCCESS ) RETURN
+
+    CALL Finalize( diagId   = 'PM25nit',                                     &
+                   Ptr2Data = State_Diag%PM25nit,                            &
+                   RC       = RC                                            )
+    IF ( RC /= GC_SUCCESS ) RETURN
+
+    CALL Finalize( diagId   = 'PM25nh4',                                     &
+                   Ptr2Data = State_Diag%PM25nh4,                            &
+                   RC       = RC                                            )
+    IF ( RC /= GC_SUCCESS ) RETURN
+
+    CALL Finalize( diagId   = 'PM25su',                                      &
+                   Ptr2Data = State_Diag%PM25su,                             &
+                   RC       = RC                                            )
+    IF ( RC /= GC_SUCCESS ) RETURN
+
+    CALL Finalize( diagId   = 'PM25oc',                                      &
+                   Ptr2Data = State_Diag%PM25oc,                             &
+                   RC       = RC                                            )
+    IF ( RC /= GC_SUCCESS ) RETURN
+
+    CALL Finalize( diagId   = 'PM25bc',                                      &
+                   Ptr2Data = State_Diag%PM25bc,                             &
+                   RC       = RC                                            )
+    IF ( RC /= GC_SUCCESS ) RETURN
+
+    CALL Finalize( diagId   = 'PM25ss',                                      &
+                   Ptr2Data = State_Diag%PM25ss,                             &
+                   RC       = RC                                            )
+    IF ( RC /= GC_SUCCESS ) RETURN
+
+    CALL Finalize( diagId   = 'PM25du',                                      &
+                   Ptr2Data = State_Diag%PM25du,                             &
+                   RC       = RC                                            )
+    IF ( RC /= GC_SUCCESS ) RETURN
+
+    CALL Finalize( diagId   = 'PM25soa',                                     &
+                   Ptr2Data = State_Diag%PM25soa,                            &
+                   RC       = RC                                            )
+    IF ( RC /= GC_SUCCESS ) RETURN
+
 !zhaisx
     CALL Finalize( diagId   = 'PM10',                                        &     
                    Ptr2Data = State_Diag%PM10,                               &     
@@ -14334,51 +14412,6 @@ CONTAINS
 
     CALL Finalize( diagId   = 'RO2concAfterChem',                             &
                    Ptr2Data = State_Diag%RO2concAfterChem,                    &
-                   RC       = RC                                            )
-    IF ( RC /= GC_SUCCESS ) RETURN
-
-    CALL Finalize( diagId   = 'PM25ni',                                      &
-                   Ptr2Data = State_Diag%PM25ni,                             &
-                   RC       = RC                                            )
-    IF ( RC /= GC_SUCCESS ) RETURN
-
-    CALL Finalize( diagId   = 'PM25nit',                                     &
-                   Ptr2Data = State_Diag%PM25nit,                            &
-                   RC       = RC                                            )
-    IF ( RC /= GC_SUCCESS ) RETURN
-
-    CALL Finalize( diagId   = 'PM25nh4',                                     &
-                   Ptr2Data = State_Diag%PM25nh4,                            &
-                   RC       = RC                                            )
-    IF ( RC /= GC_SUCCESS ) RETURN
-
-    CALL Finalize( diagId   = 'PM25su',                                      &
-                   Ptr2Data = State_Diag%PM25su,                             &
-                   RC       = RC                                            )
-    IF ( RC /= GC_SUCCESS ) RETURN
-
-    CALL Finalize( diagId   = 'PM25oc',                                      &
-                   Ptr2Data = State_Diag%PM25oc,                             &
-                   RC       = RC                                            )
-    IF ( RC /= GC_SUCCESS ) RETURN
-
-    CALL Finalize( diagId   = 'PM25bc',                                      &
-                   Ptr2Data = State_Diag%PM25bc,                             &
-                   RC       = RC                                            )
-    IF ( RC /= GC_SUCCESS ) RETURN
-
-    CALL Finalize( diagId   = 'PM25ss',                                      &
-                   Ptr2Data = State_Diag%PM25ss,                             &
-                   RC       = RC                                            )
-    IF ( RC /= GC_SUCCESS ) RETURN
-
-    CALL Finalize( diagId   = 'PM25du',                                      &
-                   Ptr2Data = State_Diag%PM25du,                             &
-                   RC       = RC                                            )
-    IF ( RC /= GC_SUCCESS ) RETURN
-
-    CALL Finalize( diagId   = 'PM25soa',                                     &
-                   Ptr2Data = State_Diag%PM25soa,                            &
                    RC       = RC                                            )
     IF ( RC /= GC_SUCCESS ) RETURN
 
@@ -15827,19 +15860,6 @@ CONTAINS
        IF ( isUnits   ) Units = 'ug m-3'
        IF ( isRank    ) Rank  =  3
 
-!zhaisx
-    ELSE IF ( TRIM( Name_AllCaps ) == 'PM10' ) THEN
-       IF ( isDesc    ) Desc  = 'Particulate matter with radii < 10 um'
-       IF ( isUnits   ) Units = 'ug m-3'
-       IF ( isRank    ) Rank  =  3
-
-! H. Zhu
-    ELSE IF ( TRIM( Name_AllCaps ) == 'PDER' ) THEN
-       IF ( isDesc    ) Desc  = 'Paremeterized Effective Radius for SNA and OM'
-       IF ( isUnits   ) Units = 'um'
-       IF ( isRank    ) Rank  =  3
-
-#ifdef MODEL_GEOS
     ELSE IF ( TRIM( Name_AllCaps ) == 'PM25NI' ) THEN
        IF ( isDesc    ) Desc  = &
             'Particulate matter with radii < 2.5 um, nitrates and ammonium'
@@ -15894,6 +15914,19 @@ CONTAINS
        IF ( isUnits   ) Units = 'ug m-3'
        IF ( isRank    ) Rank  =  3
 
+!zhaisx
+    ELSE IF ( TRIM( Name_AllCaps ) == 'PM10' ) THEN
+       IF ( isDesc    ) Desc  = 'Particulate matter with radii < 10 um'
+       IF ( isUnits   ) Units = 'ug m-3'
+       IF ( isRank    ) Rank  =  3
+
+! H. Zhu
+    ELSE IF ( TRIM( Name_AllCaps ) == 'PDER' ) THEN
+       IF ( isDesc    ) Desc  = 'Paremeterized Effective Radius for SNA and OM'
+       IF ( isUnits   ) Units = 'um'
+       IF ( isRank    ) Rank  =  3
+
+#ifdef MODEL_GEOS
     ELSE IF ( TRIM( Name_AllCaps ) == 'TOTCOL' ) THEN
        IF ( isDesc    ) Desc  = 'total column density of species'
        IF ( isUnits   ) Units = '1.0e15 molec cm-2'
