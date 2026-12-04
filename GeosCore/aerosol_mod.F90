@@ -129,13 +129,7 @@ CONTAINS
 ! !USES:
 !
     USE ErrCode_Mod
-    USE ERROR_MOD
-
-#if !defined( MODEL_CESM ) && !defined( MODEL_BCC )
-    USE HCO_State_GC_Mod,     ONLY : HcoState
-    USE HCO_Utilities_GC_Mod, ONLY : HCO_GC_EvalFld
-#endif
-
+    USE Error_Mod
     USE Input_Opt_Mod,     ONLY : OptInput
     USE Species_Mod,       ONLY : SpcConc
     USE State_Chm_Mod,     ONLY : ChmState
@@ -143,7 +137,6 @@ CONTAINS
     USE State_Grid_Mod,    ONLY : GrdState
     USE State_Met_Mod,     ONLY : MetState
     USE UnitConv_Mod
-    USE TIME_MOD,          ONLY : GET_MONTH
     USE Timers_Mod,        ONLY : Timer_End, Timer_Start
 !
 ! !INPUT PARAMETERS:
@@ -171,8 +164,6 @@ CONTAINS
 ! !LOCAL VARIABLES:
 !
     ! Scalars
-    LOGICAL                :: FND
-    INTEGER                :: MONTH
     INTEGER                :: I, J, L
     INTEGER                :: previous_units
 
@@ -185,7 +176,6 @@ CONTAINS
     REAL(fp),      POINTER :: KG_STRAT_AER(:,:,:,:)
 
     ! Strings
-    CHARACTER(LEN=255)     :: fieldName
     CHARACTER(LEN=255)     :: thisLoc
     CHARACTER(LEN=1023)    :: errMsg
 
@@ -234,53 +224,13 @@ CONTAINS
     SOILDUST => State_Chm%SoilDust
     KG_STRAT_AER => State_Chm%KG_AER
 
-    !=================================================================
+    !========================================================================
     ! OM/OC ratio
     !
     ! Get spatial and seasonally varying OM/OC from Philip et al. (2014)
     ! or use default global mean values recommended by Aerosols WG
-    !=================================================================
-
-    ! Get data for OM/OC for current month from HEMCO
-    MONTH = GET_MONTH()
-    IF      ( MONTH == 12 .or. MONTH == 1  .or. MONTH == 2  ) THEN
-       FieldName = 'OMOC_DJF'
-    ELSE IF ( MONTH == 3  .or. MONTH == 4  .or. MONTH == 5  ) THEN
-       FieldName = 'OMOC_MAM'
-    ELSE IF ( MONTH == 6  .or. MONTH == 7  .or. MONTH == 8  ) THEN
-       FieldName = 'OMOC_JJA'
-    ELSE IF ( MONTH == 9  .or. MONTH == 10 .or. MONTH == 11 ) THEN
-       FieldName = 'OMOC_SON'
-    ENDIF
-
-#if !defined( MODEL_CESM ) && !defined( MODEL_BCC )
-    CALL HCO_GC_EvalFld( Input_Opt,         State_Grid,                      &
-                         TRIM( FieldName ), State_Chm%OMOC,                  &
-                         RC, FOUND=FND                                       )
-#else
-    FND = .True.
-    RC  = GC_SUCCESS
-#endif
-
-
-    IF ( RC == GC_SUCCESS .AND. FND ) THEN
-
-       ! Set OM/OC using spatially and seasonally varying data from
-       ! Philip et al. (2014)
-       State_Chm%AerMass%OCFPOA  = State_Chm%OMOC ! OM/OC for POA and OCPO
-       State_chm%AerMass%OCFOPOA = State_Chm%OMOC ! OM/OC for OPOA and OCPI
-
-    ELSE
-
-       ! Use default global mean OM/OC recommended by the Aerosols WG
-       State_Chm%AerMass%OCFPOA  = 1.4e+0_fp      ! OM/OC for POA and OCPO
-       State_chm%AerMass%OCFOPOA = 2.1e+0_fp      ! OM/OC for OPOA and OCPI
-
-    ENDIF
-
-    ! Save OM/OC
-    State_Chm%OMOC_POA  = State_Chm%AerMass%OCFPOA
-    State_Chm%OMOC_OPOA = State_chm%AerMass%OCFOPOA
+    !========================================================================
+    CALL Get_OM_to_OC_Ratio( Input_Opt, State_Chm, State_Grid, RC )
 
     !========================================================================
     ! Loop over grid boxes
@@ -880,6 +830,128 @@ CONTAINS
 !------------------------------------------------------------------------------
 !BOP
 !
+! !IROUTINE: Get_OM_to_OC_Ratio
+!
+! !DESCRIPTION: Gets spatially and seasonally varying OM/OC from Philip et
+!  al. (2014).  If that cannot be computed, then use default global mean
+!  values recommended by the Aerosols Working Group.  Stores results in
+!  fields of the State_Chm object.
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE Get_OM_to_OC_Ratio( Input_Opt, State_Chm, State_Grid, RC )
+!
+! !USES:
+!
+    USE ErrCode_Mod
+#if !defined( MODEL_CESM ) && !defined( MODEL_BCC )
+    USE HCO_State_GC_Mod,     ONLY : HcoState
+    USE HCO_Utilities_GC_Mod, ONLY : HCO_GC_EvalFld
+#endif
+    USE Input_Opt_Mod,        ONLY : OptInput
+    USE State_Chm_Mod,        ONLY : ChmState
+    USE State_Grid_Mod,       ONLY : GrdState
+    USE Time_Mod,             ONLY : Get_Month
+!
+! !INPUT PARAMETERS:
+!
+    TYPE(OptInput), INTENT(IN)    :: Input_Opt    ! Input Options object
+    TYPE(GrdState), INTENT(IN)    :: State_Grid   ! Grid State object
+!
+! !INPUT/OUTPUT PARAMETERS:
+!
+    TYPE(ChmState), INTENT(INOUT) :: State_Chm    ! Chemistry State object
+!
+! !OUTPUT PARAMETERS:
+!
+    INTEGER,        INTENT(OUT)   :: RC           ! Success or failure
+!
+! !REMARKS:
+!  This code was moved here from AEROSOL_CONC.
+!
+! !REVISION HISTORY:
+!  04 Dec 2026 - R. Yantosca - Initial version
+!  See the subsequent Git history with the gitk browser!
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    ! Scalars
+    LOGICAL          :: found
+    INTEGER          :: month
+
+    ! Strings
+    CHARACTER(LEN=8) :: fieldName
+
+    !========================================================================
+    ! Get_OM_to_OC_Ratio begins here!
+    !========================================================================
+
+    ! Initialize
+    RC    = GC_SUCCESS
+    found = .TRUE.
+    month = 0
+
+#if !defined( MODEL_CESM ) && !defined( MODEL_BCC )
+    !------------------------------------------------------------------------
+    ! For all instances of GEOS-Chem except CESM and BCC, attempt to
+    ! obtain the spatially and seasonally varying OM/OC ratio from
+    ! Philip et al. (2014) via HEMCO.
+    !------------------------------------------------------------------------
+    month = GET_MONTH()
+    SELECT CASE( month )
+       CASE( 12, 1, 2 )
+          fieldName = 'OMOC_DJF'
+       CASE( 3, 4, 5 )
+          fieldName = 'OMOC_MAM'
+       CASE( 6, 7, 8 )
+          fieldName = 'OMOC_JJA'
+       CASE( 9, 10, 11 )
+          FieldName = 'OMOC_SON'
+    END SELECT
+
+    CALL HCO_GC_EvalFld( Input_Opt,         State_Grid,                      &
+                         TRIM( fieldName ), State_Chm%OMOC,                  &
+                         RC,                found=found                     )
+#endif
+
+    IF ( RC == GC_SUCCESS .AND. found ) THEN
+
+       !---------------------------------------------------------------------
+       ! If we found the spatially/seasonally varying OM/OC ratio via HEMCO,
+       ! then use it to set the OM/OC ratio fields in State_Chm%AerMass
+       !---------------------------------------------------------------------
+       State_Chm%AerMass%OCFPOA  = State_Chm%OMOC ! OM/OC for POA and OCPO
+       State_Chm%AerMass%OCFOPOA = State_Chm%OMOC ! OM/OC for OPOA and OCPI
+
+    ELSE
+
+       !---------------------------------------------------------------------
+       ! Otherwise, set the OM/OC ratio fields in State_Chm%AerMass to
+       ! default global mean values recommended by the Aerosols WG
+       !---------------------------------------------------------------------
+       State_Chm%AerMass%OCFPOA  = 1.4_fp         ! OM/OC for POA and OCPO
+       State_Chm%AerMass%OCFOPOA = 2.1_fp         ! OM/OC for OPOA and OCPI
+       RC                        = GC_SUCCESS     ! Fallback is not failure
+
+    ENDIF
+
+    !------------------------------------------------------------------------
+    ! Save OM/OC into State_Chm fields
+    !------------------------------------------------------------------------
+    State_Chm%OMOC_POA  = State_Chm%AerMass%OCFPOA
+    State_Chm%OMOC_OPOA = State_chm%AerMass%OCFOPOA
+
+  END SUBROUTINE Get_OM_to_OC_Ratio
+!EOC
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
 ! !IROUTINE: Bin_Soil_Dust
 !
 ! !DESCRIPTION: Adds soil dust concentrations into the State_Chm%SOILDUST
@@ -905,6 +977,9 @@ CONTAINS
 ! !INPUT/OUTPUT PARAMETERS:
 !
     TYPE(ChmState), INTENT(INOUT) :: State_Chm   ! Chemistry State object
+!
+! !REMARKS:
+!  This code was moved here from AEROSOL_CONC, and optimized.
 !
 ! !REVISION HISTORY:
 !  03 Dec 2026 - R. Yantosca - Initial version
@@ -1015,8 +1090,9 @@ CONTAINS
     TYPE(DgnState), INTENT(INOUT) :: State_Diag   ! Diagnostics State object
 !
 ! !REMARKS:
-!  These were originally computed only in GEOS, but will be available
-!  to all instances of GEOS-Chem.
+!  (1) This code was moved from AEROSOL_CONC, and optimized.
+!  (2) These diagnostics were originally computed only in GEOS, but
+!      will be available to all instances of GEOS-Chem.
 !
 ! !REVISION HISTORY:
 !  03 Dec 2026 - R. Yantosca - Initial version
