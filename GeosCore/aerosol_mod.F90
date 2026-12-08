@@ -1263,7 +1263,7 @@ CONTAINS
 !
     LOGICAL             :: LINTERP
     INTEGER             :: I, J, L, N, R, IRH, W, NA, g
-    INTEGER             :: IWV, IIWV, NWVS, IR, NRT, S
+    INTEGER             :: IWV, IIWV, NWVS, NRT, S
     REAL(fp)            :: DRYAREA, VDRY, VH2O
     REAL*8              :: BCSCAT_AE  !(xnw, 8/24/15)
 
@@ -1333,11 +1333,6 @@ CONTAINS
     REAL*8,   POINTER   :: ASYMAA   (:,:,:,:)
     REAL*8,   POINTER   :: ISOPOD   (:,:,:,:)
     REAL*8,   POINTER   :: ODAER    (:,:,:,:,:)
-#ifdef RRTMG
-    REAL*8,   POINTER   :: RTODAER  (:,:,:,:,:)
-    REAL*8,   POINTER   :: RTSSAER  (:,:,:,:,:)
-    REAL*8,   POINTER   :: RTASYMAER(:,:,:,:,:)
-#endif
 
     ! Other pointers
     REAL(fp), POINTER   :: BXHEIGHT (:,:,:)
@@ -1374,11 +1369,6 @@ CONTAINS
     ASYMAA      => State_Chm%Phot%ASYMAA
     ISOPOD      => State_Chm%Phot%ISOPOD      ! Isoprene optical depth
     ODAER       => State_Chm%Phot%ODAER       ! Aerosol optical depth
-#ifdef RRTMG
-    RTODAER     => State_Chm%Phot%RTODAER     ! Optical dust
-    RTSSAER     => State_Chm%Phot%RTSSAER
-    RTASYMAER   => State_Chm%Phot%RTASYMAER
-#endif
     BXHEIGHT    => State_Met%BXHEIGHT         ! Grid box height [m]
     ERADIUS     => State_Chm%AeroRadi         ! Aerosol Radius [cm]
     TAREA       => State_Chm%AeroArea         ! Aerosol Area [cm2/cm3]
@@ -1652,9 +1642,6 @@ CONTAINS
           !$OMP PRIVATE( SCALEA,   SCALEQ,  SCALESSA, SCALEASY, FRAC        )&
           !$OMP PRIVATE( SCALER,   SCALEOD, SCALEVOL, DRYAREA,  TAERVOL     )&
           !$OMP PRIVATE( TK,       CONSEXP, VPRESH2O, RELHUM,   BCSCAT_AE   )&
-#ifdef RRTMG
-          !$OMP PRIVATE( IR                                                 )&
-#endif
           !$OMP PRIVATE( RHOSTRAT, RAER,    SADSTRAT, XSASTRAT              )&
           !$OMP PRIVATE( VDRY,     VH2O,    S,        g                     )&
           !$OMP COLLAPSE( 3                                                 )&
@@ -1920,28 +1907,11 @@ CONTAINS
              ENDIF
 
 #ifdef RRTMG
-             !SNA currently treated as one with optics but considered
-             !separately for RT, so we split them by mass here
-             IF (N.EQ.1) THEN
-                DO IR=1,3
-                   RTODAER(I,J,L,IWV,N+IR-1)= ODAER(I,J,L,IWV,N)* &
-                                              State_Chm%AerMass%FRAC_SNA(I,J,L,IR)
-                   RTSSAER(I,J,L,IWV,N+IR-1)   = SCALESSA*SSAA(IWV,1,N,State_Chm%Phot%DRg)
-                   RTASYMAER(I,J,L,IWV,N+IR-1) = SCALEASY*ASYMAA(IWV,1,N,State_Chm%Phot%DRg)
-                ENDDO
-             ELSE
-                !RT arrays now offset from NAER by 2 (NRT=N+2 for N>1)
-                !This will automatically be added after the standard aerosol
-                !(NRHAER+1,2) but before dust
-                RTODAER(I,J,L,IWV,NRT)     = ODAER(I,J,L,IWV,N)
-                RTSSAER(I,J,L,IWV,NRT)     = SCALESSA*SSAA(IWV,1,N,State_Chm%Phot%DRg)
-                !for BC SSA with absorption enhancement (xnw 8/24/15)
-                IF ((N .EQ. 2) .AND. (Input_Opt%LBCAE)) THEN
-                   RTSSAER(I,J,L,IWV,NRT)  = BCSCAT_AE / &
-                                             ODAER(I,J,L,IWV,N)
-                ENDIF
-                RTASYMAER(I,J,L,IWV,NRT)   = SCALEASY*ASYMAA(IWV,1,N,State_Chm%Phot%DRg)
-             ENDIF
+             ! Store optical properties for RRTMG
+             CALL Store_RRTMG_Optics( I,         J,         L,                &
+                                      IWV,       N,         NRT,              &
+                                      SCALESSA,  SCALEASY,  BCSCAT_AE,        &
+                                      Input_Opt, State_Chm                   )
 #endif
 
              ! Only need to do hyg once, not for each wavelength
@@ -2415,11 +2385,6 @@ CONTAINS
     ASYMAA      => NULL()
     ISOPOD      => NULL()
     ODAER       => NULL()
-#ifdef RRTMG
-    RTODAER     => NULL()
-    RTSSAER     => NULL()
-    RTASYMAER   => NULL()
-#endif
     BXHEIGHT    => NULL()
     ERADIUS     => NULL()
     TAREA       => NULL()
@@ -2430,6 +2395,112 @@ CONTAINS
 
   END SUBROUTINE RDAER
 !EOC
+#ifdef RRTMG
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
+! !IROUTINE: Store_RRTMG_Optics
+!
+! !DESCRIPTION: Stores the aerosol optical depth, single-scattering albedo
+!  and asymmetry parameter in the RRTMG arrays, splitting SNA into sulfate,
+!  nitrate and ammonium by mass.
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE Store_RRTMG_Optics( I,         J,         L,        IWV,        &
+                                 N,         NRT,       SCALESSA, SCALEASY,   &
+                                 BCSCAT_AE, Input_Opt, State_Chm            )
+!
+! !USES:
+!
+    USE Input_Opt_Mod, ONLY : OptInput
+    USE State_Chm_Mod, ONLY : ChmState
+!
+! !INPUT PARAMETERS:
+!
+    INTEGER,        INTENT(IN)    :: I,  J,  L    ! Grid box indices
+    INTEGER,        INTENT(IN)    :: IWV          ! LUT wavelength index
+    INTEGER,        INTENT(IN)    :: N            ! Aerosol type
+    INTEGER,        INTENT(IN)    :: NRT          ! Index for RRTMG arrays
+    REAL(fp),       INTENT(IN)    :: SCALESSA     ! Change in SSA with RH
+    REAL(fp),       INTENT(IN)    :: SCALEASY     ! Change in asymmetry
+                                                  !  parameter with RH
+    REAL(f8),       INTENT(IN)    :: BCSCAT_AE    ! BC scattering OD w/
+                                                  !  absorption enhancment
+    TYPE(OptInput), INTENT(IN)    :: Input_Opt    ! Input Options object
+!
+! !INPUT/OUTPUT PARAMETERS:
+!
+    TYPE(ChmState), INTENT(INOUT) :: State_Chm    ! Chemistry State object
+!
+! !REMARKS:
+!  Moved here from the RDAER routine above.
+!
+! !REVISION HISTORY:
+!  08 Dec 2026 - R. Yantosca - Initial version
+!  See the subsequent Git history with the gitk browser!
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    ! Scalars
+    INTEGER :: IR
+
+    !========================================================================
+    ! Store_RRTMG_Optics begins here!
+    !
+    ! SNA currently treated as one with optics but considered
+    ! separately for RT, so we split them by mass here
+    !========================================================================
+    IF ( N == 1 ) THEN
+
+       DO IR = 1, 3
+          State_Chm%Phot%RTODAER(I,J,L,IWV,N+IR-1)                           &
+             = State_Chm%Phot%ODAER(I,J,L,IWV,N)                             &
+             * State_Chm%AerMass%FRAC_SNA(I,J,L,IR)
+
+          State_Chm%Phot%RTSSAER(I,J,L,IWV,N+IR-1)                           &
+             = SCALESSA                                                      &
+             * State_Chm%Phot%SSAA(IWV,1,N,State_Chm%Phot%DRg)
+
+          State_Chm%Phot%RTASYMAER(I,J,L,IWV,N+IR-1)                         &
+             = SCALEASY                                                      &
+             * State_Chm%Phot%ASYMAA(IWV,1,N,State_Chm%Phot%DRg)
+       ENDDO
+
+       RETURN
+    ENDIF
+
+    !========================================================================
+    ! RT arrays now offset from NAER by 2 (NRT=N+2 for N>1)
+    ! This will automatically be added after the standard aerosol
+    ! (NRHAER+1,2) but before dust
+    !========================================================================
+    State_Chm%Phot%RTODAER(I,J,L,IWV,NRT)                                    &
+       = State_Chm%Phot%ODAER(I,J,L,IWV,N)
+
+    State_Chm%Phot%RTSSAER(I,J,L,IWV,NRT)                                    &
+       = SCALESSA                                                            &
+       * State_Chm%Phot%SSAA(IWV,1,N,State_Chm%Phot%DRg)
+
+    !for BC SSA with absorption enhancement (xnw 8/24/15)
+    IF ( N == 2 .AND. Input_Opt%LBCAE ) THEN
+       State_Chm%Phot%RTSSAER(I,J,L,IWV,NRT)                                 &
+          = BCSCAT_AE                                                        &
+          / State_Chm%Phot%ODAER(I,J,L,IWV,N)
+    ENDIF
+    State_Chm%Phot%RTASYMAER(I,J,L,IWV,NRT)                                  &
+       = SCALEASY                                                            &
+       * State_Chm%Phot%ASYMAA(IWV,1,N,State_Chm%Phot%DRg)
+
+  END SUBROUTINE Store_RRTMG_Optics
+!EOC
+#endif
 !------------------------------------------------------------------------------
 !                  GEOS-Chem Global Chemical Transport Model                  !
 !------------------------------------------------------------------------------
