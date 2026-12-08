@@ -9929,7 +9929,7 @@ CONTAINS
        ! being requested as diagnostic output when the corresponding
        ! array has not been allocated.
        !-------------------------------------------------------------------
-       DO N = 1, 34
+       DO N = 1, 35
 
           ! Select the diagnostic ID
           SELECT CASE( N )
@@ -9964,47 +9964,47 @@ CONTAINS
                 diagID = 'LossHNO3onSeaSalt'
              CASE( 14 )
                 diagID = 'PM25'
-             CASE( 15 ) 
+             CASE( 15 )
                 diagID = 'PM25ni'
-             CASE( 15 ) 
+             CASE( 16 )
                 diagID = 'PM25nit'
-             CASE( 16 ) 
+             CASE( 17 )
                 diagID = 'PM25nh4' 
-             CASE( 17 ) 
+             CASE( 18 )
                 diagID = 'PM25su'
-             CASE( 18 ) 
+             CASE( 19 )
                 diagID = 'PM25oc'
-             CASE( 19 ) 
+             CASE( 20 )
                 diagID = 'PM25bc'
-             CASE( 20 ) 
+             CASE( 21 )
                 diagID = 'PM25du'
-             CASE( 21 ) 
+             CASE( 22 )
                 diagID = 'PM25ss'
-             CASE( 22 )                 
+             CASE( 23 )                 
                 diagID = 'PM25soa'
-             CASE( 23 )
-                diagID = 'PM10'
              CASE( 24 )
-                diagID = 'AerMassBC'
+                diagID = 'PM10'
              CASE( 25 )
-                diagID = 'AerMassNH4'
+                diagID = 'AerMassBC'
              CASE( 26 )
-                diagID = 'AerMassNIT'
+                diagID = 'AerMassNH4'
              CASE( 27 )
-                diagID = 'AerMassSAL'
+                diagID = 'AerMassNIT'
              CASE( 28 )
-                diagID = 'AerMassSO4'
+                diagID = 'AerMassSAL'
              CASE( 29 )
-                diagID = 'TotalOA'
+                diagID = 'AerMassSO4'
              CASE( 30 )
+                diagID = 'TotalOA'
+             CASE( 31 )
                 diagID = 'TotalOC'
-             CASE( 31 ) ! (jmm, 06/29/18)
-                diagID = 'ProdSO4fromHMSinCloud'
              CASE( 32 ) ! (jmm, 06/29/18)
-                diagID = 'ProdHMSfromSO2andHCHOinCloud'
+                diagID = 'ProdSO4fromHMSinCloud'
              CASE( 33 ) ! (jmm, 06/29/18)
-                diagID = 'AerMassHMS'
+                diagID = 'ProdHMSfromSO2andHCHOinCloud'
              CASE( 34 ) ! (jmm, 06/29/18)
+                diagID = 'AerMassHMS'
+             CASE( 35 ) ! (jmm, 06/29/18)
                 diagID = 'ProdSO2andHCHOfromHMSinCloud'
           END SELECT
 
