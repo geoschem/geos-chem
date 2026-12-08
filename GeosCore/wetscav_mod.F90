@@ -5547,7 +5547,7 @@ END FUNCTION WASHFRAC_DUSTBIN
 !\\
 ! !INTERFACE:
 !
-  SUBROUTINE SAFETY( I,         J,           L,        N,                    &
+  SUBROUTINE SAFETY( I,         J,           L,        NN,                   &
                      A,         LS,          PDOWN,    QQ,                   &
                      ALPHA,     ALPHA2,      RAINFRAC, WASHFRAC,             &
                      MASS_WASH, MASS_NOWASH, WETLOSS,  GAINED,               &
@@ -5565,7 +5565,7 @@ END FUNCTION WASHFRAC_DUSTBIN
     INTEGER,          INTENT(IN)  :: I             !
     INTEGER,          INTENT(IN)  :: J             !
     INTEGER,          INTENT(IN)  :: L             !
-    INTEGER,          INTENT(IN)  :: N             !
+    INTEGER,          INTENT(IN)  :: NN            !
     CHARACTER(LEN=*), INTENT(IN)  :: A             !
     REAL(fp),         INTENT(IN)  :: PDOWN         !
     REAL(fp),         INTENT(IN)  :: QQ            !
@@ -5614,7 +5614,7 @@ END FUNCTION WASHFRAC_DUSTBIN
     IF ( MINVAL(Spc) < 0.0_fp ) THEN
        !TL Added: 2/9/26: Wrapped Print in OMP CRITICAL following comment by yantosca (https://github.com/geoschem/geos-chem/pull/3164/changes)
        !$OMP CRITICAL
-       PRINT*, 'Species', N, 'has a negative value',  &
+       PRINT*, 'Species', NN, 'has a negative value',  &
                   'at ', I, J, L, 'set to zero'
        !$OMP END CRITICAL
     ENDIF
@@ -5634,7 +5634,7 @@ END FUNCTION WASHFRAC_DUSTBIN
     WRITE( 6, '(a)' ) REPEAT( '=', 79 )
 
     ! Write error message and stop the run
-    WRITE ( 6, 100 ) I, J, L, N, TRIM( A )
+    WRITE ( 6, 100 ) I, J, L, NN, TRIM( A )
 100 FORMAT( 'WETDEP: ERROR at ', 3i4, ' for species ', i4, ' in area ', a )
 
     PRINT*, 'LS          : ', LS
@@ -5833,7 +5833,7 @@ END FUNCTION WASHFRAC_DUSTBIN
 !\\
 ! !INTERFACE:
 !
-  SUBROUTINE INIT_WETSCAV( Input_Opt, State_Chm, State_Diag, State_Grid, RC )
+  SUBROUTINE INIT_WETSCAV( Input_Opt, State_Chm, State_Diag, State_Grid, RCC )
 !
 ! !USES:
 !
@@ -5854,7 +5854,7 @@ END FUNCTION WASHFRAC_DUSTBIN
 !
 ! !OUTPUT PARAMETERS:
 !
-    INTEGER,        INTENT(OUT) :: RC          ! Success or failure?
+    INTEGER,        INTENT(OUT) :: RCC         ! Success or failure?
 !
 ! !REVISION HISTORY:
 !  03 Sep 2015 - R. Yantosca - Split off from the old INIT_WETSCAV
@@ -5881,7 +5881,7 @@ END FUNCTION WASHFRAC_DUSTBIN
     !=================================================================
 
     ! Assume success
-    RC       = GC_SUCCESS
+    RCC      = GC_SUCCESS
 
     ! Exit if this is a GEOS-Chem dryrun
     IF ( Input_Opt%DryRun ) RETURN
