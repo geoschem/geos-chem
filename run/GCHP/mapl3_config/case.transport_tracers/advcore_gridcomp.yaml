@@ -6,6 +6,12 @@ AdvCore_Advection: 1                # default: 0
 DEBUG_ADV: false                    # default:
 ADV_CORE_REPORT_TRACER_MASS: true   # default:
 ADV_QSPLIT: 0                       # default:
+
+ADV_REMAP_TO_MET_PLE: false         # default: false.
+                                    # false = remap tracers onto hybrid levels at the
+                                    # post-advection surface pressure (as in MAPL2)
+                                    # true = remap onto met PLE1
+
 EXCLUDE_ADVECTION_TRACERS_LIST: []  # default: empty
 
 fix_mass: false                     # default:
