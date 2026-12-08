@@ -1,4 +1,6 @@
 &fv_core_nml
+  hord_dp = 14
+  hord_tr = 15
   adiabatic = .true.
   fv_debug = .F.
   range_warn = .F.
