@@ -400,11 +400,6 @@ Exports:
     regrid: CONSERVE
     sample: offset_30min_nointerp_noextrap
     variable: PRECLSC
-  PRECSNO:
-    collection: MERRA2.A1.05x0625
-    regrid: CONSERVE
-    sample: offset_30min_nointerp_noextrap
-    variable: PRECSNO
   PRECTOT:
     collection: MERRA2.A1.05x0625
     regrid: CONSERVE
