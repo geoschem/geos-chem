@@ -52,6 +52,9 @@ MODULE GCHP_HistoryExports_Mod
   PRIVATE :: Append_HistoryExportsList
   PRIVATE :: Check_HistoryExportsList
   PRIVATE :: Print_HistoryExportsList
+#ifdef MAPL3
+  PRIVATE :: Get_DiagNames_From_History_Yaml
+#endif
 !
 ! !PUBLIC TYPES
 !
@@ -136,20 +139,30 @@ CONTAINS
 !\\
 ! !INTERFACE:
 !
-  SUBROUTINE Init_HistoryConfig ( am_I_Root, HistoryConfig, configFile, RC )
+  SUBROUTINE Init_HistoryConfig ( am_I_Root, HistoryConfig, configFile, RC, &
+                                  compName,  skipNames )
 !
 ! !USES:
 !
 !
 ! !INPUT PARAMETERS:
 !
-    LOGICAL,             INTENT(IN) :: am_I_Root
-    CHARACTER(LEN=*),    INTENT(IN) :: configFile
+    LOGICAL,             INTENT(IN)           :: am_I_Root
+    CHARACTER(LEN=*),    INTENT(IN)           :: configFile
+    CHARACTER(LEN=*),    INTENT(IN), OPTIONAL :: compName     ! MAPL3 only
+    CHARACTER(LEN=*),    INTENT(IN), OPTIONAL :: skipNames(:) ! MAPL3 only
 !
 ! !OUTPUT PARAMETERS:
 !
     TYPE(HistoryConfigObj), POINTER :: HistoryConfig
     INTEGER, INTENT(OUT)            :: RC
+!
+! !REMARKS:
+!  In MAPL3 builds, a configFile ending in .yaml or .yml is read as the MAPL3
+!  History configuration (history_gridcomp.yaml). The diagnostics list is then
+!  built from the fields that active collections request from component
+!  compName, excluding any in skipNames. Otherwise configFile is read as
+!  HISTORY.rc.
 !
 ! !REVISION HISTORY:
 !  01 Sep 2017 - E. Lundgren - Initial version
@@ -157,6 +170,15 @@ CONTAINS
 !EOP
 !------------------------------------------------------------------------------
 !BOC
+!
+! !LOCAL VARIABLES:
+!
+#ifdef MAPL3
+    LOGICAL                         :: isYaml
+    INTEGER                         :: extInd
+    CHARACTER(LEN=255), ALLOCATABLE :: diagNames(:)
+#endif
+
     __Iam__('Init_HistoryConfig (gchp_historyexports_mod.F90)')
     RC = GC_SUCCESS
     ALLOCATE(HistoryConfig)
@@ -164,7 +186,27 @@ CONTAINS
     HistoryConfig%ConfigFileName     =  TRIM(configFile)
     HistoryConfig%ConfigFileRead     =  .FALSE.
 
+#ifdef MAPL3
+    ! Get diagnostic names from the MAPL3 History yaml file if one is given
+    isYaml = .FALSE.
+    extInd = INDEX( configFile, '.', BACK=.TRUE. )
+    IF ( extInd > 0 ) THEN
+       isYaml = ( TRIM(configFile(extInd:)) == '.yaml' .OR. &
+                  TRIM(configFile(extInd:)) == '.yml' )
+    ENDIF
+    IF ( isYaml ) THEN
+       _ASSERT( PRESENT(compName), 'compName is required to read diagnostics from '//TRIM(configFile) )
+       CALL Get_DiagNames_From_History_Yaml( am_I_Root, configFile, compName, &
+                                             diagNames, RC, skipNames=skipNames )
+       _ASSERT( RC == GC_SUCCESS, 'Error reading GEOS-Chem diagnostic names from '//TRIM(configFile) )
+       CALL Init_DiagList_From_Names( am_I_Root, diagNames, HistoryConfig%DiagList, RC )
+       DEALLOCATE( diagNames )
+    ELSE
+       CALL Init_DiagList( am_I_Root, configFile, HistoryConfig%DiagList, RC )
+    ENDIF
+#else
     CALL Init_DiagList( am_I_Root, configFile, HistoryConfig%DiagList, RC )
+#endif
     IF ( RC == GC_FAILURE ) THEN
        _ASSERT(.FALSE., 'informative message here')
        RETURN
@@ -192,6 +234,156 @@ CONTAINS
 
   END SUBROUTINE Init_HistoryConfig
 !EOC
+#ifdef MAPL3
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
+! !IROUTINE: Get_DiagNames_From_History_Yaml
+!
+! !DESCRIPTION: Reads the MAPL3 History configuration file and returns the
+!  names of all fields that active collections request from component
+!  compName, i.e. var_list entries with "source: <compName>.<field>".
+!  Fields listed in optional argument skipNames are excluded. Duplicate
+!  names are returned as-is (Add\_DiagItem skips duplicates).
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE Get_DiagNames_From_History_Yaml( am_I_Root, configFile, compName, &
+                                              diagNames, RC, skipNames )
+!
+! !USES:
+!
+    USE ESMF, ONLY : ESMF_HConfig, ESMF_HConfigIter
+    USE ESMF, ONLY : ESMF_HConfigCreate, ESMF_HConfigCreateAt
+    USE ESMF, ONLY : ESMF_HConfigCreateAtMapVal, ESMF_HConfigDestroy
+    USE ESMF, ONLY : ESMF_HConfigIsDefined, ESMF_HConfigGetSize
+    USE ESMF, ONLY : ESMF_HConfigAsString
+    USE ESMF, ONLY : ESMF_HConfigIterBegin, ESMF_HConfigIterEnd
+    USE ESMF, ONLY : ESMF_HConfigIterLoop
+!
+! !INPUT PARAMETERS:
+!
+    LOGICAL,          INTENT(IN)           :: am_I_Root
+    CHARACTER(LEN=*), INTENT(IN)           :: configFile   ! History yaml file
+    CHARACTER(LEN=*), INTENT(IN)           :: compName     ! e.g. GEOSChem
+    CHARACTER(LEN=*), INTENT(IN), OPTIONAL :: skipNames(:) ! Fields to exclude
+!
+! !OUTPUT PARAMETERS:
+!
+    CHARACTER(LEN=255), ALLOCATABLE, INTENT(OUT) :: diagNames(:)
+    INTEGER,          INTENT(OUT)          :: RC
+!
+! !REVISION HISTORY:
+!  09 Dec 2026 - E. Lundgren - Initial version
+!  See https://github.com/geoschem/geos-chem for history
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    LOGICAL                         :: hasActive, isDefined, skip
+    INTEGER                         :: C, nColl, nNames, dotInd, compInd
+    INTEGER                         :: status
+    CHARACTER(LEN=:),   ALLOCATABLE :: collName, source, srcPath
+    CHARACTER(LEN=255)              :: srcComp, fieldName
+    CHARACTER(LEN=255), ALLOCATABLE :: tmpNames(:), grown(:)
+    TYPE(ESMF_HConfig)              :: hconfig, activeCfg, collsCfg
+    TYPE(ESMF_HConfig)              :: collCfg, varListCfg, varCfg
+    TYPE(ESMF_HConfigIter)          :: iter, iterBegin, iterEnd
+
+    !=======================================================================
+    ! Get_DiagNames_From_History_Yaml begins here
+    !=======================================================================
+    RC     = GC_SUCCESS
+    nNames = 0
+    nColl  = 0
+    ALLOCATE( tmpNames(100) )
+
+    hconfig = ESMF_HConfigCreate( filename=TRIM(configFile), _RC )
+
+    ! Nothing to do if there are no active collections
+    hasActive = ESMF_HConfigIsDefined( hconfig, keyString='active_collections', _RC )
+    IF ( hasActive ) THEN
+       activeCfg = ESMF_HConfigCreateAt( hconfig, keyString='active_collections', _RC )
+       nColl     = ESMF_HConfigGetSize( activeCfg, _RC )
+    ENDIF
+    IF ( nColl > 0 ) THEN
+       collsCfg = ESMF_HConfigCreateAt( hconfig, keyString='collections', _RC )
+    ENDIF
+
+    ! Loop over active collections
+    DO C = 1, nColl
+       collName = ESMF_HConfigAsString( activeCfg, index=C, _RC )
+       collCfg  = ESMF_HConfigCreateAt( collsCfg, keyString=collName, _RC )
+
+       isDefined = ESMF_HConfigIsDefined( collCfg, keyString='var_list', _RC )
+       IF ( isDefined ) THEN
+          varListCfg = ESMF_HConfigCreateAt( collCfg, keyString='var_list', _RC )
+
+          ! Loop over var_list entries ( alias: {source: <comp>.<field>} )
+          iterBegin = ESMF_HConfigIterBegin( varListCfg, _RC )
+          iterEnd   = ESMF_HConfigIterEnd( varListCfg, _RC )
+          iter      = iterBegin
+          DO WHILE ( ESMF_HConfigIterLoop( iter, iterBegin, iterEnd, rc=status ) )
+             _VERIFY(status)
+             varCfg    = ESMF_HConfigCreateAtMapVal( iter, _RC )
+             isDefined = ESMF_HConfigIsDefined( varCfg, keyString='source', _RC )
+             IF ( isDefined ) THEN
+                source = ESMF_HConfigAsString( varCfg, keyString='source', _RC )
+
+                ! Split source into component (last path element) and field
+                dotInd = INDEX( source, '.', BACK=.TRUE. )
+                IF ( dotInd > 1 ) THEN
+                   srcPath   = source(1:dotInd-1)
+                   compInd   = INDEX( srcPath, '.', BACK=.TRUE. )
+                   srcComp   = srcPath(compInd+1:)
+                   fieldName = source(dotInd+1:)
+
+                   IF ( TRIM(srcComp) == TRIM(compName) ) THEN
+                      skip = .FALSE.
+                      IF ( PRESENT(skipNames) ) skip = ANY( skipNames == fieldName )
+                      IF ( skip ) THEN
+                         IF ( am_I_Root ) WRITE(6,*) 'History yaml: not a GEOS-Chem ', &
+                              'state diagnostic, skipping: ', TRIM(fieldName)
+                      ELSE
+                         ! Grow storage if needed and add the name
+                         IF ( nNames == SIZE(tmpNames) ) THEN
+                            ALLOCATE( grown(2*nNames) )
+                            grown(1:nNames) = tmpNames
+                            CALL MOVE_ALLOC( grown, tmpNames )
+                         ENDIF
+                         nNames = nNames + 1
+                         tmpNames(nNames) = fieldName
+                      ENDIF
+                   ENDIF
+                ENDIF
+             ENDIF
+             CALL ESMF_HConfigDestroy( varCfg, _RC )
+          ENDDO
+          CALL ESMF_HConfigDestroy( varListCfg, _RC )
+       ENDIF
+       CALL ESMF_HConfigDestroy( collCfg, _RC )
+    ENDDO
+
+    ! Clean up
+    IF ( nColl > 0 ) CALL ESMF_HConfigDestroy( collsCfg,  _RC )
+    IF ( hasActive ) CALL ESMF_HConfigDestroy( activeCfg, _RC )
+    CALL ESMF_HConfigDestroy( hconfig, _RC )
+
+    ! Return names found
+    diagNames = tmpNames(1:nNames)
+    DEALLOCATE( tmpNames )
+
+    IF ( am_I_Root ) WRITE(6,'(a,i5,a,a)') ' History yaml: found ', nNames, &
+         ' diagnostics requested from ', TRIM(compName)
+
+  END SUBROUTINE Get_DiagNames_From_History_Yaml
+!EOC
+#endif
 !------------------------------------------------------------------------------
 !                  GEOS-Chem Global Chemical Transport Model                  !
 !------------------------------------------------------------------------------
@@ -650,13 +842,14 @@ CONTAINS
 ! !INTERFACE:
 !
   SUBROUTINE HistoryExports_SetServices( am_I_Root, config_file, GC,  &
-                                         HistoryConfig,  RC )
+                                         HistoryConfig,  RC, skipNames )
 !
 ! !USES:
 !
     USE ESMF, ONLY : ESMF_GridComp
 #ifdef MAPL3
     USE ESMF, ONLY : ESMF_STATEINTENT_EXPORT, ESMF_TYPEKIND_R4
+    USE ESMF, ONLY : ESMF_GridCompGet
 #endif
     USE Registry_Params_Mod
 !
@@ -664,6 +857,7 @@ CONTAINS
 !
     LOGICAL,             INTENT(IN)    :: am_I_Root
     CHARACTER(LEN=*),    INTENT(IN)    :: config_file
+    CHARACTER(LEN=*),    INTENT(IN), OPTIONAL :: skipNames(:) ! MAPL3 only
 !
 ! !INPUT AND OUTPUT PARAMETERS:
 !
@@ -687,6 +881,9 @@ CONTAINS
 !
     CHARACTER(LEN=255)                   :: ErrMsg
     TYPE(HistoryExportObj),      POINTER :: current
+#ifdef MAPL3
+    CHARACTER(LEN=255)                   :: compName
+#endif
 
     ! ================================================================
     ! HistoryExports_SetServices begins here
@@ -698,7 +895,13 @@ CONTAINS
 
     ! Create a config object if it does not already exist
     IF ( .NOT. ASSOCIATED(HistoryConfig) ) THEN
+#ifdef MAPL3
+       CALL ESMF_GridCompGet( GC, name=compName, _RC )
+       CALL Init_HistoryConfig( am_I_Root, HistoryConfig, config_file, RC, &
+                                compName=compName, skipNames=skipNames )
+#else
        CALL Init_HistoryConfig( am_I_Root, HistoryConfig, config_file, RC )
+#endif
        IF ( RC == GC_FAILURE ) THEN
           _ASSERT(.FALSE., 'informative message here')
           RETURN

@@ -86,6 +86,19 @@ contains
     character(len=:), allocatable :: hcoConfigFile, historyConfigFile
     class(logger_t),  pointer     :: logger
 
+    ! Fields exported via GEOSChem_StateSpecs.acg rather than from GEOS-Chem
+    ! State objects (INTERNAL entries with ADD2EXPORT, plus the EXPORT
+    ! category). History diagnostic setup skips these. Keep in sync with
+    ! GEOSChem_StateSpecs.acg.
+    character(len=16), parameter :: acgExportNames(26) = [character(len=16) :: &
+         'AeroH2O_SNA',    'DryDepNitrogen', 'WetDepNitrogen', 'H2O2AfterChem', &
+         'SO2AfterChem',   'KPPHvalue',      'ORVCSESQ',       'JOH',           &
+         'JNO2',           'DELP_DRY',       'BXHEIGHT',       'TropLev',       &
+         'GCCTROPP',       'STATE_PSC',      'ARCHV_DRY_TOTN', 'ARCHV_WET_TOTN',&
+         'PFACTOR',        'DRYPERIOD',      'GWET_PREV',      'DEP_RESERVOIR', &
+         'T_DAVG',         'T_PREVDAY',      'LAI_PREVDAY',    'PARDR_DAVG',    &
+         'PARDF_DAVG',     'DELPDRY' ]
+
     !---------------------------------------------------------------------
     ! Get connection to geoschem_gridcomp.yaml and logger
     !---------------------------------------------------------------------
@@ -270,9 +283,9 @@ contains
     ! Call History SetServices subroutine
     !---------------------------------------------------------------------
     call MAPL_GridCompGetResource(gc, "HISTORY_CONFIG", historyConfigFile, &
-         default="HISTORY.rc", _RC)
+         default="history_gridcomp.yaml", _RC)
     call HistoryExports_SetServices(MAPL_Am_I_Root(), trim(historyConfigFile), gc, &
-         HistoryConfig, _RC)
+         HistoryConfig, _RC, skipNames=acgExportNames)
 
     !---------------------------------------------------------------------
     ! SetServices complete
