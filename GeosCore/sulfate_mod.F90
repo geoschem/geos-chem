@@ -1907,13 +1907,18 @@ CONTAINS
 
        TC(I,J,L) = TC(I,J,L) / ( 1.e+0_fp + DTCHEM * VTS(L) / DELZ )
 
-       DO L = State_Met%MaxChemLev-1, 1, -1
+       DO L = State_Met%MaxChemLev-1, 2, -1
           DELZ  = State_Met%BXHEIGHT(I,J,L)
           DELZ1 = State_Met%BXHEIGHT(I,J,L+1)
           TC(I,J,L) = 1.e+0_fp / ( 1.e+0_fp + DTCHEM * VTS(L) / DELZ ) &
                       * ( TC(I,J,L) + DTCHEM * VTS(L+1) / DELZ1 &
                       *  TC(I,J,L+1) )
        ENDDO
+
+       ! Level 1 only receives from level 2: the flux to the ground is in the
+       ! dry deposition velocity (includes settling since PR #1983), see #3437
+       DELZ1     = State_Met%BXHEIGHT(I,J,2)
+       TC(I,J,1) = TC(I,J,1) + DTCHEM * VTS(2) / DELZ1 * TC(I,J,2)
 
        !-----------------------------------------------------------
        ! HISTORY (aka netCDF diagnostics)
