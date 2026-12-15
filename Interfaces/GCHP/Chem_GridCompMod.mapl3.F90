@@ -306,7 +306,7 @@ contains
     call MAPL_GridCompGetResource(gc, "HISTORY_CONFIG", historyConfigFile, &
          default="history_gridcomp.yaml", _RC)
     call HistoryExports_SetServices(MAPL_Am_I_Root(), trim(historyConfigFile), gc, &
-         HistoryConfig, _RC, skipNames=acgExportNames)
+         HistoryConfig, skipNames=acgExportNames, _RC)
 
     !---------------------------------------------------------------------
     ! SetServices complete

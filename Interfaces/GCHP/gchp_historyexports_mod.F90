@@ -317,8 +317,10 @@ CONTAINS
 
     ! Loop over active collections
     DO C = 1, nColl
-       collName = ESMF_HConfigAsString( activeCfg, index=C, _RC )
-       collCfg  = ESMF_HConfigCreateAt( collsCfg, keyString=collName, _RC )
+       collName  = ESMF_HConfigAsString( activeCfg, index=C, _RC )
+       isDefined = ESMF_HConfigIsDefined( collsCfg, keyString=collName, _RC )
+       _ASSERT( isDefined, 'Active collection '//collName//' is not defined under collections: in '//TRIM(configFile) )
+       collCfg   = ESMF_HConfigCreateAt( collsCfg, keyString=collName, _RC )
 
        isDefined = ESMF_HConfigIsDefined( collCfg, keyString='var_list', _RC )
        IF ( isDefined ) THEN
@@ -902,10 +904,7 @@ CONTAINS
 #else
        CALL Init_HistoryConfig( am_I_Root, HistoryConfig, config_file, RC )
 #endif
-       IF ( RC == GC_FAILURE ) THEN
-          _ASSERT(.FALSE., 'informative message here')
-          RETURN
-       ENDIF
+       _ASSERT( RC == GC_SUCCESS, 'Error in Init_HistoryConfig reading '//TRIM(config_file) )
     ENDIF
 
     ! Loop over the History Exports list to add one export per item
