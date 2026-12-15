@@ -4,6 +4,14 @@ This file documents all notable changes to the GEOS-Chem repository starting in 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - TBD
+### Changed
+- Made PM2.5 component diags (`PM25su`, `PM25ni`, `PM25nit`, `PM25nh4`, `PM25bc` `PM25oc`, `PM25du`, `PM25ss`, `PM25soa`)  available in all instances of GEOS-Chem, not just GEOS
+- Refactored `GeosCore/aerosol_mod.F90` (part 1): removed unused code, moved one-time setup into `Init_Aerosol`, and moved `#ifdef` blocks into helper routines
+
+### Fixed
+- Fixed the undeclared `P_SFC_STD` with `P_SFC_STP` in the PM2.5 component diagnostics (previously GEOS-only)
+
 ## [14.8.1] - 2026-12-02
 ### Added
 - Added `Is_DryAlt` flag for SO4, NIT, NH4, SOAS in `run/shared/species_database.yml` to enable the `SpeciesConcALT1` diagnostic for these species
@@ -15,7 +23,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Added GCHP operational example environment file and run script for the Imperial College London (ICL) HX2 cluster in `run/GCHP/runScriptSamples/operational_examples/icl_hx2`
 - Added option to turn off pre-advection scaling of mixing ratios in GCHP that conserves mass in initial restart file
 - Added developer-only GCHP MAPL3 run directory option to `run/GCHP/createRunDir.sh`, offered only if `GCHP_MAPL3_DEV=y`
-
 
 ### Changed
 - Updated the Hg0 soil emissions parameterization to improve the response of emissions to light availability
@@ -35,9 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Changed scheduling to `SCHEDULE( STATIC, State_Grid%NX  )`, in parallel loops where most of the work is done near the top of the atmosphere
 - Updated MAPL3 code for compatibility with latest MAPL develop branch without breaking changes for MAPL2
 - Optimized parallel loops in `GeosUtil`, `History`, and `ObsPack` source code modules
-- Updated `GeosCore/timers_mod.F90` to use `OMP_GET_MAX_THREADS` instead of `OMP_GET_NUM_THREADS`
-- Made PM2.5 component diags (`PM25su`, `PM25ni`, `PM25nit`, `PM25nh4`, `PM25bc`, `PM25oc`, `PM25du`, `PM25ss`, `PM25soa`)  available in all instances of GEOS-Chem, not just GEOS
-- Refactored `GeosCore/aerosol_mod.F90` (part 1): removed unused code, moved one-time setup into  `Init_Aerosol`, and moved `#ifdef` blocks into helper routines
+- Updated `GeosUtil/timers_mod.F90` to use `OMP_GET_MAX_THREADS` instead of `OMP_GET_NUM_THREADS`
 
 ### Fixed
 - Fixed parallelization errors in `GeosCore/apm_driv_mod.F90`
@@ -54,7 +59,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Fixed nondeterministic APM results caused by the uninitialized counter `NCOAG4` in `APM_PHYS`; it is now stored in `NCOAG3D` between timesteps
 - Fixed copy-paste errors in `INIT_APM3D` and `APM_RADFDRIV` that prevented certain variables from being initialized before being used
 - Fixed incorrect POG1, POG2, and STYR entries in the `GFED4_CLIMATOLOGY` sections of the `HEMCO_Config.rc.fullchem` template files
-- Fixed the undeclared `P_SFC_STD` with `P_SFC_STP` in the PM2.5 component diagnostics (previously GEOS-only)
 
 ### Removed
 - Removed invalid OpenMP directives from the `MPI_LOAD_BALANCE` block of `GeosCore/fullchem_mod.F90`, which caused GCHP compilation to fail with `-DOMP=ON`
