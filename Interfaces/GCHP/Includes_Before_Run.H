@@ -98,12 +98,12 @@
   !=========================================================================
 
 #ifdef MAPL3
-    ! ewl: temporary until MAPL3 can handle level edge imports
-  State_Met%CMFMC   = 0.0_fp
-  State_Met%PFICU   = 0.0_fp
-  State_Met%PFILSAN = 0.0_fp
-  State_Met%PFLCU   = 0.0_fp
-  State_Met%PFLLSAN = 0.0_fp
+  ! kg/m2/s. MAPL3 returns pointers to 3D edge arrays with 1-based lev dim
+  State_Met%CMFMC  (:,:,1:State_Grid%NZ+1) = CMFMC  (:,:,1:State_Grid%NZ+1)
+  State_Met%PFICU  (:,:,1:State_Grid%NZ+1) = PFICU  (:,:,1:State_Grid%NZ+1)
+  State_Met%PFILSAN(:,:,1:State_Grid%NZ+1) = PFILSAN(:,:,1:State_Grid%NZ+1)
+  State_Met%PFLCU  (:,:,1:State_Grid%NZ+1) = PFLCU  (:,:,1:State_Grid%NZ+1)
+  State_Met%PFLLSAN(:,:,1:State_Grid%NZ+1) = PFLLSAN(:,:,1:State_Grid%NZ+1)
 #else
   ! kg/m2/s
   State_Met%CMFMC  (:,:,1:State_Grid%NZ+1) = CMFMC  (:,:,0:State_Grid%NZ)
