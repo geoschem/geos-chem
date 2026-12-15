@@ -63,7 +63,6 @@ AERI:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 APAN:
   DD_F0: 1.0
   DD_Hstar: 3.6
@@ -322,7 +321,6 @@ ASOA_PROP: &ASOAproperties
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 ASOA1:
   << : *ASOAproperties
 ASOA2:
@@ -399,7 +397,7 @@ BCPI:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.5]
+  WD_RainoutEff_Luo: [0.5, 0.0, 0.5]
 BCPO:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -434,7 +432,6 @@ Be_PROP: &Beproperties
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 Be10:
   << : *Beproperties
   Formula: Be10
@@ -651,7 +648,6 @@ SALA_PROP: &SALAproperties
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 BrSALA:
   << : *SALAproperties
   Formula: Br
@@ -705,7 +701,6 @@ SALC_PROP: &SALCproperties
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 BrSALC:
   << : *SALCproperties
   Formula: Br
@@ -2006,7 +2001,7 @@ HNO3:
   WD_KcScaleFac: [1.0, 1.0, 1.0]
   WD_KcScaleFac_Luo: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 1.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
+  WD_RainoutEff_Luo: [1.0, 0.0, 1.0]
 HNO4:
   Background_VV: 4.0e-15
   Formula: HNO4
@@ -2497,7 +2492,6 @@ INDIOL:
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 INO:
   Formula: INO
   FullName: Nitrosyl iodide
@@ -2558,7 +2552,6 @@ IONITA:
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 IONO:
   DD_F0: 0.0
   DD_Hstar: 3.0e-1
@@ -2914,7 +2907,6 @@ LVOCOA:
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 LXRO2H:
   FullName: Dummy species to track oxidation of XRO2 by HO2
   Is_Gas: true
@@ -3192,7 +3184,6 @@ MONITA:
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 MONITS:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
@@ -3233,7 +3224,6 @@ MOPI:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 MOPO:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -3295,7 +3285,6 @@ MSA:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 MTPA:
   DD_F0: 0.0
   DD_Hstar: 4.9e-2
@@ -3515,7 +3504,6 @@ NH4:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 NiF1:
   << : *METALSproperties
   Density: 2500.0
@@ -3545,7 +3533,6 @@ NIT:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 NITDbin1:
   << : *DSTbinproperties
   Density: 2500.0
@@ -3766,7 +3753,7 @@ OCPI:
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_KcScaleFac_Luo: [0.5, 0.25, 0.5]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.5]
+  WD_RainoutEff_Luo: [0.5, 0.0, 0.5]
 OCPO:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -3822,7 +3809,6 @@ OPOA1:
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 OPOA2:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -3835,7 +3821,6 @@ OPOA2:
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 OPOG1:
   DD_F0: 0.0
   DD_Hstar: 1.0e+5
@@ -3907,7 +3892,6 @@ Pb210_PROP: &Pbproperties
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 Pb210:
   << : *Pbproperties
   FullName: Lead-210 isotope
@@ -3957,7 +3941,6 @@ pFe:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 PH2O2:
   FullName: Dummy species to track production rate of H2O2
   Is_Gas: true
@@ -4227,7 +4210,6 @@ POPPBCPI_BaP:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [ 0.4, 0.0, 1.0]
 POPPBCPI_PHE:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -4241,7 +4223,6 @@ POPPBCPI_PHE:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [ 0.4, 0.0, 1.0]
 POPPBCPI_PYR:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -4255,7 +4236,6 @@ POPPBCPI_PYR:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [ 0.4, 0.0, 1.0]
 POPPBCPO_BaP:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -4269,7 +4249,7 @@ POPPBCPO_BaP:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 1.0, 0.5]
   WD_RainoutEff: [1.0, 1.0, 0.0]
-  WD_RainoutEff_Luo: [0.4, 1.0, 0.0]
+  WD_RainoutEff_Luo: [0.5, 1.0, 0.0]
 POPPBCPO_PHE:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -4283,7 +4263,7 @@ POPPBCPO_PHE:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 1.0, 0.5]
   WD_RainoutEff: [1.0, 1.0, 0.0]
-  WD_RainoutEff_Luo: [0.4, 1.0, 0.0]
+  WD_RainoutEff_Luo: [0.5, 1.0, 0.0]
 POPPBCPO_PYR:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -4297,7 +4277,7 @@ POPPBCPO_PYR:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 1.0, 0.5]
   WD_RainoutEff: [1.0, 1.0, 0.0]
-  WD_RainoutEff_Luo: [0.4, 1.0, 0.0]
+  WD_RainoutEff_Luo: [0.5, 1.0, 0.0]
 POPPOCPI_BaP:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -4311,7 +4291,6 @@ POPPOCPI_BaP:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 POPPOCPI_PHE:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -4325,7 +4304,6 @@ POPPOCPI_PHE:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 POPPOCPI_PYR:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -4339,7 +4317,6 @@ POPPOCPI_PYR:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 POPPOCPO_BaP:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -4787,7 +4764,6 @@ SO2:
   WD_Is_SO2: true
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
   WD_RetFactor_Luo: 5.0e-2
   WD_LiqAndGas_Luo: true
   WD_ConvFacI2G_Luo: 6.17395e-1
@@ -4814,7 +4790,6 @@ SO4:
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
-  WD_RainoutEff_Luo: [0.4, 0.0, 1.0]
 SO4Dbin1:
   << : *DSTbinproperties
   Density: 2500.0
@@ -4909,7 +4884,6 @@ SOAGX:
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 SOAIE:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -4923,7 +4897,6 @@ SOAIE:
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 SOAP:
   FullName: SOA Precursor - lumped species for simplified SOA parameterization
   Is_Gas: true
@@ -4941,7 +4914,6 @@ SOAS:
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 st80_25:
   FullName: Stratosphere source 25 day tracer
   Is_Gas: true
@@ -5033,7 +5005,6 @@ TSOA_PROP: &TSOAproperties
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
-  WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 TSOA0:
   << : *TSOAproperties
 TSOA1:
