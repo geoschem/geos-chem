@@ -158,10 +158,12 @@
   End Do
 
   ! Read MODIS leaf area index (LAI) from imports of post-processed MODIS files.
-  ! The third dimension is land type and not level, possible to do with MAPL
-  ! only because the # of land types is the same as # of level edges.
 #ifdef MAPL3
-  State_Met%XLAI_NATIVE(:,:,:) = 0.0_fp   ! ewl: temporary placeholder
+  ! The third dimension is a real ungridded land-type dimension, not a level-edge workaround
+  ! that was is used reading XLAI in MAPL2
+  call MAPL_StateGetPointer(import, XLAIMULTI, 'XLAIMULTI', _RC)
+  _ASSERT(size(XLAIMULTI,3) == size(State_Met%XLAI_NATIVE,3), 'XLAIMULTI land type count mismatch')
+  State_Met%XLAI_NATIVE(:,:,:) = XLAIMULTI
 #else
   State_Met%XLAI_NATIVE(:,:,:) = XLAIMULTI
 #endif

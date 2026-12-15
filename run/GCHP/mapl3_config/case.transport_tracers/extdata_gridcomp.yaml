@@ -67,8 +67,8 @@ Collections:
   #===================================================================
 
   Condensed_Yuan_proc_MODIS_XLAI.025x025:
-    valid_range: "2000-01-01/2020-12-31T00:00"
-    template: ./HcoDir/Yuan_XLAI/v2021-06/Condensed_Yuan_proc_MODIS_XLAI.025x025.%y4.nc
+    valid_range: "2018-01-01/2019-12-31T00:00"
+    template: ./HcoDir/Yuan_XLAI/v2026-11-mapl3/Condensed_Yuan_proc_MODIS_XLAI.025x025.%y4.nc
 
   #===================================================================
   # Timezones collections

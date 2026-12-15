@@ -99,6 +99,11 @@ contains
          'T_DAVG',         'T_PREVDAY',      'LAI_PREVDAY',    'PARDR_DAVG',    &
          'PARDF_DAVG',     'DELPDRY' ]
 
+    ! First coordinate value of the 'landtype' dimension in the MODIS XLAI
+    ! files (Olson land types 0-72). Must match the file for the XLAIMULTI
+    ! import to connect to ExtData.
+    integer, parameter :: LAI_COORD0 = 0
+
     !---------------------------------------------------------------------
     ! Get connection to geoschem_gridcomp.yaml and logger
     !---------------------------------------------------------------------
@@ -191,6 +196,22 @@ contains
             restart_mode     = MAPL_RESTART_SKIP,                        &
             _RC)
     end do
+
+    ! Manually declare MODIS LAI-by-land-type import. Land type is an
+    ! ungridded dimension; its name, units and coordinates must match
+    ! the file exactly (Yuan_XLAI/v2026-11-mapl3, dimension 'landtype').
+    call MAPL_GridCompAddSpec(gc,                                     &
+         state_intent        = ESMF_STATEINTENT_IMPORT,               &
+         short_name          = 'XLAIMULTI',                           &
+         standard_name       = 'LAI_by_type',                         &
+         units               = 'cm2 cm-2',                            &
+         typekind            = ESMF_TYPEKIND_R4,                      &
+         dims                = 'xy',                                  &
+         vertical_stagger    = MAPL_VERTICAL_STAGGER_NONE,            &
+         ungridded_dim_array = [ mapl_UngriddedDim(                   &
+              [ (real(t), t = LAI_COORD0, LAI_COORD0 + NSURFTYPE - 1) ], &
+              name='landtype', units='1') ],                          &
+         _RC)
 
     ! Manually declare DynHeating import only if IMPORT_DYN_HEATING
     ! is set to greater than 0 in geoschem_gridcomp.yaml
@@ -513,6 +534,7 @@ contains
     type(Species), pointer       :: ThisSpc => null()
     real, pointer                :: Ptr2d(:,:) => null()
     real(ESMF_KIND_R8), pointer  :: ptr3d_r8(:,:,:) => null()
+    real, pointer                :: XLAIMULTI(:,:,:) => null()
 
     !---------------------------------------------------------------------
     ! Setup

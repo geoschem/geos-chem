@@ -85,7 +85,6 @@ category: IMPORT
  TMPU2            |              | 1	       | R4       | xyz  | C    | placeholder
  FLASH_DENS       |              | 1           | R4       | xy   |      | lightning_flash_density
  CONV_DEPTH       |              | 1           | R4       | xy   |      | convective_cloud_depth
-# XLAIMULTI        |              | cm2 cm-2    | R4       | xyz  | E    | LAI_by_type
  PRECCON          |              | 1  	       | R4       | xy   |      | surface_convective_precipitation_flux
  PRECLSC          |              | 1  	       | R4       | xy   |      | surface_large-scale precipitation_flux
  PRECANV          |              | 1  	       | R4       | xy   |      | surface_anvil_precipitation_flux
