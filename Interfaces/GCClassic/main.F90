@@ -2162,7 +2162,9 @@ CONTAINS
     !-----------------------------------------------------------------
     ! Print compiler
     !-----------------------------------------------------------------
-#if defined( LINUX_IFORT )
+#if defined( LINUX_IFORT ) && defined( __INTEL_LLVM_COMPILER )
+    WRITE( 6, 120  ) 'Intel Fortran Compiler (aka ifx)'
+#elif defined( LINUX_IFORT )
     WRITE( 6, 120  ) 'Intel Fortran Compiler (aka ifort)'
 #elif defined( LINUX_GFORTRAN )
     WRITE( 6, 120 ) 'GNU Fortran compiler (aka gfortran)'
