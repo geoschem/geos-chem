@@ -24,16 +24,20 @@ LM: 72
 GEOSChem_CTM: 1
 
 # Option to conserve restart file tracer mass on the first time step
-# (1 = on, 0 = off). Applies only if the restart file contains a
-# non-zero delta dry pressure field (DELP_DRY). Tracer mixing ratios
-# are scaled by the ratio of restart file DELP_DRY to the delta dry
-# pressure from meteorology before advection on the first time step.
-# Note that using this feature will introduce small differences when
-# breaking up a GCHP run in time. This is due to expected numerical
-# differences in the delta pressure in the restart file and from
-# gridded component GCHPctmEnv. Those differences are caused by
-# pressure unit conversions between hPa and Pa in GEOS-Chem.
-SCALE_TRACERS_BY_RESTART_DELP_DRY: 1
+# (1 = on, 0 = off). Off by default. Consider turning on only if using
+# a restart file generated with different meteorology, grid resolution,
+# or a spin-up time not matching the simulation start time and you want
+# to exactly conserve mass from the restart file in the first timestep.
+# Applies only if the restart file contains a non-zero delta dry pressure
+# field (DELP_DRY). If on (set to 1), tracer mixing ratios are scaled
+# by the ratio of restart file DELP_DRY to the delta dry pressure from
+# meteorology before advection on the first time step. Scaling is applied
+# only in hybrid levels (non-zero B coefficient) and only where the
+# relative difference exceeds a tolerance, so that round-off differences
+# between the restart file and meteorology delta pressures (from hPa vs
+# Pa unit conversions in GEOS-Chem and GCHPctmEnv) do not trigger scaling.
+#-----------------------------------------------------------------------
+SCALE_TRACERS_BY_RESTART_DELP_DRY: 0
 
 # Settings for vertical direction of imported met-fields
 # (false for processed files, true for raw GMAO files)
@@ -70,6 +74,7 @@ USE_EXTDATA2G: .false.
 # options. Set to 0 to CALCULATE dynamical
 # heating rates, set to 1 to READ rates
 # calculated from the reference scenario
+#-----------------------------------------------------------------------
 IMPORT_DYN_HEATING: 0
 
 AdvCore_Advection: 1
