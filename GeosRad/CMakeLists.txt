@@ -74,6 +74,6 @@ if(NOT GC_EXTERNAL_CONFIG)
 endif()
 target_compile_options(GeosRad 
 	PRIVATE 
-		$<$<STREQUAL:"${CMAKE_Fortran_COMPILER_ID}","Intel">:-r8 -O1 -qoverride-limits>
+		$<$<OR:$<STREQUAL:"${CMAKE_Fortran_COMPILER_ID}","Intel">,$<STREQUAL:"${CMAKE_Fortran_COMPILER_ID}","IntelLLVM">>:-r8 -O1 -qoverride-limits>
 		$<$<STREQUAL:"${CMAKE_Fortran_COMPILER_ID}","GNU">:-fdefault-real-8 -fdefault-double-8 -O1 -override-limits -fno-range-check>
 )

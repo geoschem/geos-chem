@@ -3,7 +3,7 @@
 # Add a compilation flag to force REAL to REAL*8 if necessary
 # only for file tpcore_window_mod.F90
 if(${USE_REAL8})
-  if("${CMAKE_Fortran_COMPILER_ID}" STREQUAL "Intel")
+  if("${CMAKE_Fortran_COMPILER_ID}" STREQUAL "Intel" OR "${CMAKE_Fortran_COMPILER_ID}" STREQUAL "IntelLLVM")
     set_source_files_properties(tpcore_window_mod.F90
       PROPERTIES COMPILE_FLAGS "-r8")
   elseif("${CMAKE_Fortran_COMPILER_ID}" STREQUAL "GNU")
