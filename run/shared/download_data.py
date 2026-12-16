@@ -171,8 +171,6 @@ def extract_pathnames_from_log(args):
         # The "sorted" command will return unique values
         ifile.close()
 
-        # Error check!  If ExtData appears more than once in
-        #if local_prefix.count("ExtData") > 1:
         paths = {
             "comments": comments,
             "found": found,
@@ -297,7 +295,7 @@ def get_remote_restart_filename(local_prefix, run_info, rst_info):
     GEOS-Chem Classic simulation type.
 
     Args
-    local_prefix : str  : Root data folder (ExtData is a subdir of this)
+    local_prefix : str  : Root data folder (ExtData or its parent)
     run_info     : dict : Information read from geoschem_config.yml
     rst_info     : dict : Restart file paths (local and remote), as read
                           from the download_data.yml configuration file
@@ -309,7 +307,10 @@ def get_remote_restart_filename(local_prefix, run_info, rst_info):
     simulation = run_info["sim"].lower()
 
     # Remote restart file directory
-    root = os.path.join(local_prefix, "ExtData", rst_info["root"])
+    # For some data portals, local_prefix is the path to ExtData's parent dir
+    if "ExtData" not in local_prefix:
+        local_prefix = os.path.join(local_prefix, "ExtData")
+    root = os.path.join(local_prefix, rst_info["root"])
 
     # Special handling for fullchem
     if "fullchem" in simulation:
