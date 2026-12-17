@@ -18,47 +18,47 @@ Comment format is
 #include atoms.kpp
 
 #DEFVAR
-Hg0        = IGNORE;
-HgBr       = IGNORE;
-HgBrNO2    = IGNORE;
-HgBrHO2    = IGNORE;
-HgBrClO    = IGNORE;
-HgBrBrO    = IGNORE;
-HgBr2      = IGNORE;
-HgBrOH     = IGNORE;
-HgBrO      = IGNORE;
-HgClNO2    = IGNORE;
-HgClHO2    = IGNORE;
-HgClClO    = IGNORE;
-HgClBrO    = IGNORE;
-HgClBr     = IGNORE;
-HgClOH     = IGNORE;
-HgCl       = IGNORE;
-HgClO      = IGNORE;
-HgOHNO2    = IGNORE;
-HgOHHO2    = IGNORE;
-HgOHClO    = IGNORE;
-HgOHBrO    = IGNORE;
-HgOHOH     = IGNORE;
-HgOH       = IGNORE;
-HgOHO      = IGNORE;
-HgCl2      = IGNORE;
-Hg2ClP     = IGNORE;
-Hg2ORGP    = IGNORE;
+Hg0        = IGNORE; {Hg; Elemental mercury}
+HgBr       = IGNORE; {HgBr; Bromidomercury(I)}
+HgBrNO2    = IGNORE; {BrHgONO; syn-Bromido(nitrito-kO)mercury(II)}
+HgBrHO2    = IGNORE; {BrHgOOH; Bromido(hydroperoxo)mercury(II)}
+HgBrClO    = IGNORE; {BrHgOCl; Bromido(hypochlorito-kO)mercury(II)}
+HgBrBrO    = IGNORE; {BrHgOBr; Bromido(hypobromito-kO)mercury(II)}
+HgBr2      = IGNORE; {HgBr2; Dibromidomercury(II)}
+HgBrOH     = IGNORE; {BrHgOH; Bromido(hydroxido)mercury(II)}
+HgBrO      = IGNORE; {BrHgO; Bromido(oxido)mercury(II) radical}
+HgClNO2    = IGNORE; {ClHgONO; syn-Chlorido(nitrito-kO)mercury(II)}
+HgClHO2    = IGNORE; {ClHgOOH; Chlorido(hydroperoxido)mercury(II)}
+HgClClO    = IGNORE; {ClHgOCl; Chlorido(hypochlorito-kO)mercury(II)}
+HgClBrO    = IGNORE; {ClHgOBr; Chlorido(hypobromito-kO)mercury(II)}
+HgClBr     = IGNORE; {HgBrCl; Bromidochloridomercury(II)}
+HgClOH     = IGNORE; {ClHgOH; Chlorido(hydroxido)mercury(II)}
+HgCl       = IGNORE; {HgCl; Chloridomercury(I)}
+HgClO      = IGNORE; {ClHgO; Chlorido(oxido)mercury(II) radical}
+HgOHNO2    = IGNORE; {HOHgONO; syn-Hydroxido(nitrito-kO)mercury(II)}
+HgOHHO2    = IGNORE; {HOHgOOH; Hydroperoxo(hydroxido)mercury(II)}
+HgOHClO    = IGNORE; {HOHgOCl; Hydroxido(hypochlorito-kO)mercury(II)}
+HgOHBrO    = IGNORE; {HOHgOBr; Hydroxido(hypobromito-kO)mercury(II)}
+HgOHOH     = IGNORE; {HOHgOH; Dihydroxidomercury(II)}
+HgOH       = IGNORE; {HgOH; Hydroxidomercury(I)}
+HgOHO      = IGNORE; {HOHgO; Hydroxido(oxido)mercury(II) radical}
+HgCl2      = IGNORE; {HgCl2; Dichloridomercury(II)}
+Hg2ClP     = IGNORE; {Hg; Hg(II) chloride salts on sea-salt aerosols}
+Hg2ORGP    = IGNORE; {Hg; Hg(II) organic complex in aerosols}
 
 #DEFFIX
 {PRESCRIBED CONCS FROM HEMCO}
-Br         = IGNORE;
-Cl         = IGNORE;
-OH         = IGNORE;
-NO2        = IGNORE;
-NO         = IGNORE;
-O3         = IGNORE;
-HO2        = IGNORE;
-BrO        = IGNORE;
-ClO        = IGNORE;
-CO         = IGNORE;
-CH4        = IGNORE;
+Br         = IGNORE; {Br; Atomic bromine}
+Cl         = IGNORE; {Cl; Atomic chlorine}
+OH         = IGNORE; {OH; Hydroxyl radical}
+NO2        = IGNORE; {NO2; Nitrogen dioxide}
+NO         = IGNORE; {NO; Nitrogen oxide}
+O3         = IGNORE; {O3; Ozone}
+HO2        = IGNORE; {HO2; Hydroperoxyl radical}
+BrO        = IGNORE; {BrO; Bromine monoxide}
+ClO        = IGNORE; {ClO; Chlorine monoxide}
+CO         = IGNORE; {CO; Carbon monoxide}
+CH4        = IGNORE; {CH4; Methane}
 
 
 #EQUATIONS

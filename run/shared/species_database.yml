@@ -4,8 +4,13 @@
 A3O2:
   Formula: CH3CH2CH2OO
   FullName: Primary peroxy radical from C3H8
+  InChI: InChI=1S/C3H7O2/c1-2-3-5-4/h2-3H2,1H3
+  InChIKey: NALIQVLPVWZDOO-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 75.10
+  SMILES: 'CCCO[O]'
 ACET:
   DD_F0: 1.0
   DD_Hstar: 1.0e+5
@@ -13,10 +18,15 @@ ACET:
   FullName: Acetone
   Henry_CR: 5500.0
   Henry_K0: 2.74e+1
+  InChI: InChI=1S/C3H6O/c1-3(2)4/h1-2H3
+  InChIKey: CSCPPACGZOOCGX-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 58.09
+  SMILES: 'CC(=O)C'
 ACR:
   DD_F0: 1.0
   DD_Hstar: 7.3
@@ -24,9 +34,14 @@ ACR:
   FullName: Acrolein
   Henry_CR: 5100.0
   Henry_K0: 7.3
+  InChI: InChI=1S/C3H4O/c1-2-3-4/h2-3H,1H2
+  InChIKey: HGINCPLSRVDWNT-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 56.06
+  SMILES: 'C=CC=O'
 ACTA:
   DD_F0: 1.0
   DD_Hstar: 4.1e+3
@@ -34,21 +49,36 @@ ACTA:
   FullName: Acetic acid
   Henry_CR: 6200.0
   Henry_K0: 4.05e+3
+  InChI: InChI=1S/C2H4O2/c1-2(3)4/h1H3,(H,3,4)
+  InChIKey: QTBSBXVTEAMEQO-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 60.06
+  SMILES: 'CC(=O)O'
   WD_RetFactor: 2.0e-2
 ACO3:
   Formula: C3H3O3
-  FullName: Peroxyacetyl radical for APAN
+  FullName: Acryloyl peroxy radical
+  InChI: InChI=1S/C3H3O3/c1-2-3(4)6-5/h2H,1H2
+  InChIKey: MJKZXIKOMKRHNJ-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 87.054
+  SMILES: '[O]OC(=O)C=C'
 ACRO2:
   Formula: C3H5O4
   FullName: Peroxy radical from ACR
+  InChI: InChI=1S/C3H5O4/c4-1-3(2-5)7-6/h1,3,5H,2H2
+  InChIKey: DUARMOCYMPUVME-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 105.07
+  SMILES: 'OCC(O[O])C=O'
 AERI:
   DD_DvzAerSnow: 0.03
   DD_DvzMinVal: [0.01, 0.01]
@@ -58,6 +88,8 @@ AERI:
   FullName: Iodine on aerosol
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: false
   Is_WetDep: true
   MW_g: 126.90
   WD_AerScavEff: 1.0
@@ -71,10 +103,15 @@ APAN:
   FullName: Peroxyacryloyl nitrate
   Henry_CR: 5700.0
   Henry_K0: 2.94
+  InChI: InChI=1S/C3H3NO5/c1-2-3(5)8-9-4(6)7/h2H,1H2
+  InChIKey: SFKRQQJZRXQGLC-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 133.06
+  SMILES: 'C=CC(=O)OON(=O)=O'
   WD_RetFactor: 2.0e-2
 METALS_PROP: &METALSproperties
   DD_DustDryDep: true
@@ -93,6 +130,8 @@ AlF1:
   Density: 2500.0
   Formula: Al
   FullName: Aluminium on dust Reff = 0.7 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 26.98
   Radius: 7.3e-7
 AlF2:
@@ -100,6 +139,8 @@ AlF2:
   Density: 2650.0
   Formula: Al
   FullName: Aluminium on dust, Reff = 1.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 26.98
   Radius: 1.4e-6
   WD_CoarseAer: true
@@ -110,55 +151,72 @@ ALD2:
   FullName: Acetaldehyde
   Henry_CR: 5900.0
   Henry_K0: 1.32e+1
+  InChI: InChI=1S/C2H4O/c1-2-3/h2H,1H3
+  InChIKey: IKHGUXGNUITLKF-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 44.06
+  SMILES: 'CC=O'
   WD_RetFactor: 2.0e-2
 ALK4:
   FullName: Lumped C4+C5 Alkanes
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 58.12
 ALK4N1:
-  Formula: C4H8NO5
   FullName: Peroxy radical from ALK4N2
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 150.13
+  PseudoFormula: C4H8NO5
 ALK4N2:
   DD_F0: 1.0
   DD_Hstar: 1.7e+4
-  Formula: RO2NO
   FullName: Lumped alkyl nitrate from ALK4
   Henry_CR: 5800.0
   Henry_K0: 1.0
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 119.10
+  PseudoFormula: C4H9NO3
   WD_RetFactor: 2.0e-2
 ALK4O2:
-  Formula: C4H9O2
   FullName: Peroxy radical from ALK4
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 89.13
+  PseudoFormula: C4H9O2
 ALK4P:
   DD_F0: 1.0
   DD_Hstar: 2.94e+2
-  Formula: CH3CH2CH2CH2OOH
   FullName: Peroxide from ALK4O2
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 90.14
+  PseudoFormula: C4H10O2
   WD_RetFactor: 2.0e-2
 ALK6:
   FullName: Lumped >= C6 Alkanes
-  Formula: C7H16
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 100.20
+  PseudoFormula: C7H16
 aoa_PROP: &aoaproperties
   Is_Gas: true
   Is_Tracer: true
@@ -191,14 +249,16 @@ aoa_nh:
 AONITA:
   DD_F0: 1.0
   DD_Hstar: 2.9e+3
-  Formula: C6H6O6N
   FullName: Aerosol-phase organonitrates from aromatics
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   Henry_CR: 6800.0
   Henry_K0: 2.9e+3
   MW_g: 189.12
+  PseudoFormula: C6H7NO6
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
@@ -212,6 +272,8 @@ APINP:
   Henry_K0: 1.0e+5
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 186.28
@@ -225,6 +287,8 @@ APINN:
   Henry_K0: 1.7e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 215.28
   WD_RetFactor: 2.0e-2
@@ -232,6 +296,8 @@ APINO2:
   Formula: C10H17O3
   FullName: Peroxy radical from APIN
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 185.27
 AROMP4:
   DD_F0: 1.0
@@ -240,6 +306,8 @@ AROMP4:
   FullName: Generic C4 product of aromatics
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 68.08
   Henry_CR: 7500.0
@@ -252,37 +320,47 @@ AROMP5:
   FullName: C5 unsaturated dicarbonyl
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 98.10
   Henry_CR: 7500.0
   Henry_K0: 2.0e+6
   WD_RetFactor: 2.0e-2
 AROMRO2:
-  Formula: C6H7O3
-  FullName: hydroxy-peroxy radical from aromatics
+  FullName: Generic peroxy radical from aromatic oxidation
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 127.00
+  PseudoFormula: C6H7O3
 ZRO2:
-  Formula: C7H9O5
-  FullName: RO2 for making lumped aromatic nitrate
+  FullName: Peroxy radical for lumped aromatic nitrate
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 173.16
+  PseudoFormula: C7H9O5
 AROMCHO:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
-  Formula: C5H6O4
-  FullName: ACCOMECHO from MCM
+  FullName: Lumped ring-opened multi-carbonyl aldehydes from furanones (MCM ACCOMECHO)
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 130.10
   Henry_CR: 7500.0
   Henry_K0: 2.0e+6
+  PseudoFormula: C5H6O4
   WD_RetFactor: 2.0e-2
 AROMCO3:
   Formula: C5H5O6
-  FullName: Lumped aromatic peroxyacetyl radical
+  FullName: Lumped aromatic-derived acyl peroxy radical
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 161.09
 AROMPN:
   DD_F0: 1.0
@@ -293,6 +371,8 @@ AROMPN:
   Henry_K0: 2.94
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 207.1
   WD_RetFactor: 2.0e-2
@@ -301,6 +381,8 @@ AsF1:
   Density: 2500.0
   Formula: As
   FullName: Arsenic on dust Reff = 0.7 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 74.92
   Radius: 7.3e-7
 AsF2:
@@ -308,6 +390,8 @@ AsF2:
   Density: 2650.0
   Formula: As
   FullName: Arsenic on dust, Reff = 1.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 74.92
   Radius: 1.4e-6
 ASOA_PROP: &ASOAproperties
@@ -325,12 +409,20 @@ ASOA_PROP: &ASOAproperties
   WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 ASOA1:
   << : *ASOAproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 ASOA2:
   << : *ASOAproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 ASOA3:
   << : *ASOAproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 ASOAN:
   << : *ASOAproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 ASOG_PROP: &ASOGproperties
   DD_F0: 0.0
   DD_Hstar: 1.0e+5
@@ -344,15 +436,26 @@ ASOG_PROP: &ASOGproperties
   WD_RetFactor: 2.0e-2
 ASOG1:
   << : *ASOGproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 ASOG2:
   << : *ASOGproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 ASOG3:
   << : *ASOGproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 ATO2:
   Formula: CH3C(O)CH2O2
   FullName: Peroxy radical from acetone
+  InChI: InChI=1S/C3H5O3/c1-3(4)2-6-5/h2H2,1H3
+  InChIKey: IZQVDMCHUSIAKS-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 89.08
+  SMILES: 'CC(=O)CO[O]'
 ATOOH:
   DD_F0: 1.0
   DD_Hstar: 2.94e+2
@@ -360,29 +463,41 @@ ATOOH:
   FullName: ATO2 peroxide
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
+  InChI: InChI=1S/C3H6O3/c1-3(4)2-6-5/h5H,2H2,1H3
+  InChIKey: LSIGHSKIPNHVEN-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 90.09
+  SMILES: 'CC(=O)COO'
   WD_RetFactor: 2.0e-2
 B3O2:
   Formula: CH3CH(OO)CH3
-  FullName: B3O2
+  FullName: Secondary peroxy radical from C3H8
+  InChI: InChI=1S/C3H7O2/c1-3(2)5-4/h3H,1-2H3
+  InChIKey: FFBKNWYRUSLYAE-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 75.10
+  SMILES: '[O]OC(C)C'
 BALD:
   DD_F0: 1.0
   DD_Hstar: 3.8e+1
-  Formula: C7H6O
-  FullName: Benzaldehyde
+  FullName: Benzaldehyde, tolualdehyde, and higher aromatic aldehydes
   Henry_CR: 5500.0
   Henry_K0: 3.8e+1
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 106.12
+  PseudoFormula: C7H6O
   WD_RetFactor: 2.0e-2
 BCPI:
   DD_DvzAerSnow: 0.03
@@ -394,6 +509,8 @@ BCPI:
   Is_Aerosol: true
   Is_DryDep: true
   Is_HygroGrowth: true
+  Is_lumpedSpc: true
+  Is_Organic: false
   Is_WetDep: true
   MW_g: 12.01
   WD_AerScavEff: 1.0
@@ -409,6 +526,8 @@ BCPO:
   FullName: Hydrophobic black carbon aerosol
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: false
   Is_WetDep: true
   MW_g: 12.01
   WD_AerScavEff: 1.0
@@ -466,18 +585,33 @@ Be7s:
 BENZ:
   Formula: C6H6
   FullName: Benzene
+  InChI: InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H
+  InChIKey: UHOVQNZJYSORNB-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 78.12
+  SMILES: 'C1=CC=CC=C1'
 BENZO:
   Formula: C6H5O
-  FullName: alkoxy radical from aromatics
+  FullName: Phenoxy radical
+  InChI: InChI=1S/C6H5O/c7-6-4-2-1-3-5-6/h1-5H
+  InChIKey: KHUXNRRPPZOJPT-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 93.00
+  SMILES: '[O]c1ccccc1'
 BENZO2:
   Formula: C6H5O2
-  FullName: peroxy radical from aromatics
+  FullName: Phenylperoxy radical
+  InChI: InChI=1S/C6H5O2/c7-8-6-4-2-1-3-5-6/h1-5H
+  InChIKey: VRICPVXYTCCWOE-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 109.00
+  SMILES: '[O]Oc1ccccc1'
 BENZP:
   DD_F0: 1.0
   DD_Hstar: 2.9e+3
@@ -485,11 +619,16 @@ BENZP:
   FullName: Phenyl hydroperoxide
   Henry_CR: 6800.0
   Henry_K0: 2.9e+3
+  InChI: InChI=1S/C6H6O2/c7-8-6-4-2-1-3-5-6/h1-5,7H
+  InChIKey: JYINMLPNDRBKKZ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 110.11
+  SMILES: 'OOc1ccccc1'
   WD_RetFactor: 2.0e-2
 BPINN:
   DD_F0: 1.0
@@ -500,6 +639,8 @@ BPINN:
   Henry_K0: 1.7e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 215.28
   WD_RetFactor: 2.0e-2
@@ -510,20 +651,29 @@ BPINO:
   FullName: Ketone from BPIN
   Henry_CR: 6039.0
   Henry_K0: 1.0e+3
+  InChI: InChI=1S/C9H14O/c1-9(2)6-3-4-8(10)7(9)5-6/h6-7H,3-5H2,1-2H3
+  InChIKey: XZFDKWMYCUEKSS-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 186.28
+  SMILES: 'O=C1CCC2CC1C2(C)C'
   WD_RetFactor: 2.0e-2
 BPINO2:
   Formula: C10H17O3
   FullName: Peroxy radical from BPIN
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 185.27
 BPINOO2:
-  Formula: C10H17O3
+  Formula: C9H13O3
   FullName: 2nd-gen peroxy radical from BPIN
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 185.27
 BPINON:
   DD_F0: 1.0
@@ -534,6 +684,8 @@ BPINON:
   Henry_K0: 1.7e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 215.28
   WD_RetFactor: 2.0e-2
@@ -546,6 +698,8 @@ BPINOOH:
   Henry_K0: 1.0e+5
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 186.28
@@ -559,6 +713,8 @@ BPINP:
   Henry_K0: 1.0e+5
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 186.28
@@ -566,8 +722,13 @@ BPINP:
 Br:
   Formula: Br
   FullName: Atomic bromine
+  InChI: InChI=1S/Br
+  InChIKey: WKBOTKDWSSQWDR-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 79.90
+  SMILES: '[Br]'
 Br2:
   DD_F0: 0.0
   DD_Hstar: 7.6e-1
@@ -575,11 +736,16 @@ Br2:
   FullName: Molecular Bromine
   Henry_CR: 3720.0
   Henry_K0: 7.6e-1
+  InChI: InChI=1S/Br2/c1-2
+  InChIKey: GDTBXPJZTBHREO-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 159.80
+  SMILES: 'BrBr'
   WD_RetFactor: 0.0
 BrCl:
   DD_F0: 0.0
@@ -588,43 +754,75 @@ BrCl:
   Henry_K0: 9.7e-1
   Formula: BrCl
   FullName: Bromine chloride
+  InChI: InChI=1S/BrCl/c1-2
+  InChIKey: CODNYICXDISAEA-UHFFFAOYSA-N
   Is_Gas: true
   Is_DryDep: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_WetDep: true
+  SMILES: 'ClBr'
   WD_RetFactor: 0.0
   Is_Photolysis: true
   MW_g: 115.45
 BrNO2:
   Formula: BrNO2
   FullName: Nitryl bromide
+  InChI: InChI=1S/BrNO2/c1-2(3)4
+  InChIKey: KFDLHDGFDLHFRW-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 125.91
+  SMILES: '[O-][N+](=O)Br'
 BrNO3:
   DD_F0: 0.0
   DD_Hstar: 1.0e+20
   Formula: BrNO3
   FullName: Bromine nitrate
+  InChI: InChI=1S/BrNO3/c1-5-2(3)4
+  InChIKey: RRTWEEAEXPZMPY-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 141.91
+  SMILES: '[N+](=O)([O-])OBr'
 BrO:
   Formula: BrO
   FullName: Bromine monoxide
+  InChI: InChI=1S/BrO/c1-2
+  InChIKey: FMSOWMGJJIHFTQ-UHFFFAOYSA-N
   Is_Gas: true
   Is_DryAlt: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 95.90
+  SMILES: '[O]Br'
 BRO2:
   Formula: C6H7O5
   FullName: Peroxy radical from BENZ oxidation
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 159.13
 BUTO2:
   Formula: C4H7O3
   FullName: peroxy radical from C4H6
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'MCM-BUTDAO2'
+    - 'MCM-BUTDBO2'
+    - 'MCM-BUTDCO2'
+  MembersSMILES:
+    - '[O]OCC=CCO'
+    - 'C=CC(CO)O[O]'
+    - 'C=CC(O)CO[O]'
   MW_g: 103.097
 BUTN:
   DD_F0: 1.0
@@ -635,8 +833,18 @@ BUTN:
   Henry_K0: 1.0e+3
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: false
   Is_WetDep: true
+  Members:
+    - 'MCM-BUTDANO3'
+    - 'MCM-BUTDBNO3'
+    - 'MCM-NBUTDAOH'
+  MembersSMILES:
+    - 'OCC=CCON(=O)=O'
+    - 'OCC(C=C)ON(=O)=O'
+    - 'C=CC(O)CON(=O)=O'
   MW_g: 133.10
   WD_RetFactor: 2.0e-2
 SALA_PROP: &SALAproperties
@@ -656,42 +864,58 @@ BrSALA:
   << : *SALAproperties
   Formula: Br
   FullName: Fine sea salt bromine
+  InChI: InChI=1S/BrH/h1H/p-1
+  InChIKey: CPELXLSAUQHCOX-UHFFFAOYSA-M
   Is_HygroGrowth: false
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 79.90
+  SMILES: '[Br-]'
 BUTDI:
   Formula: C4H4O2
   FullName: Butenedial
+  InChI: InChI=1S/C4H4O2/c5-3-1-2-4-6/h1-4H
+  InChIKey: JGEMYUOFGVHXKV-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 84.07
+  SMILES: 'C(=CC=O)C=O'
 BZCO3:
-  Formula: C7H5O3
-  FullName: Acyl peroxy radical from benzaldehyde
+  FullName: Lumped aromatic acyl peroxy radical from BALD
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 137.00
+  PseudoFormula: C7H5O3
 BZCO3H:
   DD_F0: 1.0
   DD_Hstar: 2.4e+4
-  Formula: C6H5CO3H
-  FullName: Perbenzoic acid
+  FullName: Lumped aromatic peroxy acid from BZCO3
   Henry_CR: 0.0
   Henry_K0: 2.4e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 138.12
+  PseudoFormula: C7H6O3
   WD_RetFactor: 2.0e-2
 BZPAN:
   DD_F0: 1.0
   DD_Hstar: 7.0e+1
-  Formula: C7H5O5N
-  FullName: Peroxybenzoylnitrate
+  FullName: Lumped aromatic peroxyacyl nitrate from BZCO3
   Henry_CR: 4600.0
   Henry_K0: 7.0e+1
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 183.12
+  PseudoFormula: C7H5NO5
   WD_RetFactor: 2.0e-2
 SALC_PROP: &SALCproperties
   DD_AeroDryDep: true
@@ -710,54 +934,99 @@ BrSALC:
   << : *SALCproperties
   Formula: Br
   FullName: Coarse sea salt bromine
+  InChI: InChI=1S/BrH/h1H/p-1
+  InChIKey: CPELXLSAUQHCOX-UHFFFAOYSA-M
   Is_HygroGrowth: false
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 79.90
+  SMILES: '[Br-]'
   WD_CoarseAer: true
 C:
   Formula: C
   FullName: Atomic carbon
+  InChI: InChI=1S/C
+  InChIKey: OKTJSMMVPCPJKN-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 12.01
+  SMILES: '[C]'
 C2H2:
   Formula: C2H2
   FullName: Acetylene (aka Ethyne)
+  InChI: InChI=1S/C2H2/c1-2/h1-2H
+  InChIKey: HSFWRNGVRCDJHI-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 26.05
+  SMILES: 'C#C'
 C2H4:
   Formula: C2H4
   FullName: Ethylene
+  InChI: InChI=1S/C2H4/c1-2/h1-2H2
+  InChIKey: VGGSQFUCUMXWEO-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 28.05
+  SMILES: 'C=C'
 C2H6:
   Formula: C2H6
   FullName: Ethane
   Henry_CR: 2400.0
   Henry_K0: 1.93e-3
+  InChI: InChI=1S/C2H6/c1-2/h1-2H3
+  InChIKey: OTMSDBZUPAUEDD-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 30.08
+  SMILES: 'CC'
 C3H8:
   Formula: C3H8
   FullName: Propane
   Henry_CR: 2400.0
   Henry_K0: 1.52e-3
+  InChI: InChI=1S/C3H8/c1-3-2/h3H2,1-2H3
+  InChIKey: ATUOYWHBWRKTHZ-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 44.11
+  SMILES: 'CCC'
 C4H6:
   Formula: C4H6
   FullName: 1,3-butadiene
   Henry_CR: 4500.0
   Henry_K0: 1.40e-2
+  InChI: InChI=1S/C4H6/c1-3-4-2/h3-4H,1-2H2
+  InChIKey: KAKZBPTYRLMSJV-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 54.09
+  SMILES: 'C=CC=C'
 C4HVP1:
   Formula: C4H7O3
-  FullName: C4 hydroxy-vinyl peroxy radicals from HPALDS
+  FullName: MVK-side C4 hydroxy-vinyl peroxy radical
+  InChI: InChI=1S/C4H7O3/c1-4(7-6)2-3-5/h2,5H,3H2,1H3
+  InChIKey: RCGYRSPHCIDYDJ-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 103.11
+  SMILES: 'CC(O[O])=CCO'
 C4HVP2:
   Formula: C4H7O3
-  FullName: C4 hydroxy-vinyl peroxy radicals from HPALDS
+  FullName: MACR-side C4 hydroxy-vinyl peroxy radical
+  InChI: InChI=1S/C4H7O3/c1-4(2-5)3-7-6/h3,5H,2H2,1H3
+  InChIKey: NHRWHGYSOYXWPC-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 103.11
+  SMILES: 'CC(CO)=CO[O]'
 C96N:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
@@ -767,14 +1036,21 @@ C96N:
   Henry_K0: 1.7e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 215.28
   WD_RetFactor: 2.0e-2
 C96O2:
-  Formula: C10H17O3
+  Formula: C9H15O3
   FullName: 2nd-gen peroxy radical from APIN
+  InChI: InChI=1S/C9H15O3/c1-6(10)8-4-7(5-12-11)9(8,2)3/h7-8H,4-5H2,1-3H3
+  InChIKey: YJLAOFPWGFAEOV-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 185.27
+  SMILES: '[O]OCC1CC(C(=O)C)C1(C)C'
 C96O2H:
   DD_F0: 1.0
   DD_Hstar: 3.14e+5
@@ -782,17 +1058,24 @@ C96O2H:
   FullName: Peroxide from APIN 2nd gen
   Henry_CR: 6039.0
   Henry_K0: 3.14e+5
+  InChI: InChI=1S/C9H16O3/c1-6(10)8-4-7(5-12-11)9(8,2)3/h7-8,11H,4-5H2,1-3H3
+  InChIKey: UOSOYGOFRNBVGT-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 186.28
+  SMILES: 'OOCC1CC(C(=O)C)C1(C)C'
   WD_RetFactor: 2.0e-2
 CaF1:
   << : *METALSproperties
   Density: 2500.0
   Formula: Ca
   FullName: Calcium on dust Reff = 0.7 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 40.08
   Radius: 7.3e-7
 CaF2:
@@ -800,6 +1083,8 @@ CaF2:
   Density: 2650.0
   Formula: Ca
   FullName: Calcium on dust, Reff = 1.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 40.08
   Radius: 1.4e-6
 CaC3:
@@ -807,6 +1092,8 @@ CaC3:
   Density: 2650.0
   Formula: Ca
   FullName: Calcium on dust, Reff = 2.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 40.08
   Radius: 2.4e-6
 CaC4:
@@ -814,19 +1101,28 @@ CaC4:
   Density: 2650.0
   Formula: Ca
   FullName: Calcium on dust, Reff = 4.5 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 40.08
   Radius: 4.5e-6
 CCl4:
   Formula: CCl4
   FullName: Carbon tetrachloride
+  InChI: InChI=1S/CCl4/c2-1(3,4)5
+  InChIKey: VZGDMQKNWNREIO-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 153.82
+  SMILES: 'C(Cl)(Cl)(Cl)Cl'
 CdF1:
   << : *METALSproperties
   Density: 2500.0
   Formula: Cd
   FullName: Cadmium on dust Reff = 0.7 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 112.41
   Radius: 7.3e-7
 CdF2:
@@ -834,70 +1130,122 @@ CdF2:
   Density: 2650.0
   Formula: Cd
   FullName: Cadmium on dust, Reff = 1.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 112.41
   Radius: 1.4e-6
 CFC11:
   Formula: CCl3F
   FullName: CFC-11
+  InChI: InChI=1S/CCl3F/c2-1(3,4)5
+  InChIKey: CYRMSUTZVYGINF-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 137.37
+  SMILES: 'C(F)(Cl)(Cl)Cl'
 CFC113:
   Formula: C2Cl3F3
   FullName: CFC-113
+  InChI: InChI=1S/C2Cl3F3/c3-1(4,6)2(5,7)8
+  InChIKey: AJDIZQLSFPQPEY-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 187.38
+  SMILES: 'C(C(F)(Cl)Cl)(F)(F)Cl'
 CFC114:
   Formula: C2Cl2F4
   FullName: CFC-114
+  InChI: InChI=1S/C2Cl2F4/c3-1(5,6)2(4,7)8
+  InChIKey: DDMOUSALMHHKOS-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 170.92
+  SMILES: 'C(C(F)(F)Cl)(F)(F)Cl'
 CFC115:
   Formula: C2ClF5
   FullName: CFC-115
+  InChI: InChI=1S/C2ClF5/c3-1(4,5)2(6,7)8
+  InChIKey: RFCAUADVODFSLZ-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 154.47
+  SMILES: 'C(C(F)(F)Cl)(F)(F)F'
 CFC12:
   Formula: CCl2F2
   FullName: CFC-12
+  InChI: InChI=1S/CCl2F2/c2-1(3,4)5
+  InChIKey: PXBRQCKWGAHEHS-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 120.91
+  SMILES: 'C(F)(F)(Cl)Cl'
 CH2Br2:
   Formula: CH2Br2
   FullName: Dibromomethane
   Henry_CR: 5000.0
   Henry_K0: 1.22
+  InChI: InChI=1S/CH2Br2/c2-1-3/h1H2
+  InChIKey: FJBFPHVGVWTDIP-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 173.83
+  SMILES: 'C(Br)Br'
 CH2Cl2:
   Formula: CH2Cl2
   FullName: Dichloromethane
+  InChI: InChI=1S/CH2Cl2/c2-1-3/h1H2
+  InChIKey: YMWUJEATGCHHMB-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 84.93
+  SMILES: 'C(Cl)Cl'
 CH2I2:
   Formula: CH2I2
   FullName: Diiodomethane
+  InChI: InChI=1S/CH2I2/c2-1-3/h1H2
+  InChIKey: NZZFYRREKKOMAT-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 267.84
+  SMILES: 'C(I)I'
 CH2IBr:
   Formula: CH2IBr
   FullName: Bromoiodomethane
+  InChI: InChI=1S/CH2BrI/c2-1-3/h1H2
+  InChIKey: TUDWMIUPYRKEFN-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 220.84
+  SMILES: 'C(Br)I'
 CH2ICl:
   Formula: CH2ICl
   FullName: Chloroiodomethane
+  InChI: InChI=1S/CH2ClI/c2-1-3/h1H2
+  InChIKey: PJGJQVRXEUVAFT-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 176.38
+  SMILES: 'C(Cl)I'
 CH2O:
   Background_VV: 4.0e-15
   DD_F0: 1.0
@@ -906,51 +1254,86 @@ CH2O:
   FullName: Formaldehyde
   Henry_CR: 6800.0
   Henry_K0: 3.24e+3
+  InChI: InChI=1S/CH2O/c1-2/h1H2
+  InChIKey: WSFSSNUMVMOOMR-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 30.03
+  SMILES: 'C=O'
   WD_RetFactor: 2.0e-2
 CH2OO:
   Formula: CH2OO
   FullName: Criegee intermediate
+  InChI: InChI=1S/CH2O2/c1-3-2/h1H2
+  InChIKey: SBHHFAIXPSFQLT-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 46.03
+  SMILES: '[O-][O+]=C'
 CH3Br:
   Formula: CH3Br
   FullName: Methyl bromide
   Henry_CR: 2800.0
   Henry_K0: 1.32e-1
+  InChI: InChI=1S/CH3Br/c1-2/h1H3
+  InChIKey: GZUXJHMPEANEGY-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 94.94
+  SMILES: 'CBr'
 CH3CCl3:
   Formula: CH3CCl3
   FullName: Methyl chloroform
+  InChI: InChI=1S/C2H3Cl3/c1-2(3,4)5/h1H3
+  InChIKey: UOCLXMDMGBRAIB-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 133.35
+  SMILES: 'CC(Cl)(Cl)Cl'
 CH3CHOO:
   Formula: CH3CHOO
   FullName: Criegee intermediate
+  InChI: InChI=1S/C2H4O2/c1-2-4-3/h2H,1H3
+  InChIKey: OATRENYCMVOEIQ-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 60.06
+  SMILES: '[O-][O+]=CC'
 CH3Cl:
   Formula: CH3Cl
   FullName: Chloromethane
+  InChI: InChI=1S/CH3Cl/c1-2/h1H3
+  InChIKey: NEHMKBQYUWJMIP-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 50.45
+  SMILES: 'CCl'
 CH3I:
   Background_VV: 1.0e-20
   Formula: CH3I
   FullName: Methyl iodide
   Henry_CR: 3.6e+3
   Henry_K0: 0.20265
+  InChI: InChI=1S/CH3I/c1-2/h1H3
+  InChIKey: INQOMBQAUSQDDS-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_Tracer: true
+  SMILES: 'CI'
   Snk_Horiz: all
   Snk_Mode: efolding
   Snk_Period: 5
@@ -966,121 +1349,236 @@ CH4:
   << : *CH4properties
   Background_VV: 1.8e-6
   FullName: Methane
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 16.04
+  SMILES: 'C'
 CH4_BBN:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from biomass burning emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_COL:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from coal emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_GAS:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from gas emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_LAK:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from lake emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_LDF:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from landfill emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_LIV:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from livestock emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_OIL:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from oil emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_OTA:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from other anthropogenic emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_RES:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from hydroelectric reservoir emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_RIC:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from rice emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_SAB:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from soil absorption
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_SEE:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from geological seep emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_TER:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from termite emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_WST:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from waste emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CH4_WTL:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from wetland emissions
+  InChI: InChI=1S/CH4/h1H4
+  InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: true
+  SMILES: 'C'
 CHBr3:
   Formula: CHBr3
   FullName: Bromoform
   Henry_CR: 5200.0
   Henry_K0: 1.72
+  InChI: InChI=1S/CHBr3/c2-1(3)4/h1H
+  InChIKey: DIKBFYAXUHHXCS-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 252.73
+  SMILES: 'C(Br)(Br)Br'
 CHCl3:
   Formula: CHCl3
   FullName: Chloroform
+  InChI: InChI=1S/CHCl3/c2-1(3)4/h1H
+  InChIKey: HEDRZPFGACZZDS-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 119.35
+  SMILES: 'C(Cl)(Cl)Cl'
 Cl:
   Formula: Cl
   FullName: Atomic chlorine
+  InChI: InChI=1S/Cl
+  InChIKey: ZAMOUSCENKQFHK-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 35.45
+  SMILES: '[Cl]'
 Cl2:
   DD_F0: 0.0
   DD_Hstar: 9.2e-2
   Formula: Cl2
   FullName: Molecular chlorine
+  InChI: InChI=1S/Cl2/c1-2
+  InChIKey: KZBUYRJDOAKODT-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_DryDep: true
   Henry_K0: 9.2e-2
   Henry_CR: 2000.0
   MW_g: 70.90
+  SMILES: 'ClCl'
 Cl2O2:
   Formula: Cl2O2
   FullName: Dichlorine dioxide
+  InChI: InChI=1S/Cl2O2/c1-3-4-2
+  InChIKey: MAYPHUUCLRDEAZ-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 102.91
+  SMILES: 'O(OCl)Cl'
 ClNO2:
   DD_F0: 0.0
   DD_Hstar: 4.5e-2
   Formula: ClNO2
   FullName: Nitryl chloride
+  InChI: InChI=1S/ClNO2/c1-2(3)4
+  InChIKey: HVZWVEKIQMJYIK-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_DryDep: true
   MW_g: 81.45
+  SMILES: '[O-][N+](=O)Cl'
 ClNO3:
   DD_F0: 0.0
   DD_Hstar: 1.0e+20
   Formula: ClNO3
   FullName: Chlorine nitrate
+  InChI: InChI=1S/ClNO3/c1-5-2(3)4
+  InChIKey: XYLGPCWDPLOBGP-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Henry_K0: 1.0e+20
   Henry_CR: 0.0
+  SMILES: '[N+](=O)([O-])OCl'
   WD_RetFactor: 1.0
   MW_g: 97.45
 ClO:
@@ -1088,21 +1586,31 @@ ClO:
   DD_Hstar: 7.0e-1
   Formula: ClO
   FullName: Chlorine monoxide
+  InChI: InChI=1S/ClO/c1-2
+  InChIKey: NHYCGSASNAIGLD-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_DryDep: true
   MW_g: 51.45
+  SMILES: '[O]Cl'
 ClOO:
   DD_F0: 0.0
   DD_Hstar: 1.0
   Formula: ClOO
-  FullName: Chlorine dioxide
+  FullName: Chlorine peroxy radical
+  InChI: InChI=1S/ClO2/c1-3-2
+  InChIKey: ASCHNMXUWBEZDM-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_DryDep: true
   Henry_K0: 1.0
   Henry_CR: 3500.0
   MW_g: 67.45
+  SMILES: 'ClO[O]'
 CLOCK:
   Background_VV: 0.0
   FullName: Clock tracer for diagnosing age of air
@@ -1116,46 +1624,101 @@ CO2:
   << : *CO2properties
   Background_VV: 3.55e-4
   FullName: Carbon dioxide
+  InChI: InChI=1S/CO2/c2-1-3
+  InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: 'C(=O)=O'
 CO2av:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from aviation emissions
+  InChI: InChI=1S/CO2/c2-1-3
+  InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: 'C(=O)=O'
 CO2bal:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from balanced biosphere
+  InChI: InChI=1S/CO2/c2-1-3
+  InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: 'C(=O)=O'
 CO2bb:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from biomass burning emissions
+  InChI: InChI=1S/CO2/c2-1-3
+  InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: 'C(=O)=O'
 CO2bf:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from biofuel emissions
+  InChI: InChI=1S/CO2/c2-1-3
+  InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: 'C(=O)=O'
 CO2ch:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from chemical sources
+  InChI: InChI=1S/CO2/c2-1-3
+  InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: 'C(=O)=O'
 CO2corr:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide chemical source surface correction
+  InChI: InChI=1S/CO2/c2-1-3
+  InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: 'C(=O)=O'
 CO2ff:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from fossil fuel emissions
+  InChI: InChI=1S/CO2/c2-1-3
+  InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: 'C(=O)=O'
 CO2nte:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from net terrestrial exchange
+  InChI: InChI=1S/CO2/c2-1-3
+  InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: 'C(=O)=O'
 CO2oc:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from ocean emissions
+  InChI: InChI=1S/CO2/c2-1-3
+  InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: 'C(=O)=O'
 CO2se:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from ship emissions
+  InChI: InChI=1S/CO2/c2-1-3
+  InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: 'C(=O)=O'
 CO_PROP: &COproperties
   Formula: CO
   Is_Gas: true
@@ -1164,15 +1727,30 @@ CO:
   << : *COproperties
   FullName: Carbon monoxide
   Background_VV: 1.0e-7
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 COacet:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from acetone oxidation
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 CO_25:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Anthropogenic CO 25 day tracer
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Tracer: true
+  SMILES: '[C-]#[O+]'
   Snk_Horiz: all
   Snk_Mode: efolding
   Snk_Period: 25
@@ -1183,7 +1761,12 @@ CO_50:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Anthropogenic CO 50 day tracer
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Tracer: true
+  SMILES: '[C-]#[O+]'
   Snk_Horiz: all
   Snk_Mode: efolding
   Snk_Period: 50
@@ -1194,89 +1777,181 @@ COasia:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Anthropogenic + biofuel CO emitted over Asia
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 CObbaf:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Biomass burning CO emitted over Africa
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 CObbam:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Biomass burning CO emitted over South America
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 CObbas:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Biomass burning CO emitted over Asia
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 CObbeu:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Biomass burning CO emitted over Europe
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 CObboc:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Biomass burning CO emitted over Oceania
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 CObboth:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Biomass burning CO emitted everywhere else
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 CObiof:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from biofuels (whole world)
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 COch4:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from methane oxidation
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 COeur:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Anthropogenic + biofuel CO emitted over Europe
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 COisop:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from isoprene oxidation
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 COmeoh:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from methanol oxidation
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 COmono:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from monoterpene oxidation
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 COnmvoc:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from NMVOC oxidation
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 COoth:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Anthropogenic + biofuel CO emitted everywhere else
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 COUniformEmis25dayTracer:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO_with_uniform_emission_and_25day_lifetime
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 COus:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Anthropogenic + biofuel CO emitted over the USA
+  InChI: InChI=1S/CO/c1-2
+  InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[C-]#[O+]'
 CSL:
   DD_F0: 1.0
   DD_Hstar: 4.2e+2
-  Formula: C7H8O
-  FullName: Cresols
+  FullName: Cresols, xylenols, and related alkylphenols
   Henry_CR: 8500.0
   Henry_K0: 4.2e+2
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 108.14
+  PseudoFormula: C7H8O
   WD_RetFactor: 2.0e-2
 DMS:
   Formula: (CH3)2S
   FullName: Dimethyl sulfide
   Henry_CR: 3100.0
   Henry_K0: 0.48
+  InChI: InChI=1S/C2H6S/c1-3-2/h1-2H3
+  InChIKey: QMMFVYPAHWMCMS-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 62.13
+  SMILES: 'CSC'
 DSTbin_PROP: &DSTbinproperties
   DD_DustDryDep: true
   DD_F0: 0.0
@@ -1293,6 +1968,8 @@ DSTbin1:
   << : *DSTbinproperties
   Density: 2500.0
   FullName: Dust aerosol, Reff = 0.151 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 29.0
   Radius: 1.51e-7
   WD_WashoutRainPara: [3.99e-7, 0.71]
@@ -1301,6 +1978,8 @@ DSTbin2:
   << : *DSTbinproperties
   Density: 2500.0
   FullName: Dust aerosol, Reff = 0.253 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 29.0
   Radius: 2.53e-7
   WD_WashoutRainPara: [4.07e-7, 0.71]
@@ -1309,6 +1988,8 @@ DSTbin3:
   << : *DSTbinproperties
   Density: 2500.0
   FullName: Dust aerosol, Reff = 0.402 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 29.0
   Radius: 4.02e-7
   WD_WashoutRainPara: [4.81e-7, 0.72]
@@ -1317,6 +1998,8 @@ DSTbin4:
   << : *DSTbinproperties
   Density: 2500.0
   FullName: Dust aerosol, Reff = 0.818 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 29.0
   Radius: 8.18e-7
   WD_WashoutRainPara: [8.43e-7, 0.73]
@@ -1325,6 +2008,8 @@ DSTbin5:
   << : *DSTbinproperties
   Density: 2650.0
   FullName: Dust aerosol, Reff = 1.491 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 29.0
   Radius: 1.491e-6
   WD_WashoutRainPara: [4.82e-5, 0.88]
@@ -1333,6 +2018,8 @@ DSTbin6:
   << : *DSTbinproperties
   Density: 2650.0
   FullName: Dust aerosol, Reff = 2.417 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 29.0
   Radius: 2.417e-6
   WD_WashoutRainPara: [2.17e-4, 0.87]
@@ -1340,6 +2027,8 @@ DSTbin6:
 DSTbin7:
   << : *DSTbinproperties
   Density: 2650.0
+  Is_lumpedSpc: true
+  Is_Organic: false
   Radius: 3.721e-6
   MW_g: 29.0
   FullName: Dust aerosol, Reff = 3.721 microns
@@ -1349,6 +2038,8 @@ DSTALbin1:
   << : *DSTbinproperties
   Density: 2500.0
   FullName: DSTbin1 alkalinity
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 29.0
   Radius: 1.51e-7
   WD_WashoutRainPara: [3.99e-7, 0.71]
@@ -1357,6 +2048,8 @@ DSTALbin2:
   << : *DSTbinproperties
   Density: 2500.0
   FullName: DSTbin2 alkalinity
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 29.0
   Radius: 2.53e-7
   WD_WashoutRainPara: [4.07e-7, 0.71]
@@ -1365,6 +2058,8 @@ DSTALbin3:
   << : *DSTbinproperties
   Density: 2500.0
   FullName: DSTbin3 alkalinity
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 29.0
   Radius: 4.02e-7
   WD_WashoutRainPara: [4.81e-7, 0.72]
@@ -1373,6 +2068,8 @@ DSTALbin4:
   << : *DSTbinproperties
   Density: 2500.0
   FullName: DSTbin4 alkalinity
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 29.0
   Radius: 8.18e-7
   WD_WashoutRainPara: [8.43e-7, 0.73]
@@ -1381,6 +2078,8 @@ DSTALbin5:
   << : *DSTbinproperties
   Density: 2650.0
   FullName: DSTbin5 alkalinity
+  Is_lumpedSpc: true
+  Is_Organic: false
   Radius: 1.491e-6
   MW_g: 29.0
   WD_WashoutRainPara: [4.82e-5, 0.88]
@@ -1389,6 +2088,8 @@ DSTALbin6:
   << : *DSTbinproperties
   Density: 2650.0
   FullName: DSTbin6 alkalinity
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 29.0
   Radius: 2.417e-6
   WD_WashoutRainPara: [2.17e-4, 0.87]
@@ -1397,6 +2098,8 @@ DSTALbin7:
   << : *DSTbinproperties
   Density: 2650.0
   FullName: DSTbin7 alkalinity
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 29.0
   Radius: 3.721e-6
   WD_WashoutRainPara: [3.37e-4, 0.84]
@@ -1444,8 +2147,13 @@ e90_s:
 EBZ:
   Formula: C8H10
   FullName: Ethylbenzene
+  InChI: InChI=1S/C8H10/c1-2-8-6-4-3-5-7-8/h3-7H,2H2,1H3
+  InChIKey: YNQLUTRBYVCPMQ-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 106.167
+  SMILES: 'CCC1=CC=CC=C1'
 EOH:
   DD_F0: 0.0
   DD_Hstar: 1.9e+2
@@ -1453,31 +2161,46 @@ EOH:
   FullName: Ethanol
   Henry_CR: 6400.0
   Henry_K0: 1.93e+2
+  InChI: InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3
+  InChIKey: LFQSCWFLJHTTHZ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 46.07
+  SMILES: 'CCO'
   WD_RetFactor: 2.0e-2
 ETHLN:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
   Formula: CHOCH2ONO2
-  FullName: Ethanol nitrate
+  FullName: Ethanal nitrate
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
+  InChI: InChI=1S/C2H3NO4/c4-1-2-7-3(5)6/h1H,2H2
+  InChIKey: ABUBKAMLUVOXSP-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 105.06
+  SMILES: 'O=CCON(=O)=O'
   WD_RetFactor: 2.0e-2
 ETHN:
   Formula: HOCH2CH2ONO2
   FullName: hydroxy-nitrooxy-ethane
+  InChI: InChI=1S/C2H5NO4/c4-1-2-7-3(5)6/h4H,1-2H2
+  InChIKey: HTKIMWYSDZQQBP-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 107.07
   Is_DryDep: true
   Is_WetDep: true
+  SMILES: 'OCCON(=O)=O'
   WD_RetFactor: 2.0e-2
   DD_F0: 0.1
   DD_Hstar: 3.90e+04
@@ -1486,11 +2209,16 @@ ETHN:
 ETHP:
   Formula: HOCH2CH2OOH
   FullName: hydroxy-hydroperoxy-ethane
+  InChI: InChI=1S/C2H6O3/c3-1-2-5-4/h3-4H,1-2H2
+  InChIKey: FKPAKAOEHCFKLE-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 78.07
   Is_DryDep: true
   Is_WetDep: true
   Is_Photolysis: true
+  SMILES: 'OCCOO'
   WD_RetFactor: 2.0e-2
   DD_F0: 0.1
   DD_Hstar: 6.50e+5
@@ -1503,25 +2231,45 @@ ETNO3:
   FullName: Ethyl nitrate
   Henry_CR: 5400.0
   Henry_K0: 1.6
+  InChI: InChI=1S/C2H5NO3/c1-2-6-3(4)5/h2H2,1H3
+  InChIKey: IDNUEBSJWINEMI-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 91.08
+  SMILES: 'CCO[N+](=O)[O-]'
 ETO2:
   Formula: CH3CH2OO
-  FullName: ETO2
+  FullName: Ethylperoxy radical
+  InChI: InChI=1S/C2H5O2/c1-2-4-3/h2H2,1H3
+  InChIKey: CGVQNDZUWCSFFT-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 61.07
+  SMILES: 'CCO[O]'
 ETO:
   Formula: HOCH2CH2O
   FullName: alkoxy radical from ETOO
+  InChI: InChI=1S/C2H5O2/c3-1-2-4/h3H,1-2H2
+  InChIKey: QKCFVDWBORTSIN-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 61.06
+  SMILES: 'OCC[O]'
 ETOO:
   Formula: HOCH2CH2OO
   FullName: peroxy radical from ethene
+  InChI: InChI=1S/C2H5O3/c3-1-2-5-4/h3H,1-2H2
+  InChIKey: AONOSQAJVFLOQD-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 77.06
+  SMILES: 'OCCO[O]'
 ETP:
   DD_F0: 1.0
   DD_Hstar: 2.94e+2
@@ -1529,17 +2277,24 @@ ETP:
   FullName: Ethylhydroperoxide
   Henry_CR: 6000.0
   Henry_K0: 3.34e+2
+  InChI: InChI=1S/C2H6O2/c1-2-4-3/h3H,2H2,1H3
+  InChIKey: ILHIHKRJJMKBEE-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 62.08
+  SMILES: 'CCOO'
   WD_RetFactor: 2.0e-2
 FeF1:
   << : *METALSproperties
   Density: 2500.0
   Formula: Fe
   FullName: Iron on dust. Reff = 0.7 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 55.84
   Radius: 7.3e-7
 FeF2:
@@ -1547,49 +2302,73 @@ FeF2:
   Density: 2650.0
   Formula: Fe
   FullName: Iron on dust, Reff = 1.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 55.84
   Radius: 1.4e-6
 FixedCl:
   Formula: Cl
   FullName: Atomic chlorine (external input for carbon mechanism)
+  InChI: InChI=1S/Cl
+  InChIKey: ZAMOUSCENKQFHK-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 35.45
+  SMILES: '[Cl]'
 FixedOH:
   Background_VV: 4.0e-15
   Formula: OH
   FullName: Hydroxyl radical (external input for carbon mechanism)
+  InChI: InChI=1S/HO/h1H
+  InChIKey: TUJKJAMUKRIRHC-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 17.01
+  SMILES: '[OH]'
 FURA:
   DD_F0: 1.0
   DD_Hstar: 1.80e-1
-  Formula: C4H4O
-  FullName: Furan
+  FullName: Lumped furans
   Henry_CR: 6100.0
   Henry_K0: 1.80e-1
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: false
   Is_WetDep: true
   MW_g: 68.07
+  PseudoFormula: C4H4O
   WD_RetFactor: 2.0e-2
 GCO3:
   Formula: HOCH2CO3
-  FullName: Peroxyacetyl radical for PHAN
+  FullName: Hydroxyacetyl peroxy radical
+  InChI: InChI=1S/C2H3O4/c3-1-2(4)6-5/h3H,1H2
+  InChIKey: GOSHLRYOEQSDFZ-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 91.0428
+  SMILES: 'OCC(=O)O[O]'
 GLYC:
   DD_F0: 1.0
   DD_Hstar: 4.1e+4
   Formula: HOCH2CHO
-  FullName: Glycoaldehyde
+  FullName: Glycolaldehyde
   Henry_CR: 4600.0
   Henry_K0: 4.15e+4
+  InChI: InChI=1S/C2H4O2/c3-1-2-4/h1,4H,2H2
+  InChIKey: WGCNASOHLSPBMP-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 60.06
+  SMILES: 'C(C=O)O'
   WD_RetFactor: 2.0e-2
 GLYX:
   DD_F0: 1.0
@@ -1598,47 +2377,82 @@ GLYX:
   FullName: Glyoxal
   Henry_CR: 7500.0
   Henry_K0: 4.15e+5
+  InChI: InChI=1S/C2H2O2/c3-1-2-4/h1-2H
+  InChIKey: LEQAOMBKQFMDFZ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 58.04
+  SMILES: 'C(=O)C=O'
   WD_RetFactor: 2.0e-2
 H:
   Formula: H
   FullName: Atomic hydrogen
+  InChI: InChI=1S/H
+  InChIKey: YZCKVEUIGOORGS-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 1.01
+  SMILES: '[H]'
 H1211:
   Formula: CBrClF2
   FullName: Halon 1211, Freon 12B1
+  InChI: InChI=1S/CBrClF2/c2-1(3,4)5
+  InChIKey: MEXUFEQDCXZEON-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 165.36
+  SMILES: 'C(F)(F)(Cl)Br'
 H1301:
   Formula: CBrF3
   FullName: Halon 1301, Freon 13B1
+  InChI: InChI=1S/CBrF3/c2-1(3,4)5
+  InChIKey: RJCQBQGAPKAMLL-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 148.91
+  SMILES: 'C(F)(F)(F)Br'
 H2:
   Background_VV: 5.0e-7
   Formula: H2
   FullName: Molecular hydrogen
+  InChI: InChI=1S/H2/h1H
+  InChIKey: UFHFLCQGNIYNRP-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 2.02
+  SMILES: '[HH]'
 H2402:
   Formula: C2Br2F4
   FullName: Halon 2402
+  InChI: InChI=1S/C2Br2F4/c3-1(5,6)2(4,7)8
+  InChIKey: KVBKAPANDHPRDG-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 259.82
+  SMILES: 'C(C(F)(F)Br)(F)(F)Br'
 H2O:
   Background_VV: 1.839e-2
   Formula: H2O
   FullName: Water vapor
+  InChI: InChI=1S/H2O/h1H2
+  InChIKey: XLYOFNOQVPJJNP-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 18.02
+  SMILES: 'O'
 H2O2:
   Background_VV: 4.0e-15
   DD_F0: 1.0
@@ -1647,11 +2461,16 @@ H2O2:
   FullName: Hydrogen peroxide
   Henry_CR: 7400.0
   Henry_K0: 8.3e+4
+  InChI: InChI=1S/H2O2/c1-2/h1-2H
+  InChIKey: MHAJPDPJQMAIIY-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 34.02
+  SMILES: 'OO'
   WD_RetFactor: 5e-2
   WD_LiqAndGas: true
   WD_ConvFacI2G: 4.36564e-1
@@ -1662,11 +2481,16 @@ HAC:
   FullName: Hydroxyacetone
   Henry_CR: 0.0
   Henry_K0: 7800.0
+  InChI: InChI=1S/C3H6O2/c1-3(5)2-4/h4H,2H2,1H3
+  InChIKey: XLSMFKSTNGKWQX-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 74.08
+  SMILES: 'CC(=O)CO'
   WD_RetFactor: 2.0e-2
 HACTA:
   DD_F0: 1.0
@@ -1675,59 +2499,97 @@ HACTA:
   FullName: Hydroxyacetic/glycolic acid
   Henry_CR: 4000.0
   Henry_K0: 2.83e+4
+  InChI: InChI=1S/C2H4O3/c3-1-2(4)5/h3H,1H2,(H,4,5)
+  InChIKey: AEMRFAOFKBGASW-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 76.0514
+  SMILES: 'C(C(=O)O)O'
   WD_RetFactor: 2.0e-2
 HBr:
   DD_F0: 0.0
   DD_Hstar: 7.1e+15
   Formula: HBr
-  FullName: Hypobromic acid
+  FullName: Hydrogen bromide
   Henry_CR: 10200.0
   Henry_K0: 7.1e+13
+  InChI: InChI=1S/BrH/h1H
+  InChIKey: CPELXLSAUQHCOX-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_WetDep: true
   MW_g: 80.91
+  SMILES: 'Br'
   WD_RetFactor: 1.0e+0
 HC5A:
   DD_F0: 0.0
   DD_Hstar: 7.8e+3
   Formula: C5H8O2
-  FullName: isoprene-4,1-hydroxyaldehyde
+  FullName: Lumped C5 delta-hydroxyaldehydes (ISOP1CO4OH and ISOP1OH4CO)
   Henry_CR: 0.0
   Henry_K0: 7.8e+3
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
+  Members:
+    - '4-hydroxy-2-methylbut-2-enal'
+    - '4-hydroxy-3-methylbut-2-enal'
+  MembersSMILES:
+    - 'CC(=CCO)C=O'
+    - 'CC(=CC=O)CO'
   MW_g: 100.13
   WD_RetFactor: 2.0e-2
 HCFC123:
   Formula: C2HCl2F3
   FullName: HCFC-123, Freon 123
+  InChI: InChI=1S/C2HCl2F3/c3-1(4)2(5,6)7/h1H
+  InChIKey: OHMHBGPWCHTMQE-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 152.93
+  SMILES: 'C(C(F)(F)F)(Cl)Cl'
 HCFC141b:
   Formula: C(CH3)Cl2F
   FullName: HCFC-141b, Freon 141b
+  InChI: InChI=1S/C2H3Cl2F/c1-2(3,4)5/h1H3
+  InChIKey: FRCHKSNAZZFGCA-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 116.94
+  SMILES: 'CC(F)(Cl)Cl'
 HCFC142b:
   Formula: C(CH3)ClF2
   FullName: HCFC-142b, Freon 142b
+  InChI: InChI=1S/C2H3ClF2/c1-2(3,4)5/h1H3
+  InChIKey: BHNZEZWIUMJCGF-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 100.50
+  SMILES: 'CC(F)(F)Cl'
 HCFC22:
   Formula: CHClF2
   FullName: HCFC-22, Freon 22
+  InChI: InChI=1S/CHClF2/c2-1(3)4/h1H
+  InChIKey: VOPWNXZWBYDODV-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 86.47
+  SMILES: 'C(F)(F)Cl'
 HCl:
   DD_F0: 0.0
   DD_Hstar: 2.0e+13
@@ -1735,10 +2597,15 @@ HCl:
   FullName: Hydrochloric acid
   Henry_CR: 9000.0
   Henry_K0: 6.3e+10
+  InChI: InChI=1S/ClH/h1H
+  InChIKey: VEXZGXHMUGYJMC-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_WetDep: true
   MW_g: 36.45
+  SMILES: 'Cl'
   WD_RetFactor: 1.0e+0
 HCOOH:
   DD_F0: 1.0
@@ -1747,20 +2614,30 @@ HCOOH:
   FullName: Formic acid
   Henry_CR: 6100.0
   Henry_K0: 8.92e+3
+  InChI: InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)
+  InChIKey: BDAGIHXWWSANSR-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 46.03
+  SMILES: 'C(=O)O'
   WD_RetFactor: 2.0e-2
 Hg0:
   DD_F0: 3.0e-5
   DD_Hstar: 0.11
   Formula: 'Hg'
   FullName: Elemental mercury
+  InChI: InChI=1S/Hg
+  InChIKey: QSHDDOUJBYECFT-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
   Is_Hg0: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 200.59
+  SMILES: '[Hg]'
 Hg_CHEM_PROP: &HgChemProperties
   DD_F0: 0.0
   DD_Hstar: 1.0e+14
@@ -1775,150 +2652,274 @@ Hg_CHEM_PROP: &HgChemProperties
 HgBr:
   FullName: Bromidomercury(I)
   Formula: HgBr
+  InChI: InChI=1S/BrH.Hg/h1H;/q;+1/p-1
+  InChIKey: RSBFLMXMTDFOBK-UHFFFAOYSA-M
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 200.59   # Use mol wt of atomic Hg
+  SMILES: 'Br[Hg]'
 HgBrNO2:
   << : *HgChemProperties
-  FullName: syn-Bromido(nitrito-O)mercury(II)
+  FullName: syn-Bromido(nitrito-kO)mercury(II)
   Formula: BrHgONO
+  InChI: InChI=1S/BrH.Hg.HNO2/c;;2-1-3/h1H;;(H,2,3)/q;+2;/p-2
+  InChIKey: IZLSXKHBVFEGMQ-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'Br[Hg]ON=O'
 HgBrHO2:
   << : *HgChemProperties
   FullName: Bromido(hydroperoxo)mercury(II)
   Formula:  BrHgOOH
+  InChI: InChI=1S/BrH.Hg.H2O2/c;;1-2/h1H;;1-2H/q;+2;/p-2
+  InChIKey: YMTBFKAYSUWNOC-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'Br[Hg]OO'
 HgBrBrO:
   << : *HgChemProperties
-  FullName: Bromido(hypobromito-O)mercury(II)
+  FullName: Bromido(hypobromito-kO)mercury(II)
   Formula: BrHgOBr
+  InChI: InChI=1S/BrO.BrH.Hg/c1-2;;/h;1H;/q-1;;+2/p-1
+  InChIKey: CQAGUQYOGWRWOH-UHFFFAOYSA-M
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'Br[Hg]OBr'
 HgBrClO:
   << : *HgChemProperties
-  FullName: Bromido(hypochlorito-O)mercury(II)
+  FullName: Bromido(hypochlorito-kO)mercury(II)
   Formula: BrHgOCl
+  InChI: InChI=1S/BrH.ClO.Hg/c;1-2;/h1H;;/q;-1;+2/p-1
+  InChIKey: DMPVLAPKKXCBRF-UHFFFAOYSA-M
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'Br[Hg]OCl'
 HgBrO:
-  FullName: Hypobromitomercury(I)
-  Formula: HgBrO
+  FullName: Bromido(oxido)mercury(II) radical
+  Formula: BrHgO
+  InChI: InChI=1S/BrH.Hg.O/h1H;;/q;+1;/p-1
+  InChIKey: XAHGKEBCRVLEIG-UHFFFAOYSA-M
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 200.59   # Use mol wt of atomic Hg
+  SMILES: 'Br[Hg][O]'
 HgBrOH:
   << : *HgChemProperties
   FullName: Bromido(hydroxido)mercury(II)
   Formula: BrHgOH
+  InChI: InChI=1S/BrH.Hg.H2O/h1H;;1H2/q;+2;/p-2
+  InChIKey: IRTGVDOAJPQAAL-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g:
+  SMILES: 'Br[Hg]O'
 HgBr2:
   << : *HgChemProperties
   FullName: Dibromidomercury(II)
   Formula: HgBr2
+  InChI: InChI=1S/2BrH.Hg/h2*1H;/q;;+2/p-2
+  InChIKey: NGYIMTKLQULBOO-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'Br[Hg]Br'
 HgCl:
   FullName: Chloridomercury(I)
   Formula: HgCl
+  InChI: InChI=1S/ClH.Hg/h1H;/q;+1/p-1
+  InChIKey: RCTYPNKXASFOBE-UHFFFAOYSA-M
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: false
   MW_g: 200.59   # Use mol wt of atomic Hg
+  SMILES: 'Cl[Hg]'
 HgClNO2:
   << : *HgChemProperties
   FullName: syn-Chlorido(nitrito-kO)mercury(II)
   Formula: ClHgONO
+  InChI: InChI=1S/ClH.Hg.HNO2/c;;2-1-3/h1H;;(H,2,3)/q;+2;/p-2
+  InChIKey: SIMKTRUKFWJCJB-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'Cl[Hg]ON=O'
 HgClHO2:
   << : *HgChemProperties
   FullName: Chlorido(hydroperoxido)mercury(II)
   Formula: ClHgOOH
+  InChI: InChI=1S/ClH.Hg.H2O2/c;;1-2/h1H;;1-2H/q;+2;/p-2
+  InChIKey: ICAXEFAVKNAEHH-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'Cl[Hg]OO'
 HgClClO:
   << : *HgChemProperties
   FullName: Chlorido(hypochlorito-kO)mercury(II)
   Formula: ClHgOCl
+  InChI: InChI=1S/ClO.ClH.Hg/c1-2;;/h;1H;/q-1;;+2/p-1
+  InChIKey: DPCYKHMKNKVRIS-UHFFFAOYSA-M
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'Cl[Hg]OCl'
 HgClBrO:
   << : *HgChemProperties
   FullName: Chlorido(hypobromito-kO)mercury(II)
   Formula: ClHgOBr
+  InChI: InChI=1S/BrO.ClH.Hg/c1-2;;/h;1H;/q-1;;+2/p-1
+  InChIKey: SVAAMLKKWPZFPV-UHFFFAOYSA-M
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'Cl[Hg]OBr'
 HgClBr:
   << : *HgChemProperties
   FullName: Bromidochloridomercury(II)
   Formula: HgBrCl
+  InChI: InChI=1S/BrH.ClH.Hg/h2*1H;/q;;+2/p-2
+  InChIKey: UEMYKCIZQBPSBX-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'Cl[Hg]Br'
 HgClO:
-  FullName: Hypochloritomercury(I)
+  FullName: Chlorido(oxido)mercury(II) radical
   Formula: ClHgO
+  InChI: InChI=1S/ClH.Hg.O/h1H;;/q;+1;/p-1
+  InChIKey: UZOZHPQLEPEYBI-UHFFFAOYSA-M
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 200.59   # Use mol wt of atomic Hg
+  SMILES: 'Cl[Hg][O]'
 HgClOH:
   << : *HgChemProperties
   FullName: Chlorido(hydroxido)mercury(II)
   Formula: ClHgOH
+  InChI: InChI=1S/ClH.Hg.H2O/h1H;;1H2/q;+2;/p-2
+  InChIKey: TWPJWWZLHMWVEN-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g:
+  SMILES: 'Cl[Hg]O'
 HgOH:
   FullName: Hydroxidomercury(I)
   Formula: HgOH
+  InChI: InChI=1S/Hg.H2O/h;1H2/q+1;/p-1
+  InChIKey: MTAGIWZLHXMRFR-UHFFFAOYSA-M
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 200.59   # Use mol wt of atomic Hg
+  SMILES: 'O[Hg]'
 HgOHO:
-  FullName: Hydroperoxomercury(I)
-  Formula: HgOHO
+  FullName: Hydroxido(oxido)mercury(II) radical
+  Formula: HOHgO
+  InChI: InChI=1S/Hg.H2O.O/h;1H2;/q+1;;/p-1
+  InChIKey: KRUCXZZJICRIEH-UHFFFAOYSA-M
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 200.59   # Use mol wt of atomic Hg
+  SMILES: 'O[Hg][O]'
 HgOHNO2:
   << : *HgChemProperties
-  FullName: syn-Hydroperoxido(hydroxido)mercury(II)
+  FullName: syn-Hydroxido(nitrito-kO)mercury(II)
   Formula: HOHgONO
+  InChI: InChI=1S/Hg.HNO2.H2O/c;2-1-3;/h;(H,2,3);1H2/q+2;;/p-2
+  InChIKey: RPNQEANOXMFTQJ-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'O[Hg]ON=O'
 HgOHHO2:
   << : *HgChemProperties
   FullName: Hydroperoxo(hydroxido)mercury(II)
   Formula: HOHgOOH
+  InChI: InChI=1S/Hg.H2O2.H2O/c;1-2;/h;1-2H;1H2/q+2;;/p-2
+  InChIKey: XATWENNZZIPLEB-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'O[Hg]OO'
 HgOHClO:
   << : *HgChemProperties
-  FullName: Hydroxido(hypochlorito-O)mercury(II)
+  FullName: Hydroxido(hypochlorito-kO)mercury(II)
   Formula: HOHgOCl
+  InChI: InChI=1S/ClO.Hg.H2O/c1-2;;/h;;1H2/q-1;+2;/p-1
+  InChIKey: YFWXSXOSZGQEKA-UHFFFAOYSA-M
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g:
+  SMILES: 'O[Hg]OCl'
 HgOHBrO:
   << : *HgChemProperties
-  FullName: Hydroxido(hypobromito-O)mercury(II)
+  FullName: Hydroxido(hypobromito-kO)mercury(II)
   Formula: HOHgOBr
+  InChI: InChI=1S/BrO.Hg.H2O/c1-2;;/h;;1H2/q-1;+2;/p-1
+  InChIKey: ZBPWMPUMEVNKIA-UHFFFAOYSA-M
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
+  SMILES: 'O[Hg]OBr'
 HgOHOH:
   << : *HgChemProperties
   FullName: Dihydroxidomercury(II)
   Formula: HOHgOH
+  InChI: InChI=1S/Hg.2H2O/h;2*1H2/q+2;;/p-2
+  InChIKey: VLKKXDVIWIBHHS-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: false
+  SMILES: 'O[Hg]O'
 HgCl2:
   << : *HgChemProperties
   FullName: Dichloridomercury(II)
   Formula: HgCl2
+  InChI: InChI=1S/2ClH.Hg/h2*1H;/q;;+2/p-2
+  InChIKey: LWJROJCJINYWOX-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: false
+  SMILES: 'Cl[Hg]Cl'
 Hg2ClP:
   FullName: Hg(II) chloride salts on sea-salt aerosols
-  Formula: HgCln
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: false
   Is_WetDep: true
   Is_HgP: true
   MW_g: 200.59   # Use mol wt of atomic Hg
+  PseudoFormula: Hg
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
 Hg2ORGP:
   FullName: Hg(II) organic complex in aerosols
-  Formula: R-Hg
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   Is_HgP: true
   MW_g: 200.59   # Use mol wt of atomic Hg
+  PseudoFormula: Hg
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
@@ -1927,6 +2928,8 @@ Hg2STRP:
   Formula: Hg2+
   Is_Aerosol: true
   Is_HgP: true
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 200.59   # Use mol wt of atomic Hg
 HI:
   DD_F0: 0.0
@@ -1935,10 +2938,15 @@ HI:
   FullName: Hydrogen iodide
   Henry_CR: 3.1872e+3
   Henry_K0: 7.43e+13
+  InChI: InChI=1S/HI/h1H
+  InChIKey: XMBWDFGMSWQBCA-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_WetDep: true
   MW_g: 127.91
+  SMILES: 'I'
   WD_RetFactor: 1.0
 HMHP:
   DD_F0: 1.0
@@ -1947,11 +2955,16 @@ HMHP:
   FullName: Hydroxymethyl hydroperoxide
   Henry_CR: 5200.0
   Henry_K0: 1.3e+6
+  InChI: InChI=1S/CH4O3/c2-1-4-3/h2-3H,1H2
+  InChIKey: NEZWFWIACBUQMN-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 64.05
+  SMILES: 'C(O)OO'
   WD_RetFactor: 2.0e-2
 HMML:
   DD_F0: 1.0
@@ -1960,10 +2973,15 @@ HMML:
   FullName: hydroxymethyl-methyl-a-lactone
   Henry_CR: 7200.0
   Henry_K0: 1.2e+5
+  InChI: InChI=1S/C4H6O3/c1-4(2-5)3(6)7-4/h5H,2H2,1H3
+  InChIKey: GZBUICGDPKIUBB-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 102.10
+  SMILES: 'CC1(CO)OC1=O'
   WD_RetFactor: 2.0e-2
 HMS:
   Background_VV: 1.0e-15
@@ -1971,12 +2989,17 @@ HMS:
   DD_DvzMinVal: [0.01, 0.01]
   DD_F0: 0.0
   DD_Hstar: 0.0
-  Formula: HOCH2SO3−
+  Formula: HOCH2SO3-
   FullName: Hydroxymethanesulfonate
+  InChI: InChI=1S/CH4O4S/c2-1-6(3,4)5/h2H,1H2,(H,3,4,5)/p-1
+  InChIKey: DETXZQGDWUJKMO-UHFFFAOYSA-M
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 111.10
+  SMILES: 'C(O)S(=O)(=O)[O-]'
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
@@ -1984,9 +3007,14 @@ HNO2:
   Background_VV: 4.0e-15
   Formula: HNO2
   FullName: Nitrous acid
+  InChI: InChI=1S/HNO2/c2-1-3/h(H,2,3)
+  InChIKey: IOVCWXUNBOPUCH-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 47.01
+  SMILES: 'N(=O)O'
 HNO3:
   Background_VV: 4.0e-15
   DD_F0: 0.0
@@ -1995,12 +3023,17 @@ HNO3:
   FullName: Nitric acid
   Henry_CR: 7400.0
   Henry_K0: 8.3e+4
+  InChI: InChI=1S/HNO3/c2-1(3)4/h(H,2,3,4)
+  InChIKey: GRYLNZFGIOXLOG-UHFFFAOYSA-N
   Is_DryAlt: true
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 63.01
+  SMILES: '[N+](=O)(O)[O-]'
   WD_AerScavEff: 1.0
   WD_Is_HNO3: true
   WD_KcScaleFac: [1.0, 1.0, 1.0]
@@ -2011,16 +3044,26 @@ HNO4:
   Background_VV: 4.0e-15
   Formula: HNO4
   FullName: Peroxynitric acid
+  InChI: InChI=1S/HNO4/c2-1(3)5-4/h4H
+  InChIKey: UUZZMWZGAZGXSF-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 79.01
+  SMILES: '[N+](=O)([O-])OO'
 HO2:
   Background_VV: 4.0e-15
   Formula: HO2
   FullName: Hydroperoxyl radical
+  InChI: InChI=1S/HO2/c1-2/h1H
+  InChIKey: OUUQCZGPVNCOIJ-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 33.01
+  SMILES: 'O[O]'
 HOBr:
   DD_F0: 0.0
   DD_Hstar: 1.3e+3
@@ -2028,11 +3071,16 @@ HOBr:
   FullName: Hypobromous acid
   Henry_CR: 4000.0
   Henry_K0: 1.3e+3
+  InChI: InChI=1S/BrHO/c1-2/h2H
+  InChIKey: CUILPNURFADTPE-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 96.91
+  SMILES: 'OBr'
   WD_RetFactor: 0.0
 HOCl:
   DD_F0: 0.0
@@ -2041,11 +3089,16 @@ HOCl:
   FullName: Hypochlorous acid
   Henry_CR: 5900.0
   Henry_K0: 6.50e+2
+  InChI: InChI=1S/ClHO/c1-2/h2H
+  InChIKey: QWPPOHNGKGFGJK-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 52.45
+  SMILES: 'OCl'
   WD_RetFactor: 0.0
 HOI:
   DD_F0: 0.0
@@ -2054,11 +3107,16 @@ HOI:
   FullName: Hypoiodous acid
   Henry_CR: 8371.0
   Henry_K0: 1.54e+4
+  InChI: InChI=1S/HIO/c1-2/h2H
+  InChIKey: GEOVEUCEIQCBKH-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 143.89
+  SMILES: 'OI'
   WD_RetFactor: 2.0e-2
 HONIT:
   DD_F0: 1.0
@@ -2068,6 +3126,8 @@ HONIT:
   Henry_K0: 2.69e+13
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 215.0
@@ -2077,47 +3137,71 @@ HPALD1:
   DD_Hstar: 4.0e+4
   Formula: C5H8O3
   FullName: d-4,1-C5-hydroperoxyaldehyde
+  InChI: InChI=1S/C5H8O3/c1-5(4-6)2-3-8-7/h2,4,7H,3H2,1H3/b5-2-
+  InChIKey: DWMPFYPXEBRYFV-DJWKRKHSSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 116.13
+  SMILES: 'C/C(=C/COO)/C=O'
 HPALD1OO:
-  Formula: C5H7O5
-  FullName: HPALD1OO
+  FullName: Peroxy radicals from HPALD1
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 147.12
+  PseudoFormula: C5H7O5
 HPALD2:
   DD_F0: 0.0
   DD_Hstar: 4.0e+4
   Formula: C5H8O3
   FullName: d-1,4-C5-hydroperoxyaldehyde
+  InChI: InChI=1S/C5H8O3/c1-5(2-3-6)4-8-7/h2-3,7H,4H2,1H3/b5-2-
+  InChIKey: BPZRGIZJNCBMEK-DJWKRKHSSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 116.13
+  SMILES: 'C/C(=C/C=O)/COO'
 HPALD2OO:
-  Formula: C5H7O5
-  FullName: HPALD2OO
+  FullName: Peroxy radicals from HPALD2
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 147.12
+  PseudoFormula: C5H7O5
 HPALD3:
   DD_F0: 0.0
   DD_Hstar: 4.0e+4
   Formula: C5H8O3
   FullName: b-2,1-C5-hydroperoxyaldehyde
+  InChI: InChI=1S/C5H8O3/c1-3-5(2,4-6)8-7/h3-4,7H,1H2,2H3
+  InChIKey: TUGVYUMKOFIAGE-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 116.13
+  SMILES: 'C=CC(C)(OO)C=O'
 HPALD4:
   DD_F0: 0.0
   DD_Hstar: 4.0e+4
   Formula: C5H8O3
   FullName: b-3,4-C5-hydroperoxyaldehyde
+  InChI: InChI=1S/C5H8O3/c1-4(2)5(3-6)8-7/h3,5,7H,1H2,2H3
+  InChIKey: CZLMDGGNHQPRPK-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 116.13
+  SMILES: 'C=C(C)C(OO)C=O'
 HPETHNL:
   DD_F0: 1.0
   DD_Hstar: 4.1e+4
@@ -2125,22 +3209,37 @@ HPETHNL:
   FullName: Hydroperoxy ethanal
   Henry_CR: 4600.0
   Henry_K0: 4.1e+4
+  InChI: InChI=1S/C2H4O3/c3-1-2-5-4/h1,4H,2H2
+  InChIKey: TUJPSEFVDYHSJJ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 76.06
+  SMILES: 'OOCC=O'
   WD_RetFactor: 2.0e-2
 HSO3m:
   Formula: HSO3-
   FullName: Hydrogen sulfite
+  InChI: InChI=1S/H2O3S/c1-4(2)3/h(H2,1,2,3)/p-1
+  InChIKey: LSNNMFCWUKXFEE-UHFFFAOYSA-M
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 81.07
+  SMILES: 'OS(=O)[O-]'
 I:
   Formula: I
   FullName: Atomic iodine
+  InChI: InChI=1S/I
+  InChIKey: ZCYVEMRRCGMTRW-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 126.90
+  SMILES: '[I]'
 I2:
   DD_F0: 0.0
   DD_Hstar: 2.7
@@ -2148,11 +3247,16 @@ I2:
   FullName: Molecular iodine
   Henry_CR: 7.5074e+3
   Henry_K0: 2.7
+  InChI: InChI=1S/I2/c1-2
+  InChIKey: PNDPGZBMCMUPRI-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 253.80
+  SMILES: 'II'
   WD_RetFactor: 0.0
 I2O2:
   DD_F0: 0.0
@@ -2161,11 +3265,16 @@ I2O2:
   FullName: Diiodine dioxide
   Henry_CR: 1.89e+4
   Henry_K0: 1.0e+20
+  InChI: InChI=1S/I2O2/c1-4-2-3
+  InChIKey: MJDNFXKNBWCCKE-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 285.80
+  SMILES: 'IOI=O'
   WD_RetFactor: 1.0
 I2O3:
   DD_F0: 0.0
@@ -2174,11 +3283,16 @@ I2O3:
   FullName: Diiodine trioxide
   Henry_CR: 1.34e+4
   Henry_K0: 1.0e+20
+  InChI: InChI=1S/I2O3/c1-5-2(3)4
+  InChIKey: NMNCVPKLBXOKQA-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 301.80
+  SMILES: 'O=I(=O)OI'
   WD_RetFactor: 1.0
 I2O4:
   DD_F0: 0.0
@@ -2187,11 +3301,16 @@ I2O4:
   FullName: Diiodine tetraoxide
   Henry_CR: 1.34e+4
   Henry_K0: 1.0e+20
+  InChI: InChI=1S/I2O4/c3-1-6-2(4)5
+  InChIKey: XHTWXUOEQMOFEJ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 317.80
+  SMILES: 'O=IOI(=O)=O'
   WD_RetFactor: 1.0
 IBr:
   DD_F0: 0.0
@@ -2200,11 +3319,16 @@ IBr:
   FullName: Iodine monobromide
   Henry_CR: 4.9167e+3
   Henry_K0: 2.4e+1
+  InChI: InChI=1S/BrI/c1-2
+  InChIKey: CBEQRNSPHCCXSH-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 206.90
+  SMILES: 'BrI'
   WD_RetFactor: 0.0
 ICHE:
   DD_F0: 1.0
@@ -2215,14 +3339,31 @@ ICHE:
   Henry_K0: 8.0e+7
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
+  Members:
+    - 'CALTECH-ISOP1OH23O4CO'
+    - 'CALTECH-ISOP1CO23O4OH'
+    - 'CALTECH-ISOP12O3OH4CO'
+    - 'CALTECH-ISOP12O3CO4OH'
+  MembersSMILES:
+    - 'CC1(CO)OC1C=O'
+    - 'CC1(C=O)OC1CO'
+    - 'CC1(C(O)C=O)OC1'
+    - 'CC1(C(=O)CO)OC1'
   MW_g: 116.13
   WD_RetFactor: 2.0e-2
 ICHOO:
   Formula: C5H9O5
-  FullName: Peroxy radical from IEPOXD
+  FullName: ISOP1OH2OO3CO4OH peroxy radical from delta-IEPOX and RIPB oxidation
+  InChI: InChI=1S/C5H9O5/c1-5(3-7,10-9)4(8)2-6/h6-7H,2-3H2,1H3
+  InChIKey: QGKPQGBKJXFNGV-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 149.14
+  SMILES: 'CC(CO)(O[O])C(=O)CO'
 ICl:
   DD_F0: 0.0
   DD_Hstar: 1.11e+2
@@ -2230,11 +3371,16 @@ ICl:
   FullName: Iodine monochloride
   Henry_CR: 2.1055e+3
   Henry_K0: 1.11e+2
+  InChI: InChI=1S/ClI/c1-2
+  InChIKey: QZRGKCOWNLSUDK-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 162.45
+  SMILES: 'ClI'
   WD_RetFactor: 0.0
 ICN:
   DD_F0: 1.0
@@ -2245,14 +3391,30 @@ ICN:
   Henry_K0: 1.70e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
+  Members:
+    - 'CALTECH-ISOP1N4CO'
+    - 'CALTECH-ISOP1CO4N'
+  MembersSMILES:
+    - 'CC(CON(=O)=O)=CC=O'
+    - 'CC(C=O)=CCON(=O)=O'
   MW_g: 145.13
   WD_RetFactor: 2.0e-2
 ICNOO:
-  Formula: C5H8NO7
+  Formula: C5H6NO6
   FullName: Peroxy radicals from ICN
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-ISOP1N4CO4OO'
+    - 'CALTECH-ISOP1CO1OO4N'
+  MembersSMILES:
+    - 'CC(CON(=O)=O)=CC(=O)O[O]'
+    - 'CC(C(=O)O[O])=CCON(=O)=O'
   MW_g: 194.14
 ICPDH:
   DD_F0: 1.0
@@ -2263,8 +3425,18 @@ ICPDH:
   Henry_K0: 1.0e+8
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
+  Members:
+    - 'CALTECH-ISOP1OH2OOH3CO4OH'
+    - 'CALTECH-ISOP1OOH2OH3CO4OH'
+    - 'CALTECH-ISOP1CO2OH3OOH4OH'
+  MembersSMILES:
+    - 'CC(CO)(OO)C(=O)CO'
+    - 'CC(COO)(O)C(=O)CO'
+    - 'CC(C=O)(O)C(OO)CO'
   MW_g: 150.15
   WD_RetFactor: 2.0e-2
 IDC:
@@ -2274,18 +3446,28 @@ IDC:
   FullName: Lumped isoprene dicarbonyls
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 98.11
 IDCHP:
   DD_F0: 1.0
   DD_Hstar: 1.0e+8
   Formula: C5H8O5
-  FullName: Isoprene dicarbonyl hydroxy dihydroperoxide
+  FullName: Lumped isoprene hydroxy-hydroperoxy-dialdehydes
   Henry_CR: 7200.0
   Henry_K0: 1.0e+8
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
+  Members:
+    - 'CALTECH-ISOP1CO2OH3OOH4CO'
+    - 'CALTECH-ISOP1CO2OOH3OH4CO'
+  MembersSMILES:
+    - 'CC(O)(C=O)C(OO)C=O'
+    - 'CC(OO)(C=O)C(O)C=O'
   MW_g: 148.13
   WD_RetFactor: 2.0e-2
 IDHDP:
@@ -2297,24 +3479,52 @@ IDHDP:
   Henry_K0: 1.0e+8
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
+  Members:
+    - 'CALTECH-ISOP1OH2OOH3OH4OOH'
+    - 'CALTECH-ISOP1OOH2OH3OOH4OH'
+    - 'CALTECH-ISOP1OH2OOH3OOH4OH'
+  MembersSMILES:
+    - 'CC(CO)(OO)C(O)COO'
+    - 'CC(COO)(O)C(OO)CO'
+    - 'CC(CO)(OO)C(OO)CO'
   MW_g: 168.17
   WD_RetFactor: 2.0e-2
 IDHNBOO:
-  Formula: C5H10NO7
   FullName: Peroxy radicals from INPB
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 196.16
+  PseudoFormula: C5H10NO7
 IDHNDOO1:
   Formula: C5H10NO7
-  FullName: Peroxy radicals from INPD
+  FullName: Peroxy radicals from IHN1
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-ISOP1N2OO3OH4OH'
+    - 'CALTECH-ISOP1N2OH3OO4OH'
+  MembersSMILES:
+    - 'CC(CON(=O)=O)(O[O])C(O)CO'
+    - 'CC(CON(=O)=O)(O)C(O[O])CO'
   MW_g: 196.16
 IDHNDOO2:
   Formula: C5H10NO7
-  FullName: Peroxy radicals from INPD
+  FullName: Peroxy radicals from IHN4
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-ISOP1OH2OO3OH4N'
+    - 'CALTECH-ISOP1OH2OH3OO4N'
+  MembersSMILES:
+    - 'CC(CO)(O[O])C(O)CON(=O)=O'
+    - 'CC(O)(CO)C(O[O])CON(=O)=O'
   MW_g: 196.16
 IDHPE:
   DD_F0: 1.0
@@ -2325,165 +3535,295 @@ IDHPE:
   Henry_K0: 1.0e+8
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
+  Members:
+    - 'CALTECH-ISOP1OH12O3OH4OOH'
+    - 'CALTECH-ISOP1OOH2OH34O4OH'
+    - 'CALTECH-ISOP1OH12O3OOH4OH'
+    - 'CALTECH-ISOP1OH2OOH34O4OH'
+  MembersSMILES:
+    - 'CC1(C(O)COO)OC1O'
+    - 'CC(COO)(O)C1OC1O'
+    - 'CC1(C(OO)CO)OC1O'
+    - 'CC(CO)(OO)C1OC1O'
   MW_g: 150.15
   WD_RetFactor: 2.0e-2
 IDN:
   DD_F0: 1.0
   DD_Hstar: 1.0e+8
-  Formula: C5H8N2O6
   FullName: Lumped isoprene dinitrates
   Henry_CR: 7200.0
   Henry_K0: 1.0e+8
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 192.15
+  PseudoFormula: C5H8N2O6
   WD_RetFactor: 2.0e-2
 IDNOO:
-  Formula: C5H9N2O6
-  FullName: IDNOO
+  FullName: Peroxy radicals from IDN
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 241.14
+  PseudoFormula: C5H9N2O9
 IEPOXA:
   DD_F0: 1.0
   DD_Hstar: 8.0e+7
-  Formula: C4H10O3
+  Formula: C5H10O3
   FullName: trans-Beta isoprene epoxydiol
   Henry_CR: 0.0
   Henry_K0: 8.0e+7
+  InChI: InChI=1S/C5H10O3/c1-5(3-7)4(2-6)8-5/h4,6-7H,2-3H2,1H3/t4-,5-/m1/s1
+  InChIKey: FLVAIUDBQNOKHB-RFZPGFLSSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 106.14
+  SMILES: 'C[C@]1(CO)O[C@@H]1CO'
   WD_RetFactor: 2.0e-2
 IEPOXAOO:
-  Formula: C5H8O5
-  FullName: Peroxy radical from trans-Beta isoprene epoxydiol
+  Formula: C5H9O5
+  FullName: ISOP1CO2OO3OH4OH peroxy radical from beta-IEPOX oxidation
+  InChI: InChI=1S/C5H9O5/c1-5(3-7,10-9)4(8)2-6/h3-4,6,8H,2H2,1H3
+  InChIKey: PLECCGUGRAAFBS-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 149.14
+  SMILES: 'CC(C=O)(O[O])C(O)CO'
 IEPOXB:
   DD_F0: 1.0
   DD_Hstar: 8.0e+7
-  Formula: C4H10O3
+  Formula: C5H10O3
   FullName: cis-Beta isoprene epoxydiol
   Henry_CR: 0.0
   Henry_K0: 8.0e+7
+  InChI: InChI=1S/C5H10O3/c1-5(3-7)4(2-6)8-5/h4,6-7H,2-3H2,1H3/t4-,5+/m0/s1
+  InChIKey: FLVAIUDBQNOKHB-CRCLSJGQSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 106.14
+  SMILES: 'C[C@]1(CO)O[C@H]1CO'
   WD_RetFactor: 2.0e-2
 IEPOXBOO:
   Formula: C5H9O5
-  FullName: peroxy radical from cis-Beta isoprene epoxydiol
+  FullName: ISOP1OH2OH3OO4CO peroxy radical from beta-IEPOX oxidation
+  InChI: InChI=1S/C5H9O5/c1-5(8,3-7)4(2-6)10-9/h2,4,7-8H,3H2,1H3
+  InChIKey: WJBOZRWMTPBFJC-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 149.14
+  SMILES: 'CC(O)(CO)C(O[O])C=O'
 IEPOXD:
   DD_F0: 1.0
   DD_Hstar: 8.0e+7
-  Formula: C4H10O3
+  Formula: C5H10O3
   FullName: Delta isoprene epoxydiol
   Henry_CR: 0.0
   Henry_K0: 8.0e+7
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
+  Members:
+    - 'delta1-IEPOX'
+    - 'delta4-IEPOX'
+  MembersSMILES:
+    - 'CC(O)(CO)C1CO1'
+    - 'CC1(CO1)C(O)CO'
   MW_g: 106.14
   WD_RetFactor: 2.0e-2
 IHN1:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
   Formula: C5H9NO4
-  FullName: Isoprene-d-4,1-hydroxynitrate
+  FullName: Isoprene-d-4-hydroxy-1-nitrate
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
+  InChI: InChI=1S/C5H9NO4/c1-5(2-3-7)4-10-6(8)9/h2,7H,3-4H2,1H3
+  InChIKey: IDJHVSOIJITEQU-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 147.15
+  SMILES: 'OCC=C(C)CON(=O)=O'
   WD_RetFactor: 2.0e-2
 IHN2:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
   Formula: C5H9NO4
-  FullName: Isoprene-b-1,2-hydroxynitrate
+  FullName: Isoprene-b-1-hydroxy-2-nitrate
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
+  InChI: InChI=1S/C5H9NO4/c1-3-5(2,4-7)10-6(8)9/h3,7H,1,4H2,2H3
+  InChIKey: CIXVZPWFWFMUOH-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 147.15
+  SMILES: 'OCC(C)(C=C)ON(=O)=O'
   WD_RetFactor: 2.0e-2
 IHN3:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
   Formula: C5H9NO4
-  FullName: Isoprene-b-4,3-hydroxynitrate
+  FullName: Isoprene-b-4-hydroxy-3-nitrate
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
+  InChI: InChI=1S/C5H9NO4/c1-4(2)5(3-7)10-6(8)9/h5,7H,1,3H2,2H3
+  InChIKey: PYTOMGVARIWPAT-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 147.15
+  SMILES: 'OCC(ON(=O)=O)C(=C)C'
   WD_RetFactor: 2.0e-2
 IHN4:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
   Formula: C5H9NO4
-  FullName: Isoprene-d-4,1-hydroxynitrate
+  FullName: Isoprene-d-1-hydroxy-4-nitrate
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
+  InChI: InChI=1S/C5H9NO4/c1-5(4-7)2-3-10-6(8)9/h2,7H,3-4H2,1H3
+  InChIKey: ISDFXKLTMWDHJL-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 147.15
+  SMILES: 'OCC(=CCON(=O)=O)C'
   WD_RetFactor: 2.0e-2
 IHOO1:
   Formula: C5H9O3
   FullName: Peroxy radical from OH addition to isoprene at C1
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-ISOP1OH2OO'
+    - 'CALTECH-ISOP1OH4OO'
+  MembersSMILES:
+    - 'C=CC(C)(CO)O[O]'
+    - 'CC(CO)=CCO[O]'
   MW_g: 117.14
 IHOO4:
   Formula: C5H9O3
   FullName: Peroxy radical from OH addition to isoprene at C4
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-ISOP3OO4OH'
+    - 'CALTECH-ISOP1OO4OH'
+  MembersSMILES:
+    - 'C=C(C)C(CO)O[O]'
+    - 'CC(CO[O])=CCO'
   MW_g: 117.14
 IHPNBOO:
   Formula: C5H10NO8
   FullName: Peroxy radicals from INPB
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - '[3-hydroperoxy-1-hydroxy-3-methyl-4-(nitrooxy)butan-2-yl]peroxy'
+    - '[3-hydroperoxy-2-hydroxy-3-methyl-4-(nitrooxy)butan-1-yl]peroxy'
+    - '[3-hydroperoxy-1-hydroxy-2-methyl-4-(nitrooxy)butan-2-yl]peroxy'
+    - '[3-hydroperoxy-2-hydroxy-2-methyl-4-(nitrooxy)butan-1-yl]peroxy'
+  MembersSMILES:
+    - 'CC(CON(=O)=O)(OO)C(O[O])CO'
+    - 'CC(CON(=O)=O)(OO)C(O)CO[O]'
+    - 'CC(CO)(O[O])C(OO)CON(=O)=O'
+    - 'CC(CO[O])(O)C(OO)CON(=O)=O'
   MW_g: 212.16
 IHPNDOO:
   Formula: C5H10NO8
   FullName: Peroxy radicals from INPD
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - '[4-hydroperoxy-3-hydroxy-2-methyl-1-(nitrooxy)butan-2-yl]peroxy'
+    - '[1-hydroperoxy-3-hydroxy-3-methyl-4-(nitrooxy)butan-2-yl]peroxy'
+    - '[1-hydroperoxy-3-hydroxy-2-methyl-4-(nitrooxy)butan-2-yl]peroxy'
+    - '[4-hydroperoxy-3-hydroxy-3-methyl-1-(nitrooxy)butan-2-yl]peroxy'
+  MembersSMILES:
+    - 'CC(CON(=O)=O)(O[O])C(O)COO'
+    - 'CC(CON(=O)=O)(O)C(O[O])COO'
+    - 'CC(COO)(O[O])C(O)CON(=O)=O'
+    - 'CC(O)(COO)C(O[O])CON(=O)=O'
   MW_g: 212.16
 IHPOO1:
   Formula: C5H11O6
   FullName: Peroxy radical from ISOPOOH
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-ISOP1OH2OOH3OH4OO'
+    - 'CALTECH-ISOP1OH2OO3OH4OOH'
+  MembersSMILES:
+    - 'CC(CO)(OO)C(O)CO[O]'
+    - 'CC(CO)(O[O])C(O)COO'
   MW_g: 167.16
 IHPOO2:
   Formula: C5H11O6
   FullName: Peroxy radical from ISOPOOH
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-ISOP1OO2OH3OOH4OH'
+    - 'CALTECH-ISOP1OOH2OH3OO4OH'
+  MembersSMILES:
+    - 'CC(CO[O])(O)C(OO)CO'
+    - 'CC(COO)(O)C(O[O])CO'
   MW_g: 167.16
 IHPOO3:
   Formula: C5H11O6
   FullName: Peroxy radical from ISOPOOH
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-ISOP1OH2OO3OOH4OH'
+    - 'CALTECH-ISOP1OH2OOH3OO4OH'
+  MembersSMILES:
+    - 'CC(CO)(O[O])C(OO)CO'
+    - 'CC(CO)(OO)C(O[O])CO'
   MW_g: 167.16
 INA:
   Formula: C5H8NO4
   FullName: Alkoxy radical from INO2D
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 146.14
 INDIOL:
   DD_DvzAerSnow: 0.03
@@ -2492,6 +3832,8 @@ INDIOL:
   FullName: Generic aerosol-phase organonitrate hydrolysis product
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 102.0
   WD_AerScavEff: 0.8
@@ -2501,31 +3843,54 @@ INDIOL:
 INO:
   Formula: INO
   FullName: Nitrosyl iodide
+  InChI: InChI=1S/INO/c1-2-3
+  InChIKey: VBAXOVGEFYCYMW-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 156.91
+  SMILES: 'N(=O)I'
 INO2B:
   Formula: C5H8NO5
   FullName: beta-peroxy radicals from isoprene + NO3
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-ISOP1N2OO'
+    - 'CALTECH-ISOP3OO4N'
+  MembersSMILES:
+    - 'C=CC(C)(CON(=O)=O)O[O]'
+    - 'C=C(C)C(CON(=O)=O)O[O]'
   MW_g: 162.14
 INO2D:
   Formula: C5H8NO5
   FullName: delta-peroxy radicals from isoprene + NO3
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-ISOP1N4OO'
+    - 'CALTECH-ISOP1OO4N'
+  MembersSMILES:
+    - 'CC(CON(=O)=O)=CCO[O]'
+    - 'CC(CO[O])=CCON(=O)=O'
   MW_g: 162.14
 INPB:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
-  Formula: C5H9NO5
   FullName: Lumped b-hydroperoxy isoprene nitrates
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 163.15
+  PseudoFormula: C5H9NO5
   WD_RetFactor: 2.0e-2
 INPD:
   DD_F0: 1.0
@@ -2536,16 +3901,29 @@ INPD:
   Henry_K0: 1.7e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
+  Members:
+    - 'CALTECH-ISOP1N4OOH'
+    - 'CALTECH-ISOP1OOH4N'
+  MembersSMILES:
+    - 'CC(CON(=O)=O)=CCOO'
+    - 'CC(COO)=CCON(=O)=O'
   MW_g: 163.15
   WD_RetFactor: 2.0e-2
 IO:
   Formula: IO
   FullName: Iodine monoxide
+  InChI: InChI=1S/IO/c1-2
+  InChIKey: AFSVSXMRDKPOEW-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 142.90
+  SMILES: '[O]I'
 IONITA:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -2553,6 +3931,8 @@ IONITA:
   FullName: Aer-phase organic nitrate from isoprene precursors
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 14.01
   WD_AerScavEff: 0.8
@@ -2566,11 +3946,16 @@ IONO:
   FullName: Nitryl iodide
   Henry_CR: 7.2404e+3
   Henry_K0: 3.0e-1
+  InChI: InChI=1S/INO2/c1-2(3)4
+  InChIKey: CTBNYRDNMZZICP-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 172.91
+  SMILES: '[O-][N+](=O)I'
   WD_RetFactor: 2.0e-2
 IONO2:
   DD_F0: 0.0
@@ -2579,11 +3964,16 @@ IONO2:
   FullName: Iodine nitrate
   Henry_CR: 3.98e+3
   Henry_K0: 1.0e+20
+  InChI: InChI=1S/INO3/c1-5-2(3)4
+  InChIKey: CCJHDZZUWZIVJF-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 188.91
+  SMILES: '[N+](=O)([O-])OI'
   WD_RetFactor: 1.0
 IPRNO3:
   DD_F0: 0.1
@@ -2592,21 +3982,30 @@ IPRNO3:
   FullName: Isopropyl nitrate
   Henry_CR: 5400.0
   Henry_K0: 0.79
+  InChI: InChI=1S/C3H7NO3/c1-3(2)7-4(5)6/h3H,1-2H3
+  InChIKey: GAPFWGOSHOCNBM-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 105.11
+  SMILES: 'CC(C)O[N+](=O)[O-]'
 ISALA:
   << : *SALAproperties
   Formula: I
   FullName: Fine sea salt iodine
   Is_HygroGrowth: false
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 126.90
 ISALC:
   << : *SALCproperties
   Formula: I
   FullName: Coarse sea salt iodine
   Is_HygroGrowth: false
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 126.90
   WD_CoarseAer: true
 ISOP:
@@ -2614,49 +4013,76 @@ ISOP:
   FullName: Isoprene
   Henry_CR: 4400.0
   Henry_K0: 3.45e-2
+  InChI: InChI=1S/C5H8/c1-4-5(2)3/h4H,1-2H2,3H3
+  InChIKey: RRHGJUQNOFWUDK-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 68.13
+  SMILES: 'CC(=C)C=C'
 ISOPNOO1:
   Formula: C5H10NO7
   FullName: Peroxy radicals from IHN2
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-ISOP1OH2N3OO4OH'
+    - 'CALTECH-ISOP1OH2N3OH4OO'
+  MembersSMILES:
+    - 'CC(CO)(ON(=O)=O)C(O[O])CO'
+    - 'CC(CO)(ON(=O)=O)C(O)CO[O]'
   MW_g: 196.16
 ISOPNOO2:
   Formula: C5H10NO7
   FullName: Peroxy radicals from IHN3
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-ISOP1OH2OO3N4OH'
+    - 'CALTECH-ISOP1OO2OH3N4OH'
+  MembersSMILES:
+    - 'CC(C(ON(=O)=O)CO)(O[O])CO'
+    - 'CC(O)(C(ON(=O)=O)CO)CO[O]'
   MW_g: 196.16
 ITCN:
   DD_F0: 1.0
   DD_Hstar: 1.00e+8
-  Formula: C5H9NO7
   FullName: lumped isoprene tetrafunctional carbonylnitrates
   Henry_CR: 7200.0
   Henry_K0: 1.0e+8
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 195.15
+  PseudoFormula: C5H9NO7
   WD_RetFactor: 2.0e-2
 ITHN:
   DD_F0: 1.0
   DD_Hstar: 1.00e+8
-  Formula: C5H11NO7
   FullName: Lumped isoprene tetrafunctional hydroxynitrates
   Henry_CR: 7200.0
   Henry_K0: 1.0e+8
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 197.17
+  PseudoFormula: C5H11NO7
   WD_RetFactor: 2.0e-2
 KF1:
   << : *METALSproperties
   Density: 2500.0
   Formula: K
   FullName: Potassium on dust. Reff = 0.7 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 39.10
   Radius: 7.3e-7
 KF2:
@@ -2664,6 +4090,8 @@ KF2:
   Density: 2650.0
   Formula: K
   FullName: Potassium on dust, Reff = 1.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 39.10
   Radius: 1.4e-6
 KC3:
@@ -2671,6 +4099,8 @@ KC3:
   Density: 2650.0
   Formula: K
   FullName: Potassium on dust, Reff = 2.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 39.10
   Radius: 2.4e-6
 KC4:
@@ -2678,13 +4108,17 @@ KC4:
   Density: 2650.0
   Formula: K
   FullName: Potassium on dust, Reff = 4.5 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 39.10
   Radius: 4.5e-6
 KO2:
-  Formula: C4H5O3
   FullName: Peroxy radical from >3 ketones
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 101.09
+  PseudoFormula: C4H5O3
 LBRO2H:
   FullName: Dummy species to track oxidation of BRO2 by HO2
   Is_Gas: true
@@ -2736,11 +4170,16 @@ LIMAL:
   FullName: Aldehyde from limonene
   Henry_CR: 6039.0
   Henry_K0: 1.0e+3
+  InChI: InChI=1S/C10H16O2/c1-8(2)10(6-7-11)5-4-9(3)12/h7,10H,1,4-6H2,2-3H3
+  InChIKey: OGCGCISRMFSLTC-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 186.28
+  SMILES: 'O=CCC(CCC(=O)C)C(=C)C'
   WD_RetFactor: 2.0e-2
 LIMKB:
   DD_F0: 1.0
@@ -2751,6 +4190,8 @@ LIMKB:
   Henry_K0: 1.0e+3
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 186.28
   WD_RetFactor: 2.0e-2
@@ -2763,6 +4204,8 @@ LIMKET:
   Henry_K0: 1.0e+3
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 186.28
   WD_RetFactor: 2.0e-2
@@ -2770,6 +4213,8 @@ LIMKO2:
   Formula: C10H17O3
   FullName: 2nd-gen peroxy radical from LIMO
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 185.27
 LIMN:
   DD_F0: 1.0
@@ -2780,6 +4225,8 @@ LIMN:
   Henry_K0: 1.7e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 215.28
   WD_RetFactor: 2.0e-2
@@ -2787,11 +4234,13 @@ LIMNB:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
   Formula: C10H15NO4
-  FullName: Saturated 1st gen LIMO organic nitrate
+  FullName: Second-generation limonene organic nitrate
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 215.28
   WD_RetFactor: 2.0e-2
@@ -2802,15 +4251,22 @@ LIMO:
   FullName: Limonene
   Henry_CR: 0.0
   Henry_K0: 7.0e-2
+  InChI: InChI=1S/C10H16/c1-8(2)10-6-4-9(3)5-7-10/h4,10H,1,5-7H2,2-3H3
+  InChIKey: XMGQYMWWDOXHJM-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 136.26
+  SMILES: 'CC1=CCC(CC1)C(=C)C'
   WD_RetFactor: 2.0e-2
 LIMO2:
   Formula: C10H17O3
   FullName: Peroxy radical from LIMO
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 185.27
 LIMO2H:
   DD_F0: 1.0
@@ -2821,6 +4277,8 @@ LIMO2H:
   Henry_K0: 3.14e+5
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 186.28
@@ -2829,6 +4287,8 @@ LIMO3:
   Formula: C10H17O3
   FullName: Acylperoxy radical from LIMO
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 185.27
 LIMO3H:
   DD_F0: 1.0
@@ -2839,6 +4299,8 @@ LIMO3H:
   Henry_K0: 1.0e+5
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 186.28
@@ -2852,6 +4314,8 @@ LIMPAN:
   Henry_K0: 1.7e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 215.28
   WD_RetFactor: 2.0e-2
@@ -2892,25 +4356,29 @@ LTRO2N:
 LVOC:
   DD_F0: 1.0
   DD_Hstar: 1.0e+8
-  Formula: C5H14O5
   FullName: Gas-phase low-volatility non-IEPOX product of RIP ox
   Henry_CR: 7200.0
   Henry_K0: 1.0e+8
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 154.19
+  PseudoFormula: C5H14O5
   WD_RetFactor: 2.0e-2
 LVOCOA:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
   DD_Hstar: 0.0
-  Formula: C5H14O5
   FullName: Aer-phase low-volatility non-IEPOX product of RIP ox
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 154.19
+  PseudoFormula: C5H14O5
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
@@ -2932,33 +4400,50 @@ MACR:
   FullName: Methacrolein
   Henry_CR: 4300.0
   Henry_K0: 4.86
+  InChI: InChI=1S/C4H6O/c1-4(2)3-5/h3H,1H2,2H3
+  InChIKey: STNJBCKSHOAVAJ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 70.10
+  SMILES: 'CC(=C)C=O'
 MACR1OO:
   Formula: CH2=C(CH3)C(O)OO
   FullName: Peroxyacyl radical from MACR + OH
+  InChI: InChI=1S/C4H5O3/c1-3(2)4(5)7-6/h1H2,2H3
+  InChIKey: DLIMDSINNMMVHE-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 101.09
+  SMILES: 'CC(=C)C(=O)O[O]'
 MACR1OOH:
   DD_F0: 1.0
   DD_Hstar: 2.94e+2
-  Formula: CH2=C(CH3)C(O)OOH
-  FullName: Peracid from MACR
+  FullName: Lumped methacrylic peracid (MACR1OOH) and methacrylic acid (MACR1OH)
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 102.10
+  PseudoFormula: C4H6O3
   WD_RetFactor: 2.0e-2
 MACRNO2:
   Formula: C4H6NO7
-  FullName: Product of MCRHN + OH
+  FullName: Hydroxy-nitrooxy-methylpropionyl peroxy radical
+  InChI: InChI=1S/C4H6NO7/c1-4(2-6,3(7)11-10)12-5(8)9/h6H,2H2,1H3
+  InChIKey: RWPAECNMNLCFDT-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 180.10
+  SMILES: 'CC(CO)(O[N+](=O)[O-])C(=O)O[O]'
 MAP:
   DD_F0: 1.0
   DD_Hstar: 8.4e+2
@@ -2966,17 +4451,27 @@ MAP:
   FullName: Peroxyacetic acid
   Henry_CR: 5300.0
   Henry_K0: 8.4e+2
+  InChI: InChI=1S/C2H4O3/c1-2(3)5-4/h4H,1H3
+  InChIKey: KFSLWBXXFJQRDL-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 76.06
+  SMILES: 'CC(=O)OO'
   WD_RetFactor: 2.0e-2
 MCO3:
   Formula: CH3C(O)OO
   FullName: Peroxyacetyl radical
+  InChI: InChI=1S/C2H3O3/c1-2(3)5-4/h1H3
+  InChIKey: ZBQKPDHUDKSCRS-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 75.05
+  SMILES: 'CC(=O)O[O]'
 MCRDH:
   DD_F0: 1.0
   DD_Hstar: 1.4e+6
@@ -2984,10 +4479,15 @@ MCRDH:
   FullName: Dihydroxy-methacrolein
   Henry_CR: 7200.0
   Henry_K0: 1.4e+6
+  InChI: InChI=1S/C4H8O3/c1-4(7,2-5)3-6/h2,6-7H,3H2,1H3
+  InChIKey: JBCPUXACCOWZEB-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 104.12
+  SMILES: 'CC(O)(CO)C=O'
   WD_RetFactor: 2.0e-2
 MCRENOL:
   DD_F0: 1.0
@@ -2998,65 +4498,98 @@ MCRENOL:
   Henry_K0: 2.94e+2
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
+  Members:
+    - 'CALTECH-MACRENOL'
+    - 'CALTECH-MVKENOL'
+  MembersSMILES:
+    - 'OC=C(C=O)C'
+    - 'CC(=O)C=CO'
   MW_g: 86.10
   WD_RetFactor: 2.0e-2
 MCRHN:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
   Formula: HOCH2C(ONO2)(CH3)CHO
-  FullName: Nitrate from MACR
+  FullName: 3-hydroxy-2-nitrate from MACR
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
+  InChI: InChI=1S/C4H7NO5/c1-4(2-6,3-7)10-5(8)9/h2,7H,3H2,1H3
+  InChIKey: ALINXPRBVMXOGH-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 149.11
+  SMILES: 'OCC(C)(C=O)ON(=O)=O'
   WD_RetFactor: 2.0e-2
 MCRHNB:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
   Formula: O2NOCH2C(OH)(CH3)CHO
-  FullName: Nitrate from MACR
+  FullName: 2-hydroxy-3-nitrate from MACR
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
+  InChI: InChI=1S/C4H7NO5/c1-4(7,2-6)3-10-5(8)9/h2,7H,3H2,1H3
+  InChIKey: DLZDCWJOERFHAS-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 149.11
+  SMILES: 'O=CC(C)(O)CON(=O)=O'
   WD_RetFactor: 2.0e-2
 MCRHP:
   DD_F0: 1.0
   DD_Hstar: 1.4e+6
-  Formula: HOCH2C(OOH)(CH3)CHO
+  Formula: C4H8O4
   FullName: Hydroxy-hydroperoxy-methacrolein
   Henry_CR: 7200.0
   Henry_K0: 1.4e+6
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
+  Members:
+    - '2-hydroperoxy-3-hydroxy-2-methylpropanal'
+    - '3-hydroperoxy-2-hydroxy-2-methylpropanal'
+  MembersSMILES:
+    - 'OCC(C)(OO)C=O'
+    - 'OOCC(C)(O)C=O'
   MW_g: 120.12
   WD_RetFactor: 2.0e-2
 MCROHOO:
   Formula: C4H7O4
   FullName: Peroxy radical from MACR + OH
+  InChI: InChI=1S/C4H7O4/c1-4(2-5,3-6)8-7/h2,6H,3H2,1H3
+  InChIKey: VXPZASQQDXRJKS-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 119.11
+  SMILES: 'CC(C=O)(CO)O[O]'
 MCT:
   DD_F0: 1.0
   DD_Hstar: 4.2e+2
-  Formula: C7H8O2
   FullName: Catechols and methyl catechols
   Henry_CR: 8500.0
   Henry_K0: 4.2e+2
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 124.0
+  PseudoFormula: C7H8O2
   WD_RetFactor: 2.0e-2
 MDL:
   DD_F0: 1.0
@@ -3065,24 +4598,40 @@ MDL:
   FullName: Methanediol
   Henry_CR: 5200.0
   Henry_K0: 8.1e+5
+  InChI: InChI=1S/CH4O2/c2-1-3/h2-3H,1H2
+  InChIKey: CKFGINPQOCXMAZ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 64.05
+  SMILES: 'C(O)O'
   WD_RetFactor: 2.0e-2
 MEKCO3:
   Formula: C3H5O4
+  FullName: 3-Hydroxypropionyl peroxy radical (from KO2)
+  InChI: InChI=1S/C3H5O4/c4-2-1-3(5)7-6/h4H,1-2H2
+  InChIKey: IVLKWQHRWOCZBQ-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 105.07
+  SMILES: 'OCCC(=O)O[O]'
 MEK:
-  Formula: RC(O)R
+  Formula: C4H8O
   FullName: Methyl Ethyl Ketone
   Henry_CR: 5700.0
   Henry_K0: 1.82e+1
+  InChI: InChI=1S/C4H8O/c1-3-4(2)5/h3H2,1-2H3
+  InChIKey: ZWEHNKRNPOVVGH-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 72.11
+  SMILES: 'CCC(=O)C'
   WD_RetFactor: 2.0e-2
 MEKPN:
   DD_F0: 1.0
@@ -3091,10 +4640,15 @@ MEKPN:
   FullName: MEK peroxyacetyl nitrate
   Henry_CR: 5700.0
   Henry_K0: 2.94
+  InChI: InChI=1S/C3H5NO6/c5-2-1-3(6)9-10-4(7)8/h5H,1-2H2
+  InChIKey: ZDHDBTZUUXEIQG-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 151.07
+  SMILES: 'OCCC(=O)OON(=O)=O'
   WD_RetFactor: 2.0e-2
 MENO3:
   DD_F0: 0.1
@@ -3103,15 +4657,22 @@ MENO3:
   FullName: Methyl nitrate
   Henry_CR: 4700.0
   Henry_K0: 1.1e+1
+  InChI: InChI=1S/CH3NO3/c1-5-2(3)4/h1H3
+  InChIKey: LRMHVVPPGGOAJQ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 77.05
+  SMILES: 'CO[N+](=O)[O-]'
 MgF1:
   << : *METALSproperties
   Density: 2500.0
   Formula: Mg
   FullName: Magnesium on dust. Reff = 0.7 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 24.31
   Radius: 7.3e-7
 MgF2:
@@ -3119,6 +4680,8 @@ MgF2:
   Density: 2650.0
   Formula: Mg
   FullName: Magnesium on dust, Reff = 1.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 24.31
   Radius: 1.4e-6
 MgC3:
@@ -3126,6 +4689,8 @@ MgC3:
   Density: 2650.0
   Formula: Mg
   FullName: Magnesium on dust, Reff = 2.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 24.31
   Radius: 2.4e-6
 MgC4:
@@ -3133,6 +4698,8 @@ MgC4:
   Density: 2650.0
   Formula: Mg
   FullName: Magnesium on dust, Reff = 4.5 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 24.31
   Radius: 4.5e-6
 MGLY:
@@ -3142,17 +4709,24 @@ MGLY:
   FullName: Methylglyoxal
   Henry_CR: 6200.0
   Henry_K0: 3.24e+4
+  InChI: InChI=1S/C3H4O2/c1-3(5)2-4/h2H,1H3
+  InChIKey: AIJULSRZWUXGPQ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 72.07
+  SMILES: 'CC(=O)C=O'
   WD_RetFactor: 2.0e-2
 MnF1:
   << : *METALSproperties
   Density: 2500.0
   Formula: Mn
   FullName: Manganese on dust. Reff = 0.7 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 54.94
   Radius: 7.3e-7
 MnF2:
@@ -3160,14 +4734,21 @@ MnF2:
   Density: 2650.0
   Formula: Mn
   FullName: Manganese on dust, Reff = 1.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 54.94
   Radius: 1.4e-6
 MO2:
   Background_VV: 4.0e-15
   Formula: CH3O2
   FullName: Methylperoxy radical
+  InChI: InChI=1S/CH3O2/c1-3-2/h1H3
+  InChIKey: WTFNSXYULBQCQV-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 47.04
+  SMILES: 'CO[O]'
 MOH:
   DD_F0: 1.0
   DD_Hstar: 2.03e+2
@@ -3175,10 +4756,15 @@ MOH:
   FullName: Methanol
   Henry_CR: 5600.0
   Henry_K0: 2.03e+2
+  InChI: InChI=1S/CH4O/c1-2/h2H,1H3
+  InChIKey: OKKJLVBELUTLKV-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 32.05
+  SMILES: 'CO'
   WD_RetFactor: 2.0e-2
 MONITA:
   DD_DvzAerSnow: 0.03
@@ -3187,6 +4773,8 @@ MONITA:
   FullName: Aer-phase organic nitrate from monoterpene precursors
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 14.01
   WD_AerScavEff: 0.8
@@ -3202,6 +4790,8 @@ MONITS:
   Henry_K0: 1.7e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 215.28
@@ -3215,6 +4805,8 @@ MONITU:
   Henry_K0: 1.7e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 215.28
@@ -3224,12 +4816,14 @@ MOPI:
   DD_F0: 0.0
   DD_Hstar: 0.0
   Density: 1300.0
-  Formula: C
   FullName: Hydrophilic marine organic carbon aerosol
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 12.01
+  PseudoFormula: C
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
@@ -3239,12 +4833,14 @@ MOPO:
   DD_F0: 0.0
   DD_Hstar: 0.0
   Density: 1300.0
-  Formula: C
   FullName: Hydrophobic marine organic carbon aerosol
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 12.01
+  PseudoFormula: C
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [0.5, 0.5, 0.5]
   WD_RainoutEff: [0.0, 0.0, 0.0]
@@ -3254,10 +4850,15 @@ MP:
   FullName: Methyl hydro peroxide
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
+  InChI: InChI=1S/CH4O2/c1-3-2/h2H,1H3
+  InChIKey: MEUKEBNAABNAEX-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 48.05
+  SMILES: 'COO'
   WD_RetFactor: 2.0e-2
 MPAN:
   DD_F0: 1.0
@@ -3266,20 +4867,30 @@ MPAN:
   FullName: Peroxymethacroyl nitrate (PMN)
   Henry_CR: 0.0
   Henry_K0: 1.72
+  InChI: InChI=1S/C4H5NO5/c1-3(2)4(6)9-10-5(7)8/h1H2,2H3
+  InChIKey: LLZWPQFQEBKRLX-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 147.10
+  SMILES: 'O=N(=O)OOC(=O)C(=C)C'
   WD_RetFactor: 2.0e-2
 MPN:
   Formula: CH3O2NO2
   FullName: Methyl peroxy nitrate
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
+  InChI: InChI=1S/CH3NO4/c1-5-6-2(3)4/h1H3
+  InChIKey: LCFGXMPUQSXLCQ-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 93.05
+  SMILES: 'COON(=O)=O'
   WD_RetFactor: 2.0e-2
 MSA:
   DD_DvzAerSnow: 0.03
@@ -3288,10 +4899,15 @@ MSA:
   DD_Hstar: 0.0
   Formula: CH4SO3
   FullName: Methyl sulfonic acid
+  InChI: InChI=1S/CH4O3S/c1-5(2,3)4/h1H3,(H,2,3,4)
+  InChIKey: AFVFQIVMOAPDHO-UHFFFAOYSA-N
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 96.10
+  SMILES: 'CS(=O)(=O)O'
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
@@ -3299,12 +4915,25 @@ MSA:
 MTPA:
   DD_F0: 0.0
   DD_Hstar: 4.9e-2
+  Formula: C10H16
   FullName: a-pinene, b-pinene, sabinene, carene
   Henry_CR: 0.0
   Henry_K0: 4.9e-2
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
+  Members:
+    - 'alpha-pinene'
+    - 'beta-pinene'
+    - 'sabinene'
+    - '3-carene'
+  MembersSMILES:
+    - 'CC1=CCC2CC1C2(C)C'
+    - 'C=C1CCC2CC1C2(C)C'
+    - 'CC(C)C12CCC(=C)C1C2'
+    - 'CC1=CCC2C(C1)C2(C)C'
   MW_g: 136.26
   WD_RetFactor: 2.0e-2
 MTPO:
@@ -3315,6 +4944,8 @@ MTPO:
   Henry_K0: 4.9e-2
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 136.26
   WD_RetFactor: 2.0e-2
@@ -3325,23 +4956,33 @@ MVK:
   FullName: Methyl vinyl ketone
   Henry_CR: 4800.0
   Henry_K0: 2.63e+1
+  InChI: InChI=1S/C4H6O/c1-3-4(2)5/h3H,1H2,2H3
+  InChIKey: FUSUHKVFWTUUBE-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 70.09
+  SMILES: 'CC(=O)C=C'
   WD_RetFactor: 2.0e-2
 MVKDH:
   DD_F0: 1.0
   DD_Hstar: 1.4e+6
-  Formula: HOCH2CH2OHC(O)CH3
+  Formula: HOCH2CH(OH)C(O)CH3
   FullName: dihydroxy-MVK
   Henry_CR: 7200.0
   Henry_K0: 1.4e+6
+  InChI: InChI=1S/C4H8O3/c1-3(6)4(7)2-5/h4-5,7H,2H2,1H3
+  InChIKey: SEYLPRWNVFCVRQ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 105.13
+  SMILES: 'CC(=O)C(O)CO'
   WD_RetFactor: 2.0e-2
 MVKHC:
   DD_F0: 1.0
@@ -3350,23 +4991,36 @@ MVKHC:
   FullName: MVK hydroxy-carbonyl
   Henry_CR: 7200.0
   Henry_K0: 1.4e+6
+  InChI: InChI=1S/C4H6O3/c1-3(6)4(7)2-5/h5H,2H2,1H3
+  InChIKey: NXIVQSJQXMAXJR-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 102.10
+  SMILES: 'CC(=O)C(=O)CO'
   WD_RetFactor: 2.0e-2
 MVKHCB:
   DD_F0: 1.0
   DD_Hstar: 1.4e+6
   Formula: C4H6O3
-  FullName: MVK hydroxy-carbonyl
+  FullName: Lumped C4 hydroxy-dicarbonyls (MVK3OH4CO and MACR2OH3CO)
   Henry_CR: 7200.0
   Henry_K0: 1.4e+6
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
+  Members:
+    - '2-hydroxy-3-oxobutanal'
+    - '2-hydroxy-2-methylpropanedial'
+  MembersSMILES:
+    - 'CC(=O)C(O)C=O'
+    - 'CC(O)(C=O)C=O'
   MW_g: 102.10
   WD_RetFactor: 2.0e-2
 MVKHP:
@@ -3378,27 +5032,48 @@ MVKHP:
   Henry_K0: 1.4e+6
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
+  Members:
+    - 'CALTECH-MVK3OOH4OH'
+    - 'CALTECH-MVK3OH4OOH'
+  MembersSMILES:
+    - 'CC(=O)C(OO)CO'
+    - 'CC(=O)C(O)COO'
   MW_g: 120.12
   WD_RetFactor: 2.0e-2
 MVKN:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
   Formula: HOCH2CH(ONO2)C(=O)CH3
-  FullName: Nitrate from MVK
+  FullName: Hydroxynitrate from MVK
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
+  InChI: InChI=1S/C4H7NO5/c1-3(7)4(2-6)10-5(8)9/h4,6H,2H2,1H3
+  InChIKey: SCJOQBCZNBCTOQ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 149.12
+  SMILES: 'OCC(ON(=O)=O)C(=O)C'
   WD_RetFactor: 2.0e-2
 MVKOHOO:
   Formula: C4H7O4
   FullName: Peroxy radical from MVK + OH
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'CALTECH-MVK3OO4OH'
+    - 'CALTECH-MVK3OH4OO'
+  MembersSMILES:
+    - 'CC(=O)C(O[O])CO'
+    - 'CC(=O)C(O)CO[O]'
   MW_g: 119.11
 MVKPC:
   DD_F0: 1.0
@@ -3407,11 +5082,16 @@ MVKPC:
   FullName: MVK hydroperoxy-carbonyl
   Henry_CR: 7200.0
   Henry_K0: 1.4e+6
+  InChI: InChI=1S/C4H6O4/c1-3(6)4(2-5)8-7/h2,4,7H,1H3
+  InChIKey: NOBUEMWCPQFCCN-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 118.10
+  SMILES: 'OOC(C=O)C(=O)C'
   WD_RetFactor: 2.0e-2
 MYRCO:
   DD_F0: 1.0
@@ -3422,6 +5102,8 @@ MYRCO:
   Henry_K0: 1.0e+3
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 186.28
   WD_RetFactor: 2.0e-2
@@ -3429,36 +5111,58 @@ N:
   Background_VV: 4.0e-20
   Formula: N
   FullName: Atomic nitrogen
+  InChI: InChI=1S/N
+  InChIKey: QJGQUHMNIGDVPM-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 14.01
+  SMILES: '[N]'
 N2:
   Background_VV: 7.808e-1
   Formula: N2
   FullName: Molecular nitrogen
+  InChI: InChI=1S/N2/c1-2
+  InChIKey: IJGRMHOSHXDMSA-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 28.02
+  SMILES: 'N#N'
 N2O:
   Background_VV: 3.0e-7
   Formula: N2O
   FullName: Nitrous oxide
+  InChI: InChI=1S/N2O/c1-2-3
+  InChIKey: GQPLMRYTRLFLPF-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 44.02
+  SMILES: '[N-]=[N+]=O'
 N2O5:
   Background_VV: 4.0e-15
   DD_F0: 0.0
   DD_Hstar: 1.0e+14
   Formula: N2O5
   FullName: Dinitrogen pentoxide
+  InChI: InChI=1S/N2O5/c3-1(4)7-2(5)6
+  InChIKey: ZWWCURLKEXEFQT-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 108.02
+  SMILES: '[N+](=O)([O-])O[N+](=O)[O-]'
 NAP:
-  Formula: C10H8
-  FullName: Naphtalene/IVOC surrogate
+  FullName: Naphthalene/IVOC surrogate
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 128.18
+  PseudoFormula: C10H8
 nh_PROP: &nhproperties
   Is_Gas: true
   Is_Tracer: true
@@ -3493,10 +5197,15 @@ NH3:
   Henry_CR_Luo: 4200.0
   Henry_K0: 3.3e+6
   Henry_K0_Luo: 59.78175
+  InChI: InChI=1S/H3N/h1H3
+  InChIKey: QGZKDVFQNNGYKY-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_WetDep: true
   MW_g: 17.04
+  SMILES: 'N'
   WD_RetFactor: 5.0e-2
   WD_LiqAndGas: true
   WD_ConvFacI2G: 6.17395e-1
@@ -3507,11 +5216,16 @@ NH4:
   DD_Hstar: 0.0
   Formula: NH4
   FullName: Ammonium
+  InChI: InChI=1S/H3N/h1H3/p+1
+  InChIKey: QGZKDVFQNNGYKY-UHFFFAOYSA-O
   Is_Aerosol: true
   Is_DryAlt: true
   Is_DryDep: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_WetDep: true
   MW_g: 18.05
+  SMILES: '[NH4+]'
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
@@ -3521,6 +5235,8 @@ NiF1:
   Density: 2500.0
   Formula: Ni
   FullName: Nickel on dust. Reff = 0.7 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 58.69
   Radius: 7.3e-7
 NiF2:
@@ -3528,6 +5244,8 @@ NiF2:
   Density: 2650.0
   Formula: Ni
   FullName: Nickel on dust, Reff = 1.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 58.69
   Radius: 1.4e-6
 NIT:
@@ -3535,13 +5253,19 @@ NIT:
   DD_DvzMinVal: [0.01, 0.01]
   DD_F0: 0.0
   DD_Hstar: 0.0
-  FullName: Inorganic nitrates
+  Formula: NO3
+  FullName: Inorganic nitrate
+  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
   Is_Aerosol: true
   Is_DryAlt: true
   Is_DryDep: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 62.01
+  SMILES: '[N+](=O)([O-])[O-]'
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
@@ -3549,101 +5273,166 @@ NIT:
 NITDbin1:
   << : *DSTbinproperties
   Density: 2500.0
+  Formula: NO3
   FullName: Nitrate on DSTbin1
+  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 62.01
   Radius: 1.51e-7
+  SMILES: '[N+](=O)([O-])[O-]'
   WD_WashoutRainPara: [3.99e-7, 0.71]
   WD_WashoutSnowPara: [7.28e-6, 0.57]
 NITDbin2:
   << : *DSTbinproperties
   Density: 2500.0
+  Formula: NO3
   FullName: Nitrate on DSTbin2
+  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 62.01
   Radius: 2.53e-7
+  SMILES: '[N+](=O)([O-])[O-]'
   WD_WashoutRainPara: [4.07e-7, 0.71]
   WD_WashoutSnowPara: [1.34e-5, 0.56]
 NITDbin3:
   << : *DSTbinproperties
   Density: 2500.0
+  Formula: NO3
   FullName: Nitrate on DSTbin3
+  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 62.01
   Radius: 4.02e-7
+  SMILES: '[N+](=O)([O-])[O-]'
   WD_WashoutRainPara: [4.81e-7, 0.72]
   WD_WashoutSnowPara: [2.72e-5, 0.56]
 NITDbin4:
   << : *DSTbinproperties
   Density: 2500.0
+  Formula: NO3
   FullName: Nitrate on DSTbin4
+  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 62.01
   Radius: 8.18e-7
+  SMILES: '[N+](=O)([O-])[O-]'
   WD_WashoutRainPara: [8.43e-7, 0.73]
   WD_WashoutSnowPara: [6.03e-5, 0.55]
 NITDbin5:
   << : *DSTbinproperties
   Density: 2650.0
+  Formula: NO3
   FullName: Nitrate on DSTbin5
+  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 62.01
   Radius: 1.491e-6
+  SMILES: '[N+](=O)([O-])[O-]'
   WD_WashoutRainPara: [4.82e-5, 0.88]
   WD_WashoutSnowPara: [4.15e-4, 0.61]
 NITDbin6:
   << : *DSTbinproperties
   Density: 2650.0
+  Formula: NO3
   FullName: Nitrate on DSTbin6
+  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 62.01
   Radius: 2.417e-6
+  SMILES: '[N+](=O)([O-])[O-]'
   WD_WashoutRainPara: [2.17e-4, 0.87]
   WD_WashoutSnowPara: [1.27e-3, 0.67]
 NITDbin7:
   << : *DSTbinproperties
   Density: 2650.0
+  Formula: NO3
   FullName: Nitrate on DSTbin7
+  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 62.01
   Radius: 3.721e-6
+  SMILES: '[N+](=O)([O-])[O-]'
   WD_WashoutRainPara: [3.37e-4, 0.84]
   WD_WashoutSnowPara: [2.42e-3, 0.73]
 NITs:
   << : *SALCproperties
+  Formula: NO3
   FullName: Inorganic nitrates on surface of seasalt aerosol
+  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 62.01
+  SMILES: '[N+](=O)([O-])[O-]'
   WD_CoarseAer: true
 'NO':
   Background_VV: 4.0e-13
   Formula: 'NO'
   FullName: Nitrogen oxide
+  InChI: InChI=1S/NO/c1-2
+  InChIKey: MWUXSHHQAYIFBG-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 30.01
+  SMILES: '[N]=O'
 NO2:
   Background_VV: 4.0e-13
   DD_F0: 0.1
   DD_Hstar: 1.0e-2
   Formula: NO2
   FullName: Nitrogen dioxide
+  InChI: InChI=1S/NO2/c2-1-3
+  InChIKey: JCXJVPUVTGWSNB-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 46.01
+  SMILES: 'N(=O)[O]'
 NO3:
   Background_VV: 4.0e-15
   Formula: NO3
   FullName: Nitrate radical
+  InChI: InChI=1S/NO3/c2-1(3)4
+  InChIKey: YPJKMVATUPSWOH-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 62.01
+  SMILES: '[N+](=O)([O-])[O]'
 NPHEN:
   DD_F0: 1.0
   DD_Hstar: 2.3e+3
-  Formula: C6H5NO3
   FullName: Nitrophenols
   Henry_CR: 0.0
   Henry_K0: 2.3e+3
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 139.11
+  PseudoFormula: C6H5NO3
   WD_RetFactor: 2.0e-2
 NPRNO3:
   DD_F0: 0.1
@@ -3652,33 +5441,55 @@ NPRNO3:
   FullName: n-propyl nitrate
   Henry_CR: 5500.0
   Henry_K0: 1.1
+  InChI: InChI=1S/C3H7NO3/c1-2-3-7-4(5)6/h2-3H2,1H3
+  InChIKey: JNTOKFNBDFMTIV-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 105.11
+  SMILES: 'CCCO[N+](=O)[O-]'
 NRO2:
-  Formula: C10H7O2
   FullName: Peroxy radical from NAP oxidation
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 159.17
+  PseudoFormula: C10H7O2
 O:
   Formula: O(3P)
   FullName: Ground state atomic oxygen
+  InChI: InChI=1S/O
+  InChIKey: QVGXLLKOCUKJST-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 16.00
+  SMILES: '[O]'
 O1D:
   Background_VV: 1.0e-15
   Formula: O(1D)
   FullName: Excited atomic oxygen (1D)
+  InChI: InChI=1S/O
+  InChIKey: QVGXLLKOCUKJST-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 16.00
+  SMILES: '[O]'
 O2:
   Background_VV: 2.095e-1
   Formula: O2
   FullName: Molecular oxygen
+  InChI: InChI=1S/O2/c1-2
+  InChIKey: MYMOFIZGZYHOMD-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 32.0
+  SMILES: 'O=O'
 O3_PROP: &O3properties
   DD_F0: 1.0
   DD_Hstar: 1.0e-2
@@ -3696,61 +5507,131 @@ O3:
   FullName: Ozone
   Henry_CR: 2800.0
   Henry_K0: 0.0101325e0
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_DryAlt: true
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 O3afbl:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the African boundary layer
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 O3asbl:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the Asian boundary layer
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 O3atbl:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the Atlantic Ocean boundary layer
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 O3eubl:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the European boundary layer
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 O3init:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone from the initial condition
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 O3mt:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the middle troposphere
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 O3nabl:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the North America boundary layer
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 O3pcbl:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the Pacific Ocean boundary layer
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 O3row:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the rest of the world
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 O3Strat:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the stratosphere
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 O3usa:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced over the United States in PBL
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 O3ut:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the upper troposphere
+  InChI: InChI=1S/O3/c1-3-2
+  InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
+  SMILES: '[O-][O+]=O'
 OClO:
   Formula: OClO
   FullName: Chlorine dioxide
+  InChI: InChI=1S/ClO2/c2-1-3
+  InChIKey: OSVXSBDYLRYLIG-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 67.45
+  SMILES: 'O=Cl[O]'
 OCPI:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -3760,6 +5641,8 @@ OCPI:
   Is_Aerosol: true
   Is_DryDep: true
   Is_HygroGrowth: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 12.01
   WD_AerScavEff: 1.0
@@ -3775,6 +5658,8 @@ OCPO:
   FullName: Hydrophobic organic carbon aerosol
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 12.01
   WD_AerScavEff: 1.0
@@ -3785,30 +5670,49 @@ OCS:
   Background_VV: 9.0e-15
   Formula: COS
   FullName: Carbonyl sulfide
+  InChI: InChI=1S/COS/c2-1-3
+  InChIKey: JJWKPURADFRFRB-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 60.07
+  SMILES: 'C(=O)=S'
 OH:
   Background_VV: 4.0e-15
   Formula: OH
   FullName: Hydroxyl radical
+  InChI: InChI=1S/HO/h1H
+  InChIKey: TUJKJAMUKRIRHC-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 17.01
+  SMILES: '[OH]'
 OIO:
   Formula: OIO
   FullName: Iodine dioxide
+  InChI: InChI=1S/IO2/c2-1-3
+  InChIKey: WXDJHDMIIZKXSK-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   MW_g: 158.90
+  SMILES: 'O=I[O]'
 OLND:
   Formula: C10H16NO5
   FullName: Monoterpene-derived NO3-alkene adduct
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 230.27
 OLNN:
   Formula: C10H16NO5
   FullName: Monoterpene-derived NO3 adduct
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 230.27
 OPOA1:
   DD_DvzAerSnow: 0.03
@@ -3817,6 +5721,8 @@ OPOA1:
   FullName: Lumped aerosol product of SVOC oxidation
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 12.01
   WD_AerScavEff: 0.8
@@ -3830,6 +5736,8 @@ OPOA2:
   FullName: Lumped aerosol product of SVOC oxidation
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 12.01
   WD_AerScavEff: 0.8
@@ -3844,6 +5752,8 @@ OPOG1:
   Henry_K0: 1.0e+5
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 12.01
   WD_RetFactor: 2.0e-2
@@ -3855,6 +5765,8 @@ OPOG2:
   Henry_K0: 1.0e+5
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 12.01
   WD_RetFactor: 2.0e-2
@@ -3862,6 +5774,8 @@ OTHRO2:
   Formula: CH3CH2OO
   FullName: Other C2 RO2 not from C2H6 oxidation
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 61.07
 PAN:
   DD_F0: 1.0
@@ -3870,11 +5784,16 @@ PAN:
   FullName: Peroxyacetyl nitrate
   Henry_CR: 5700.0
   Henry_K0: 2.94
+  InChI: InChI=1S/C2H3NO5/c1-2(4)7-8-3(5)6/h1H3
+  InChIKey: VGQXTTSVLMQFHM-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 121.06
+  SMILES: 'CC(=O)OO[N+](=O)[O-]'
   WD_RetFactor: 2.0e-2
 PassiveTracer:
   Background_VV: 1.0e-7
@@ -3921,6 +5840,8 @@ PbF1:
   Density: 2500.0
   Formula: Pb
   FullName: Lead on dust. Reff = 0.7 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 210.0
   Radius: 7.3e-7
 PbF2:
@@ -3928,6 +5849,8 @@ PbF2:
   Density: 2650.0
   Formula: Pb
   FullName: Lead on dust, Reff = 1.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 210.0
   Radius: 1.4e-6
 PCO:
@@ -3952,6 +5875,8 @@ pFe:
   FullName: Anthropogenic iron
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: false
   Is_WetDep: true
   MW_g: 55.85
   WD_AerScavEff: 1.0
@@ -3975,10 +5900,15 @@ PHAN:
   FullName: Peroxyhydroxyacetic nitric anhydride
   Henry_CR: 5700.0
   Henry_K0: 2.94
+  InChI: InChI=1S/C2H3NO6/c4-1-2(5)8-9-3(6)7/h4H,1H2
+  InChIKey: KMDWHTZYVJXWAH-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 137.0483
+  SMILES: 'OCC(=O)OON(=O)=O'
   WD_RetFactor: 2.0e-2
 PHEN:
   DD_F0: 1.0
@@ -3987,10 +5917,15 @@ PHEN:
   FullName: Phenol
   Henry_CR: 2700.0
   Henry_K0: 2.8e+3
+  InChI: InChI=1S/C6H6O/c7-6-4-2-1-3-5-6/h1-5,7H
+  InChIKey: ISWSIDIOOBJBQZ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 94.11
+  SMILES: 'C1=CC=C(C=C1)O'
   WD_RetFactor: 2.0e-2
 PHg0:
   FullName: Gross production of Hg0
@@ -4046,6 +5981,8 @@ PIN:
   Henry_K0: 1.7e+4
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 215.28
   WD_RetFactor: 2.0e-2
@@ -4056,59 +5993,86 @@ PINAL:
   FullName: Pinonaldehyde
   Henry_CR: 6039.0
   Henry_K0: 1.0e+3
+  InChI: InChI=1S/C10H16O2/c1-7(12)9-6-8(4-5-11)10(9,2)3/h5,8-9H,4,6H2,1-3H3
+  InChIKey: GCHDWVBHKDJOKU-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 186.28
+  SMILES: 'O=CCC1CC(C(=O)C)C1(C)C'
   WD_RetFactor: 2.0e-2
 PINO3:
-  Formula: C10H17O3
-  FullName: Acylperoxy radical from APIN
+  Formula: C10H15O4
+  FullName: Pinonyl acylperoxy radical from pinonaldehyde
+  InChI: InChI=1S/C10H15O4/c1-6(11)8-4-7(10(8,2)3)5-9(12)14-13/h7-8H,4-5H2,1-3H3
+  InChIKey: DNPJXHDXXJLQBS-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 185.27
+  SMILES: '[O]OC(=O)CC1CC(C(=O)C)C1(C)C'
 PINO3H:
   DD_F0: 1.0
   DD_Hstar: 1.0e+5
-  Formula: C10H18O4
+  Formula: C10H16O4
   FullName: Pinonic peracid
   Henry_CR: 6039.0
   Henry_K0: 1.0e+5
+  InChI: InChI=1S/C10H16O4/c1-6(11)8-4-7(10(8,2)3)5-9(12)14-13/h7-8,13H,4-5H2,1-3H3
+  InChIKey: VFMYUIAYOIIENK-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 186.28
+  SMILES: 'OOC(=O)CC1CC(C(=O)C)C1(C)C'
   WD_RetFactor: 2.0e-2
 PINONIC:
   DD_F0: 1.0
   DD_Hstar: 3.14e+5
-  Formula: C10H18O3
+  Formula: C10H16O3
   FullName: Pinonic acid
   Henry_CR: 6039.0
   Henry_K0: 3.14e+5
+  InChI: InChI=1S/C10H16O3/c1-6(11)8-4-7(5-9(12)13)10(8,2)3/h7-8H,4-5H2,1-3H3,(H,12,13)
+  InChIKey: SIZDUQQDBXJXLQ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 186.28
+  SMILES: 'OC(=O)CC1CC(C(=O)C)C1(C)C'
   WD_RetFactor: 2.0e-2
 PINPAN:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
-  Formula: C10H17NO4
+  Formula: C10H15NO6
   FullName: PAN from pinonaldehyde
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
+  InChI: InChI=1S/C10H15NO6/c1-6(12)8-4-7(10(8,2)3)5-9(13)16-17-11(14)15/h7-8H,4-5H2,1-3H3
+  InChIKey: XGWGKMXMXMPDAK-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 215.28
+  SMILES: 'O=N(=O)OOC(=O)CC1CC(C(=O)C)C1(C)C'
   WD_RetFactor: 2.0e-2
 PIO2:
   Formula: C10H17O3
   FullName: Peroxy radical from MTPA
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 185.27
   FullName: Peroxy radical from MTPA
   Is_Gas: true
@@ -4117,13 +6081,17 @@ PIP:
   Formula: C10H18O3
   FullName: Peroxide from MTPA
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 186.28
 PO2:
-  Formula: HOCH2CH(OO)CH3
-  FullName: Peroxy radical from propene
+  FullName: Lumped peroxy radicals from PRPE
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 91.10
+  PseudoFormula: C3H7O3
 POA1:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
@@ -4133,6 +6101,8 @@ POA1:
   Is_Aerosol: true
   Is_DryDep: true
   Is_HygroGrowth: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 12.01
   WD_AerScavEff: 1.0
@@ -4147,6 +6117,8 @@ POA2:
   FullName: Lumped aerosol primary SVOCs
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 12.01
   WD_AerScavEff: 1.0
@@ -4161,6 +6133,8 @@ POG1:
   Henry_K0: 9.5
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 12.01
   WD_RetFactor: 2.0e-2
@@ -4172,6 +6146,8 @@ POG2:
   Henry_K0: 9.5
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 12.01
   WD_RetFactor: 2.0e-2
@@ -4183,10 +6159,15 @@ POPG_BaP:
   FullName: Benzo(a)pyrene (gas phase)
   Henry_CR: 5168.269231 # 43.0 / 8.32e-3
   Henry_K0: 1318.496208 # 1.0 / 3.10e-5 / 8.21e-2 / 298.0
+  InChI: InChI=1S/C20H12/c1-2-7-17-15(4-1)12-16-9-8-13-5-3-6-14-10-11-18(17)20(16)19(13)14/h1-12H
+  InChIKey: FMMWHPNWAFZXNH-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 252.32
+  SMILES: 'C1=CC=C2C3=C4C(=CC2=C1)C=CC5=C4C(=CC=C5)C=C3'
   WD_RetFactor: 0.0
 POPG_PHE:
   DD_F0: 0.0
@@ -4196,10 +6177,15 @@ POPG_PHE:
   FullName: Phenanthrene (gas phase)
   Henry_CR: 5649.038462 # 47.0/ 8.32e-3
   Henry_K0: 23.49044968 # 1.0 / 1.74e-3 / 8.21e-2 / 298.0
+  InChI: InChI=1S/C14H10/c1-3-7-13-11(5-1)9-10-12-6-2-4-8-14(12)13/h1-10H
+  InChIKey: YNPNZTXNASCQKK-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 178.24
+  SMILES: 'C1=CC=C2C(=C1)C=CC3=CC=CC=C32'
   WD_RetFactor: 0.0
 POPG_PYR:
   DD_F0: 0.0
@@ -4209,10 +6195,15 @@ POPG_PYR:
   FullName: Pyrene (gas phase)
   Henry_CR: 5168.269231 # 43.0 / 8.32e-3
   Henry_K0: 76.11430621 # 1.0 / 5.37e-4 / 8.21e-2 / 298.0
+  InChI: InChI=1S/C16H10/c1-3-11-7-9-13-5-2-6-14-10-8-12(4-1)15(11)16(13)14/h1-10H
+  InChIKey: BBEAQIROQSPTKN-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 202.26
+  SMILES: 'C1=CC2=C3C(=C1)C=CC4=CC=CC(=C43)C=C2'
   WD_RetFactor: 0.0
 POPPBCPI_BaP:
   DD_DvzAerSnow: 0.03
@@ -4222,6 +6213,8 @@ POPPBCPI_BaP:
   FullName: Benzo(a)pyrene particles on hydrophilic black carbon
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 252.32
   WD_AerScavEff: 1.0
@@ -4236,6 +6229,8 @@ POPPBCPI_PHE:
   FullName: Phenanthrene particles on hydrophilic black carbon
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 178.24
   WD_AerScavEff: 1.0
@@ -4250,6 +6245,8 @@ POPPBCPI_PYR:
   FullName: Pyrene particles on hydrophilic black carbon
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 202.26
   WD_AerScavEff: 1.0
@@ -4264,6 +6261,8 @@ POPPBCPO_BaP:
   FullName: Benzo(a)pyrene particles on hydrophobic black carbon
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 252.32
   WD_AerScavEff: 1.0
@@ -4278,6 +6277,8 @@ POPPBCPO_PHE:
   FullName: Phenanthrene particles on hydrophobic black carbon
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 178.24
   WD_AerScavEff: 1.0
@@ -4292,6 +6293,8 @@ POPPBCPO_PYR:
   FullName: Pyrene particles on hydrophobic black carbon
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 202.26
   WD_AerScavEff: 1.0
@@ -4306,6 +6309,8 @@ POPPOCPI_BaP:
   FullName: Benzo(a)pyrene particles on hydrophilic organic carbon
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 252.32
   WD_AerScavEff: 1.0
@@ -4320,6 +6325,8 @@ POPPOCPI_PHE:
   FullName: Phenanthrene particles on hydrophilic organic carbon
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 178.24
   WD_AerScavEff: 1.0
@@ -4334,6 +6341,8 @@ POPPOCPI_PYR:
   FullName: Pyrene particles on hydrophilic organic carbon
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 202.26
   WD_AerScavEff: 1.0
@@ -4348,6 +6357,8 @@ POPPOCPO_BaP:
   FullName: Benzo(a)pyrene particles on hydrophobic organic carbon
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 252.32
   WD_AerScavEff: 1.0
@@ -4361,6 +6372,8 @@ POPPOCPO_PHE:
   FullName: Phenanthrene particles on hydrophobic organic carbon
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 178.24
   WD_AerScavEff: 1.0
@@ -4374,6 +6387,8 @@ POPPOCPO_PYR:
   FullName: Pyrene particles on hydrophobic organic carbon
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 202.26
   WD_AerScavEff: 1.0
@@ -4387,34 +6402,40 @@ POx:
 PP:
   DD_F0: 1.0
   DD_Hstar: 2.94e+2
-  Formula: HOCH2CH(OOH)CH3
   FullName: Peroxide from PO2
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 92.11
+  PseudoFormula: C3H8O3
   WD_RetFactor: 2.0e-2
 PPN:
   DD_F0: 1.0
   DD_Hstar: 3.6
-  Formula: CH3CH2C(O)OONO2
   FullName: Lumped peroxypropionyl nitrate
   Henry_CR: 0.0
   Henry_K0: 2.94
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 135.08
+  PseudoFormula: C3H5NO5
   WD_RetFactor: 2.0e-2
 PRN1:
-  Formula: O2NOCH2CH(OO)CH3
-  FullName: Peroxy radical from propene + NO3
+  FullName: Lumped peroxy radicals from PRPE + NO3
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 136.09
+  PseudoFormula: C3H6NO5
 PROPNN:
   DD_F0: 1.0
   DD_Hstar: 5.0e+5
@@ -4422,33 +6443,42 @@ PROPNN:
   FullName: Propanone nitrate
   Henry_CR: 0.0
   Henry_K0: 1.0e+3
+  InChI: InChI=1S/C3H5NO4/c1-3(5)2-8-4(6)7/h2H2,1H3
+  InChIKey: ISWXYJQANHQYSR-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 119.08
+  SMILES: 'CC(=O)CON(=O)=O'
   WD_RetFactor: 2.0e-2
 PRPE:
-  Formula: C3H6
   FullName: Lumped >= C3 alkenes
   Henry_CR: 3400.0
   Henry_K0: 7.4e-3
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 42.09
+  PseudoFormula: C3H6
   WD_RetFactor: 2.0e-2
 PRPN:
   DD_F0: 1.0
   DD_Hstar: 2.94e+2
-  Formula: O2NOCH2CH(OOH)CH3
   FullName: Peroxide from PRN1
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 137.11
+  PseudoFormula: C3H7NO5
   WD_RetFactor: 2.0e-2
 PSO4:
   FullName: Dummy species to track production of SO4
@@ -4472,93 +6502,102 @@ PYAC:
   FullName: Pyruvic acid
   Henry_CR: 5100.0
   Henry_K0: 3.14e+5
+  InChI: InChI=1S/C3H4O3/c1-2(4)3(5)6/h1H3,(H,5,6)
+  InChIKey: LCTONWCANYUPML-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 88.07
+  SMILES: 'CC(=O)C(=O)O'
   WD_RetFactor: 2.0e-2
 R4N1:
-  Formula: C4H8NO5
   FullName: Peroxy radical from R4N2
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 150.13
-RNO3:
-  DD_F0: 1.0
-  DD_Hstar: 1.7e+4
-  Formula: RO2NO
-  FullName: Lumped alkyl nitrate
-  Henry_CR: 5800.0
-  Henry_K0: 1.0
-  Is_DryDep: true
-  Is_Gas: true
-  Is_WetDep: true
-  MW_g: 203.15
-  WD_RetFactor: 2.0e-2
+  PseudoFormula: C4H8NO5
 R4N2:
   DD_F0: 1.0
   DD_Hstar: 1.7e+4
-  Formula: RO2NO
   FullName: Lumped alkyl nitrate
   Henry_CR: 5800.0
   Henry_K0: 1.0
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 119.10
+  PseudoFormula: C4H9NO3
   WD_RetFactor: 2.0e-2
 R7N1:
-  Formula: C7H15NO5
   FullName: Peroxy radical from R7N2
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 161.2
+  PseudoFormula: C7H14NO5
 R7N2:
   DD_F0: 1.0
   DD_Hstar: 1.7e+4
-  Formula: RO2NO
-  FullName: C7 Lumped alkyl nitrate
+  FullName: Lumped alkyl nitrate from ALK6
   Henry_CR: 6700.0
   Henry_K0: 0.77
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 161.2
+  PseudoFormula: C7H15NO3
   WD_RetFactor: 2.0e-2
 R4O2:
-  Formula: C4H9O2
-  FullName: Peroxy radical from isoprene and MTPA alkyl generation
+  FullName: Peroxy radicals from >= C4 biogenic organics
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 89.13
+  PseudoFormula: C4H9O2
 R4P:
   DD_F0: 1.0
   DD_Hstar: 2.94e+2
-  Formula: CH3CH2CH2CH2OOH
   FullName: Peroxide from R4O2
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 90.14
+  PseudoFormula: C4H10O2
   WD_RetFactor: 2.0e-2
 R7O2:
-  Formula: C7H15O2
   FullName: Peroxy radical from ALK6
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 131.19
+  PseudoFormula: C7H15O2
 R7P:
   DD_F0: 1.0
   DD_Hstar: 2.94e+2
-  Formula: C7H16O2
   FullName: Peroxide from R7O2
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 132.20
+  PseudoFormula: C7H16O2
   WD_RetFactor: 2.0e-2
 RA3P:
   DD_F0: 1.0
@@ -4567,11 +6606,16 @@ RA3P:
   FullName: Peroxide from A3O2
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
+  InChI: InChI=1S/C3H8O2/c1-2-3-5-4/h4H,2-3H2,1H3
+  InChIKey: TURGQPDWYFJEDY-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 76.11
+  SMILES: 'CCCOO'
   WD_RetFactor: 2.0e-2
 RB3P:
   DD_F0: 1.0
@@ -4580,37 +6624,48 @@ RB3P:
   FullName: Peroxide from B3O2
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
+  InChI: InChI=1S/C3H8O2/c1-3(2)5-4/h3-4H,1-2H3
+  InChIKey: SGJUFIMCHSLMRJ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 76.11
+  SMILES: 'CC(C)OO'
   WD_RetFactor: 2.0e-2
 RCHO:
-  Formula: CH3CH2CHO
   FullName: Lumped aldehyde >= C3
   Henry_CR: 0.0
   Henry_K0: 1.0e+1
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   MW_g: 58.09
+  PseudoFormula: C3H6O
   WD_RetFactor: 2.0e-2
 RCO3:
-  Formula: CH3CH2C(O)OO
-  FullName: Peroxypropionyl radical
+  FullName: Lumped >=C3 acyl peroxy radical
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 89.08
+  PseudoFormula: C3H5O3
 RCOOH:
   DD_F0: 1.0
   DD_Hstar: 1.52e+3
-  Formula: C2H5C(O)OH
   FullName: '> C2 organic acids'
   Henry_CR: 6800.0
   Henry_K0: 1.52e+3
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   Is_Gas: true
   MW_g: 74.09
+  PseudoFormula: C3H6O2
   WD_RetFactor: 2.0e-2
 RIPA:
   DD_F0: 1.0
@@ -4619,11 +6674,16 @@ RIPA:
   FullName: 1,2-ISOPOOH
   Henry_CR: 0.0
   Henry_K0: 1.7e+6
+  InChI: InChI=1S/C5H10O3/c1-3-5(2,4-6)8-7/h3,6-7H,1,4H2,2H3
+  InChIKey: QTGGFXPTAQEODO-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 118.15
+  SMILES: 'OCC(C)(OO)C=C'
   WD_RetFactor: 2.0e-2
 RIPB:
   DD_F0: 1.0
@@ -4632,11 +6692,16 @@ RIPB:
   FullName: 4,3-ISOPOOH
   Henry_CR: 0.0
   Henry_K0: 1.7e+6
+  InChI: InChI=1S/C5H10O3/c1-4(2)5(3-6)8-7/h5-7H,1,3H2,2H3
+  InChIKey: HYHMYONEYJINON-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 118.15
+  SMILES: 'OCC(OO)C(=C)C'
   WD_RetFactor: 2.0e-2
 RIPC:
   DD_F0: 1.0
@@ -4645,11 +6710,16 @@ RIPC:
   FullName: d-1,4-ISOPOOH
   Henry_CR: 0.0
   Henry_K0: 1.7e+6
+  InChI: InChI=1S/C5H10O3/c1-5(4-6)2-3-8-7/h2,6-7H,3-4H2,1H3
+  InChIKey: PEJOQVDRQFVMLE-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 118.15
+  SMILES: 'OOCC=C(C)CO'
   WD_RetFactor: 2.0e-2
 RIPD:
   DD_F0: 1.0
@@ -4658,23 +6728,30 @@ RIPD:
   FullName: d-4,1-ISOPOOH
   Henry_CR: 0.0
   Henry_K0: 1.7e+6
+  InChI: InChI=1S/C5H10O3/c1-5(2-3-6)4-8-7/h2,6-7H,3-4H2,1H3
+  InChIKey: FCLDANRCFPUKED-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 118.15
+  SMILES: 'OOCC(=CCO)C'
   WD_RetFactor: 2.0e-2
 RNO3:
   DD_F0: 1.0
   DD_Hstar: 1.7e+4
-  Formula: RO2NO
   FullName: Lumped aromatic nitrate
   Henry_CR: 5800.0
   Henry_K0: 1.0
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 203.15
+  PseudoFormula: C7H9NO6
   WD_RetFactor: 2.0e-2
 Rn222:
   Formula: Rn222
@@ -4693,67 +6770,101 @@ Rn222:
 #  Src_Mode: decay_of_another_species
 #  Src_Species: Rn222
 ROH:
-  Formula: C3H7OH
   FullName: '> C2 alcohols'
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 60.11
+  PseudoFormula: C3H8O
 RP:
   DD_F0: 1.0
   DD_Hstar: 2.94e+2
-  Formula: CH3CH2C(O)OOH
-  FullName: Peroxide from RCO3
+  FullName: Lumped >=C3 peroxy acid from RCO3
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 90.09
+  PseudoFormula: C3H6O3
   WD_RetFactor: 2.0e-2
 S:
   Formula: S
   FullName: Atomic sulfur
+  InChI: InChI=1S/S
+  InChIKey: NINIDFKCEFEMDL-UHFFFAOYSA-N
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 32.06
+  SMILES: '[S]'
 SALA:
   << : *SALAproperties
   FullName: Fine (0.01-0.05 microns) sea salt aerosol
   Is_HygroGrowth: true
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 31.4
 SALAAL:
   << : *SALAproperties
   FullName: Accumulation mode sea salt alkalinity
   Is_HygroGrowth: false
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 31.4
 SALACL:
   << : *SALAproperties
+  Formula: Cl
   FullName: Chloride in Accumulation mode sea salt aerosol
+  InChI: InChI=1S/ClH/h1H/p-1
+  InChIKey: VEXZGXHMUGYJMC-UHFFFAOYSA-M
   Is_HygroGrowth: false
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 35.45
+  SMILES: '[Cl-]'
 SALC:
   << : *SALCproperties
   FullName: Coarse (0.5-8 microns) sea salt aerosol
   Is_HygroGrowth: true
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 31.4
   WD_CoarseAer: true
 SALCAL:
   << : *SALCproperties
   FullName: Coarse mode sea salt alkalinity
   Is_HygroGrowth: false
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 31.4
   WD_CoarseAer: true
 SALCCL:
   << : *SALCproperties
+  Formula: Cl
   FullName: Chloride in Coarse mode sea salt aerosol
+  InChI: InChI=1S/ClH/h1H/p-1
+  InChIKey: VEXZGXHMUGYJMC-UHFFFAOYSA-M
   Is_HygroGrowth: false
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 35.45
+  SMILES: '[Cl-]'
   WD_CoarseAer: true
 SF6:
   Background_VV: 1.0e-20
   Formula: SF6
   FullName: Sulfur hexafluoride
+  InChI: InChI=1S/F6S/c1-7(2,3,4,5)6
+  InChIKey: SFZCNBIFKDRMGX-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Tracer: true
   MW_g: 146.06
+  SMILES: 'FS(F)(F)(F)(F)F'
   Snk_Mode: none
   Src_Add: true
   Src_Mode: HEMCO
@@ -4761,12 +6872,16 @@ SiF1:
   << : *METALSproperties
   Density: 2500.0
   FullName: Silicon on dust, Reff = 0.7 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 28.09
   Radius: 7.3e-7
 SiF2:
   << : *METALSproperties
   Density: 2650.0
   FullName: Silicon on dust, Reff = 1.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 28.09
   Radius: 1.4e-6
 SO2:
@@ -4779,10 +6894,15 @@ SO2:
   FullName: Sulfur dioxide
   Henry_CR_Luo: 3100.0
   Henry_K0_Luo: 1.22
+  InChI: InChI=1S/O2S/c1-3-2
+  InChIKey: RAHZWNYVWXNFOC-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_WetDep: true
   MW_g: 64.04
+  SMILES: 'O=S=O'
   WD_AerScavEff: 1.0
   WD_Is_SO2: true
   WD_KcScaleFac: [1.0, 0.5, 1.0]
@@ -4794,8 +6914,13 @@ SO2:
 SO3mm:
   Formula: SO3--
   FullName: Sulfite
+  InChI: InChI=1S/H2O3S/c1-4(2)3/h(H2,1,2,3)/p-2
+  InChIKey: LSNNMFCWUKXFEE-UHFFFAOYSA-L
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 80.07
+  SMILES: '[O-]S(=O)[O-]'
 SO4:
   DD_DvzAerSnow: 0.03
   DD_DvzMinVal: [0.01, 0.01]
@@ -4804,13 +6929,18 @@ SO4:
   Density: 1700.0
   Formula: SO4
   FullName: Sulfate
+  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
   Is_Aerosol: true
   Is_DryAlt: true
   Is_DryDep: true
   Is_HygroGrowth: true
+  Is_lumpedSpc: false
+  Is_Organic: false
   Is_Photolysis: true
   Is_WetDep: true
   MW_g: 96.06
+  SMILES: '[O-]S(=O)(=O)[O-]'
   WD_AerScavEff: 1.0
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [1.0, 0.0, 1.0]
@@ -4818,57 +6948,99 @@ SO4:
 SO4Dbin1:
   << : *DSTbinproperties
   Density: 2500.0
+  Formula: SO4
   FullName: Sulfate on DSTbin1
+  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 96.06
   Radius: 1.51e-7
+  SMILES: '[O-]S(=O)(=O)[O-]'
   WD_WashoutRainPara: [3.99e-7, 0.71]
   WD_WashoutSnowPara: [7.28e-6, 0.57]
 SO4Dbin2:
   << : *DSTbinproperties
   Density: 2500.0
+  Formula: SO4
   FullName: Sulfate on DSTbin2
+  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 96.06
   Radius: 2.53e-7
+  SMILES: '[O-]S(=O)(=O)[O-]'
   WD_WashoutRainPara: [4.07e-7, 0.71]
   WD_WashoutSnowPara: [1.34e-5, 0.56]  
 SO4Dbin3:
   << : *DSTbinproperties
   Density: 2500.0
+  Formula: SO4
   FullName: Sulfate on DSTbin3
+  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 96.06
   Radius: 4.02e-7
+  SMILES: '[O-]S(=O)(=O)[O-]'
   WD_WashoutRainPara: [4.81e-7, 0.72]
   WD_WashoutSnowPara: [2.72e-5, 0.56]
 SO4Dbin4:
   << : *DSTbinproperties
   Density: 2500.0
+  Formula: SO4
   FullName: Sulfate on DSTbin4
+  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 96.06
   Radius: 8.18e-7
+  SMILES: '[O-]S(=O)(=O)[O-]'
   WD_WashoutRainPara: [8.43e-7, 0.73]
   WD_WashoutSnowPara: [6.03e-5, 0.55]
 SO4Dbin5:
   << : *DSTbinproperties
   Density: 2650.0
+  Formula: SO4
+  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   Radius: 1.491e-6
   FullName: Sulfate on DSTbin5
   MW_g: 96.06
+  SMILES: '[O-]S(=O)(=O)[O-]'
   WD_WashoutRainPara: [4.82e-5, 0.88]
   WD_WashoutSnowPara: [4.15e-4, 0.61]
 SO4Dbin6:
   << : *DSTbinproperties
   Density: 2650.0
+  Formula: SO4
   FullName: Sulfate on DSTbin6
+  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 96.06
   Radius: 2.417e-6
+  SMILES: '[O-]S(=O)(=O)[O-]'
   WD_WashoutRainPara: [2.17e-4, 0.87]
   WD_WashoutSnowPara: [1.27e-3, 0.67]
 SO4Dbin7:
   << : *DSTbinproperties
   Density: 2650.0
+  Formula: SO4
   FullName: Sulfate on DSTbin7
+  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 96.06
   Radius: 3.721e-6
+  SMILES: '[O-]S(=O)(=O)[O-]'
   WD_WashoutRainPara: [3.37e-4, 0.84]
   WD_WashoutSnowPara: [2.42e-3, 0.73]
 SO4H1:
@@ -4893,19 +7065,27 @@ SO4H4:
   MW_g: 96.06
 SO4s:
   << : *SALCproperties
+  Formula: SO4
   FullName: Sulfate on surface of seasalt aerosol
+  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
+  Is_lumpedSpc: false
+  Is_Organic: false
   MW_g: 96.06
+  SMILES: '[O-]S(=O)(=O)[O-]'
   WD_CoarseAer: true
 SOAGX:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
   DD_Hstar: 0.0
-  Formula: C2H2O2
-  FullName: Aerosol-phase glyoxal
+  FullName: Lumped aerosol-phase glyoxal and methylglyoxal SOA
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 58.04
+  PseudoFormula: C2H2O2
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
@@ -4914,12 +7094,14 @@ SOAIE:
   DD_DvzAerSnow: 0.03
   DD_F0: 0.0
   DD_Hstar: 0.0
-  Formula: C5H10O3
   FullName: Aerosol-phase IEPOX
   Is_Aerosol: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 118.15
+  PseudoFormula: C5H10O3
   WD_AerScavEff: 0.8
   WD_KcScaleFac: [1.0, 0.5, 1.0]
   WD_RainoutEff: [0.8, 0.0, 0.8]
@@ -4927,6 +7109,8 @@ SOAIE:
 SOAP:
   FullName: SOA Precursor - lumped species for simplified SOA parameterization
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 150.0
 SOAS:
   DD_DvzAerSnow: 0.03
@@ -4936,6 +7120,8 @@ SOAS:
   Is_Aerosol: true
   Is_DryAlt: true
   Is_DryDep: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 150.0
   WD_AerScavEff: 0.8
@@ -4974,13 +7160,20 @@ stOX:
 STYR:
   Formula: C8H8
   FullName: Styrene
+  InChI: InChI=1S/C8H8/c1-2-8-6-4-3-5-7-8/h2-7H,1H2
+  InChIKey: PPBRXRYQALVLMV-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 104.1491
+  SMILES: 'C=CC1=CC=CC=C1'
 TiF1:
   << : *METALSproperties
   Density: 2500.0
   Formula: Ti
   FullName: Titanium on dust, Reff = 0.7 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 47.87
   Radius: 7.3e-7
 TiF2:
@@ -4988,38 +7181,62 @@ TiF2:
   Density: 2650.0
   Formula: Ti
   FullName: Titanium on dust, Reff = 1.4 microns
+  Is_lumpedSpc: true
+  Is_Organic: false
   MW_g: 47.87
   Radius: 1.4e-6
 TLFUO2:
   Formula: C5H7O5
+  FullName: Lumped peroxy radicals from TLFUONE
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 147.1
 TLFUONE:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
   Formula: C5H6O2
-  FullName: Aromatic furanones
+  FullName: Lumped furanones
   Is_DryDep: true
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   Is_WetDep: true
   MW_g: 98.10
   Henry_CR: 7500.0
   Henry_K0: 2.0e+6
   WD_RetFactor: 2.0e-2
 TMB:
-  Formula: C8H10
+  Formula: C9H12
   FullName: Trimethylbenzenes
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - '1,2,3-trimethylbenzene'
+    - '1,2,4-trimethylbenzene'
+    - '1,3,5-trimethylbenzene'
+  MembersSMILES:
+    - 'Cc1cccc(C)c1C'
+    - 'Cc1ccc(C)c(C)c1'
+    - 'Cc1cc(C)cc(C)c1'
   MW_g: 106.167
 TOLU:
   Formula: C7H8
   FullName: Toluene
+  InChI: InChI=1S/C7H8/c1-7-5-3-2-4-6-7/h2-6H,1H3
+  InChIKey: YXFVVABEGXRONW-UHFFFAOYSA-N
   Is_Gas: true
+  Is_lumpedSpc: false
+  Is_Organic: true
   MW_g: 92.15
+  SMILES: 'CC1=CC=CC=C1'
 TRO2:
   Formula: C7H9O5
   FullName: Peroxy radical from TOLU oxidation
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 173.16
 TSOA_PROP: &TSOAproperties
   DD_DvzAerSnow: 0.03
@@ -5036,12 +7253,20 @@ TSOA_PROP: &TSOAproperties
   WD_RainoutEff_Luo: [0.4, 0.0, 0.8]
 TSOA0:
   << : *TSOAproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 TSOA1:
   << : *TSOAproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 TSOA2:
   << : *TSOAproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 TSOA3:
   << : *TSOAproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 TSOG_PROP: &TSOGproperties
   DD_F0: 0.0
   DD_Hstar: 1.0e+5
@@ -5055,19 +7280,39 @@ TSOG_PROP: &TSOGproperties
   WD_RetFactor: 2.0e-2
 TSOG0:
   << : *TSOGproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 TSOG1:
   << : *TSOGproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 TSOG2:
   << : *TSOGproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 TSOG3:
   << : *TSOGproperties
+  Is_lumpedSpc: true
+  Is_Organic: true
 XRO2:
   Formula: C8H11O5
-  FullName: Peroxy radical from TOLU oxidation
+  FullName: Peroxy radical from XYLE oxidation
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
   MW_g: 187.19
 XYLE:
   Formula: C8H10
   FullName: Xylene
   Is_Gas: true
+  Is_lumpedSpc: true
+  Is_Organic: true
+  Members:
+    - 'o-xylene'
+    - 'm-xylene'
+    - 'p-xylene'
+  MembersSMILES:
+    - 'Cc1ccccc1C'
+    - 'Cc1cccc(C)c1'
+    - 'Cc1ccc(C)cc1'
   MW_g: 106.18
