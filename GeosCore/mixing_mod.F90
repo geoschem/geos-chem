@@ -28,9 +28,6 @@ MODULE Mixing_Mod
 !
 ! !PRIVATE MEMBER FUNCTIONS:
 !
-  PRIVATE :: Add_Emis_To_Box
-  PRIVATE :: Check_For_Negative_Conc
-  PRIVATE :: Get_Emis_Top
   PRIVATE :: Init_Tend_Species_Ids
   PRIVATE :: Is_ChemGrid_Only
   PRIVATE :: Tend_Budget
@@ -222,9 +219,13 @@ CONTAINS
     USE Get_Ndep_Mod,         ONLY : Soil_DryDep
     USE HCO_Utilities_GC_Mod, ONLY : HCO_GC_GetDiagn
     USE HCO_Utilities_GC_Mod, ONLY : GetHcoValDep
+    USE HCO_Utilities_GC_Mod, ONLY : GetHcoValEmis
     USE HCO_Utilities_GC_Mod, ONLY : InquireHco
     USE HCO_Utilities_GC_Mod, ONLY : LoadHcoValDep
     USE HCO_Utilities_GC_Mod, ONLY : LoadHcoValEmis
+#ifdef MODEL_CLASSIC
+    USE HCO_Utilities_GC_Mod, ONLY : Tmp_MDL
+#endif
     USE Input_Opt_Mod,        ONLY : OptInput
     USE PhysConstants,        ONLY : AVO
     USE Species_Mod,          ONLY : Species
@@ -248,6 +249,11 @@ CONTAINS
     TYPE(DgnState),   INTENT(INOUT)           :: State_Diag   ! Diags State
     INTEGER,          INTENT(INOUT)           :: RC           ! Success/Failure
 !
+! !REMARKS:
+!  We have left some code inlined (rather than separating into helper
+!  routines) for the sake of computational efficiency.  Tests show that
+!  abstracting code into helper routines can cause GCHP performance to worsen.
+!
 ! !REVISION HISTORY:
 !  04 Mar 2015 - C. Keller   - Initial version
 !  See https://github.com/geoschem/geos-chem for complete history
@@ -260,7 +266,7 @@ CONTAINS
     ! Scalars
     LOGICAL                :: chem_grid_only, found
     LOGICAL                :: error,          has_dep_flux
-    LOGICAL                :: has_emis_flux,  is_negative
+    LOGICAL                :: has_emis_flux
     INTEGER                :: dryd_top,       emis_top
     INTEGER                :: I,              id_drydep
     INTEGER                :: J,              L
@@ -268,10 +274,11 @@ CONTAINS
     INTEGER                :: pbl_top,        previous_units
     INTEGER                :: S
     REAL(fp)               :: air_sea_freq,   denom
-    REAL(fp)               :: flux,           frac
-    REAL(fp)               :: freq,           lnox_kgm2
-    REAL(fp)               :: lnox_kgm2s,     mw_kg
-    REAL(fp)               :: RkT,            time_step
+    REAL(fp)               :: emis,           flux
+    REAL(fp)               :: frac,           freq
+    REAL(fp)               :: lnox_kgm2,      lnox_kgm2s
+    REAL(fp)               :: mw_kg,          RkT
+    REAL(fp)               :: time_step
 
     ! Pointers and objects
     REAL(f4),      POINTER :: lnox_kgm2s_o3  (:,:)
@@ -481,11 +488,11 @@ CONTAINS
        !=====================================================================
        !$OMP PARALLEL DO                                                     &
        !$OMP DEFAULT( SHARED                                                )&
-       !$OMP PRIVATE( I,            J,          pbl_top, dryd_top           )&
-       !$OMP PRIVATE( emis_top,     L,          freq,    found              )&
-       !$OMP PRIVATE( air_sea_freq, lnox_kgm2s, RkT,     frac               )&
-       !$OMP PRIVATE( flux,         lnox_kgm2,  denom,   S                  )&
-       !$OMP PRIVATE( is_negative                                           )&
+       !$OMP PRIVATE( I,            J,          pbl_top,    dryd_top        )&
+       !$OMP PRIVATE( emis_top,     L,          freq,       found           )&
+       !$OMP PRIVATE( air_sea_freq, lnox_kgm2s, RkT,        frac            )&
+       !$OMP PRIVATE( emis,         flux,       lnox_kgm2,  denom           )&
+       !$OMP PRIVATE( S                                                     )&
        !$OMP COLLAPSE( 2                                                    )&
        !$OMP SCHEDULE( STATIC                                               )&
        !$OMP REDUCTION( .OR. : error                                        )
@@ -510,14 +517,12 @@ CONTAINS
              dryd_top = 1
           ENDIF
 
-          ! Find the top level for emissions
-          CALL Get_Emis_Top(                                                 &
-               I              = I,                                           &
-               J              = J,                                           &
-               chem_grid_only = chem_grid_only,                              &
-               State_Grid     = State_Grid,                                  &
-               State_Met      = State_Met,                                   &
-               emis_top       = emis_top                                    )
+          ! Top level for emissions
+          IF ( chem_grid_only ) THEN
+             emis_top = MIN( State_Grid%NZ, State_Met%ChemGridLev(I,J) )
+          ELSE
+             emis_top = State_Grid%NZ
+          ENDIF
 
           ! Loop up to the top level for drydep or emissions
           ! (whichever is higher)
@@ -619,7 +624,6 @@ CONTAINS
                          State_Diag%DryDepMix(I,J,S) = flux
                       ENDIF
                    ENDIF
-
                 ENDIF ! apply drydep
              ENDIF    ! L <= PBLTOP
 
@@ -627,33 +631,74 @@ CONTAINS
              ! Apply emissions from HEMCO [kg/m2/s], converted to [kg/m2]
              !---------------------------------------------------------------
              IF ( has_emis_flux .AND. ( L <= emis_top ) ) THEN
-                CALL Add_Emis_To_Box(                                        &
-                     I           = I,                                        &
-                     J           = J,                                        &
-                     L           = L,                                        &
-                     N           = N,                                        &
-                     time_step   = time_step,                                &
-                     Input_Opt   = Input_Opt,                                &
-                     State_Grid  = State_Grid,                               &
-                     State_Chm   = State_Chm                                )
+
+                !------------------------------------------------------------
+                ! Get HEMCO emissions [kg/m2/s] (inlined code)
+                !------------------------------------------------------------
+#ifdef MODEL_CLASSIC
+                IF ( Input_Opt%LIMGRID ) THEN
+                   found = .TRUE.
+                   emis  = Tmp_MDL(I,J,L)
+                ELSE
+#endif
+                   CALL GetHcoValEmis(                                        &
+                        Input_Opt  = Input_Opt,                               &
+                        State_Grid = State_Grid,                              &
+                        trcId      = N,                                       &
+                        I          = I,                                       &
+                        J          = J,                                       &
+                        L          = L,                                       &
+                        found      = found,                                   &
+                        emis       = emis,                                    &
+                        skipCheck  = .TRUE.                                  )
+#ifdef MODEL_CLASSIC
+                ENDIF
+#endif
+                !------------------------------------------------------------
+                ! Add flux [kg/m2] = [kg/m2/s] x [s] to the species array.
+                ! Negative fluxes are allowed. (inlined code)
+                !------------------------------------------------------------
+                IF ( found ) THEN
+                   flux = emis * time_step
+#ifdef ADJOINT
+                   ! Debug printout (adjoint only)
+                   IF ( I == Input_Opt%IFD .and. J == Input_Opt%JFD   .and.  &
+                        L == Input_Opt%LFD .and. N == Input_Opt%NFD ) THEN
+                      WRITE( 6, * ) ' GetHcoVal(IFD,JFD) = ', emis,  &
+                                    ' FLUX = ', flux
+                      IF ( Input_Opt%Is_Adjoint ) THEN
+                         WRITE( 6, * ) ' SpeciesAdj(FD) = ', &
+                            State_Chm%SpeciesAdj(I,J,L,N)
+                      ENDIF
+                   ENDIF
+#endif
+                   State_Chm%Species(N)%Conc(I,J,L) =                        &
+                   State_Chm%Species(N)%Conc(I,J,L) + flux
+                ENDIF
              ENDIF
 
              !---------------------------------------------------------------
-             ! Exit this loop if negatives are found.  We will trap the
-             ! error outside of the parallel loop in a thread-safe manner.
+             ! Check for negative concentrations (inlined code)
              !---------------------------------------------------------------
-             CALL Check_For_Negative_Conc(                                   &
-                  I           = I,                                           &
-                  J           = J,                                           &
-                  L           = L,                                           &
-                  N           = N,                                           &
-                  State_Chm   = State_Chm,                                   &
-                  is_negative = is_negative                                 )
-             IF ( is_negative ) THEN
-                error      = .TRUE.
-                EXIT
+             IF ( State_Chm%Species(N)%Conc(I,J,L) < 0.0_fp ) THEN
+#ifdef TOMAS
+                !$OMP CRITICAL
+                PRINT*, 'Found negative ', &
+                     N, State_Chm%Species(N)%Conc(I,J,L)
+                !$OMP END CRITICAL
+                State_Chm%Species(N)%Conc(I,J,L) = 1e-26_fp
+#else
+                IF ( N /= id_CO2 ) THEN
+                   !$OMP CRITICAL
+                   PRINT*, 'WARNING: Negative concentration for species ',   &
+                        TRIM( State_Chm%SpcData(N)%Info%Name ),              &
+                        ' at (I,J,L) = ', I, J, L
+                   !$OMP END CRITICAL
+                   error = .TRUE.
+                   EXIT
+                ENDIF
+#endif
              ENDIF
-
           ENDDO !L
        ENDDO    !J
        ENDDO    !I
@@ -764,7 +809,11 @@ CONTAINS
 !
     USE ErrCode_Mod
     USE HCO_Utilities_GC_Mod, ONLY : InquireHco
+    USE HCO_Utilities_GC_Mod, ONLY : GetHcoValEmis
     USE HCO_Utilities_GC_Mod, ONLY : LoadHcoValEmis
+#ifdef MODEL_CLASSIC
+    USE HCO_Utilities_GC_Mod, ONLY : Tmp_MDL
+#endif
     USE Input_Opt_Mod,        ONLY : OptInput
     USE State_Chm_Mod,        ONLY : ChmState
     USE State_Diag_Mod,       ONLY : DgnState
@@ -789,8 +838,12 @@ CONTAINS
     INTEGER,        INTENT(OUT)   :: RC          ! Success or failure?
 !
 ! !REMARKS:
-!  Emissions above the surface are counted in the BudgetEmisDryDep*
-!  diagnostics, just as DO_TEND does for full PBL mixing.
+!  (1) We have left some code inlined (rather than separating into helper
+!      routines) for the sake of computational efficiency.  Tests show that
+!      abstracting code into helper routines can actually cause GCHP
+!      performance to worsen.
+!  (2) Emissions above the surface are counted in the BudgetEmisDryDep*
+!      diagnostics, just as DO_TEND does for full PBL mixing.
 !
 ! !REVISION HISTORY:
 !  16 Oct 2026 - R. Yantosca - Initial version
@@ -803,11 +856,12 @@ CONTAINS
 !
     ! Scalars
     LOGICAL            :: chem_grid_only, error
-    LOGICAL            :: has_emis_flux,  is_negative
+    LOGICAL            :: found,          has_emis_flux
     INTEGER            :: emis_top,       I
     INTEGER            :: J,              L
     INTEGER            :: N,              NA
     INTEGER            :: previous_units
+    REAL(fp)           :: emis,           flux
     REAL(fp)           :: time_step
 
     ! Strings
@@ -899,50 +953,95 @@ CONTAINS
        !---------------------------------------------------------------------
        !$OMP PARALLEL DO                                                     &
        !$OMP DEFAULT( SHARED                                                )&
-       !$OMP PRIVATE( I, J, L, emis_top, is_negative                        )&
+       !$OMP PRIVATE( I, J, L, emis_top, found, emis, flux                  )&
        !$OMP COLLAPSE( 2                                                    )&
        !$OMP SCHEDULE( STATIC                                               )&
        !$OMP REDUCTION( .OR. : error                                        )
        DO J = 1, State_Grid%NY
        DO I = 1, State_Grid%NX
 
-          ! Continue to the end of this loop if an error is encountered
-          ! on any thread.  Then we'll trap the error outside of the
-          ! parallel loop, as this is thread-safe.
+          ! Skip the rest of the loop if any thread found an error
           IF ( error ) CYCLE
 
-          ! Find the top level for emissions
-          CALL Get_Emis_Top(                                                 &
-               I              = I,                                           &
-               J              = J,                                           &
-               chem_grid_only = chem_grid_only,                              &
-               State_Grid     = State_Grid,                                  &
-               State_Met      = State_Met,                                   &
-               emis_top       = emis_top                                    )
+          !------------------------------------------------------------------
+          ! Top level for emissions
+          !------------------------------------------------------------------
+          IF ( chem_grid_only ) THEN
+             emis_top = MIN( State_Grid%NZ, State_Met%ChemGridLev(I,J) )
+          ELSE
+             emis_top = State_Grid%NZ
+          ENDIF
 
-          ! Add emissions in the column to the species array
+          !------------------------------------------------------------------
+          ! Add emissions in levels 2 and higher to the species array
+          !------------------------------------------------------------------
           DO L = 2, emis_top
-             CALL Add_Emis_To_Box(                                           &
-                  I           = I,                                           &
-                  J           = J,                                           &
-                  L           = L,                                           &
-                  N           = N,                                           &
-                  time_step   = time_step,                                   &
-                  Input_Opt   = Input_Opt,                                   &
-                  State_Grid  = State_Grid,                                  &
-                  State_Chm   = State_Chm                                   )
 
-             ! Check for negative concentrations
-             CALL Check_For_Negative_Conc(                                   &
-                  I           = I,                                           &
-                  J           = J,                                           &
-                  L           = L,                                           &
-                  N           = N,                                           &
-                  State_Chm   = State_Chm,                                   &
-                  is_negative = is_negative                                 )
-             IF ( is_negative ) THEN
-                error = .TRUE.
-                EXIT
+             !---------------------------------------------------------------
+             ! Get HEMCO emissions (inlined code)
+             !---------------------------------------------------------------
+#ifdef MODEL_CLASSIC
+             IF ( Input_Opt%LIMGRID ) THEN
+                found = .TRUE.
+                emis  = Tmp_MDL(I,J,L)
+             ELSE
+#endif
+                CALL GetHcoValEmis(                                          &
+                     Input_Opt  = Input_Opt,                                 &
+                     State_Grid = State_Grid,                                &
+                     trcId      = N,                                         &
+                     I          = I,                                         &
+                     J          = J,                                         &
+                     L          = L,                                         &
+                     found      = found,                                     &
+                     emis       = emis,                                      &
+                     skipCheck  = .TRUE.                                    )
+#ifdef MODEL_CLASSIC
+             ENDIF
+#endif
+
+             !---------------------------------------------------------------
+             ! Add flux [kg/m2] = [kg/m2/s] x [s] to the species array.
+             ! Negative fluxes are allowed.  (inlined code)
+             !---------------------------------------------------------------
+             IF ( found ) THEN
+                flux = emis * time_step
+#ifdef ADJOINT
+                ! Debug printout (adjoint only)
+                IF ( I == Input_Opt%IFD .and. J == Input_Opt%JFD   .and.     &
+                     L == Input_Opt%LFD .and. N == Input_Opt%NFD ) THEN
+                   WRITE( 6, * ) ' GetHcoVal(IFD,JFD) = ', emis,             &
+                                 ' FLUX = ', flux
+                   IF ( Input_Opt%Is_Adjoint ) THEN
+                      WRITE( 6, * ) ' SpeciesAdj(FD) = ',                    &
+                           State_Chm%SpeciesAdj(I,J,L,N)
+                   ENDIF
+                ENDIF
+#endif
+                State_Chm%Species(N)%Conc(I,J,L) =                           &
+                State_Chm%Species(N)%Conc(I,J,L) + flux
+             ENDIF
+
+             !---------------------------------------------------------------
+             ! Check for negative concentrations (inlined code)
+             !---------------------------------------------------------------
+             IF ( State_Chm%Species(N)%Conc(I,J,L) < 0.0_fp ) THEN
+#ifdef TOMAS
+                !$OMP CRITICAL
+                PRINT*, 'Found negative ', N, State_Chm%Species(N)%Conc(I,J,L)
+                !$OMP END CRITICAL
+                State_Chm%Species(N)%Conc(I,J,L) = 1e-26_fp
+#else
+                IF ( N /= id_CO2 ) THEN
+                   !$OMP CRITICAL
+                   PRINT*, 'WARNING: Negative concentration for species ',   &
+                        TRIM( State_Chm%SpcData(N)%Info%Name ),              &
+                        ' at (I,J,L) = ', I, J, L
+                   !$OMP END CRITICAL
+                   error = .TRUE.
+                   EXIT
+                ENDIF
+#endif
              ENDIF
 
           ENDDO
@@ -1005,193 +1104,6 @@ CONTAINS
 !------------------------------------------------------------------------------
 !BOP
 !
-! !IROUTINE: add_emis_to_box
-!
-! !DESCRIPTION: Adds the HEMCO emission flux of species N at grid box
-!  (I,J,L), multiplied by the time step, to the species array.  Species
-!  must be in [kg/m2].  Safe to call from within a parallel loop.
-!\\
-!\\
-! !INTERFACE:
-!
-  SUBROUTINE Add_Emis_To_Box( Input_Opt, State_Grid, State_Chm,              &
-                              N,         I,          J,                      &
-                              L,         time_step                          )
-!
-! !USES:
-!
-    USE HCO_Utilities_GC_Mod, ONLY : GetHcoValEmis
-#ifdef MODEL_CLASSIC
-    USE HCO_Utilities_GC_Mod, ONLY : Tmp_MDL
-#endif
-    USE Input_Opt_Mod,        ONLY : OptInput
-    USE State_Chm_Mod,        ONLY : ChmState
-    USE State_Grid_Mod,       ONLY : GrdState
-!
-! !INPUT PARAMETERS:
-!
-    TYPE(OptInput), INTENT(IN)    :: Input_Opt   ! Input options
-    TYPE(GrdState), INTENT(IN)    :: State_Grid  ! Grid state
-    INTEGER,        INTENT(IN)    :: N           ! Species index
-    INTEGER,        INTENT(IN)    :: I, J, L     ! Grid box indices
-    REAL(fp),       INTENT(IN)    :: time_step   ! Time step [s]
-!
-! !INPUT/OUTPUT PARAMETERS:
-!
-    TYPE(ChmState), INTENT(INOUT) :: State_Chm   ! Chemistry state
-!
-! !REVISION HISTORY:
-!  16 Oct 2026 - R. Yantosca - Initial version, from DO_TEND
-!  See https://github.com/geoschem/geos-chem for complete history
-!EOP
-!------------------------------------------------------------------------------
-!BOC
-!
-! !LOCAL VARIABLES:
-!
-    ! Scalars
-    LOGICAL  :: found
-    REAL(fp) :: emis, flux
-
-    !========================================================================
-    ! Add_Emis_To_Box begins here!
-    !========================================================================
-
-    ! Initialize
-    emis = 0.0_fp
-    flux = 0.0_fp
-
-    ! Get HEMCO emissions [kg/m2/s].  For the intermediate grid, read the
-    ! regrid buffer directly; this assumes adjacent calls are for the same
-    ! species (hplin, 10/10/20).
-#ifdef MODEL_CLASSIC
-    IF ( Input_Opt%LIMGRID ) THEN
-       found = .TRUE.
-       emis  = Tmp_MDL(I,J,L)
-    ELSE
-#endif
-       CALL GetHcoValEmis(                                                   &
-            I          = I,                                                  &
-            J          = J,                                                  &
-            L          = L,                                                  &
-            TrcId      = N,                                                  &
-            Input_Opt  = Input_Opt,                                          &
-            State_Grid = State_Grid,                                         &
-            SkipCheck  =.TRUE.,                                              &
-            found      = found,                                              &
-            emis       = emis                                               )
-#ifdef MODEL_CLASSIC
-    ENDIF
-#endif
-
-    ! Negative fluxes are allowed (ckeller, 4/12/17)
-    IF ( .not. found ) RETURN
-
-    ! Flux: [kg/m2] = [kg/m2/s] x [s]
-    flux = emis * time_step
-
-#ifdef ADJOINT
-    ! Debug printout (adjoint only)
-    IF ( I == Input_Opt%IFD .and. J == Input_Opt%JFD .and.                   &
-         L == Input_Opt%LFD .and. N == Input_Opt%NFD ) THEN
-       WRITE( *, * ) ' GetHcoVal(IFD,JFD) = ', emis, ' FLUX = ', flux
-       IF ( Input_Opt%Is_Adjoint ) THEN
-          WRITE( *, * ) ' SpeciesAdj(FD) = ', State_Chm%SpeciesAdj(I,J,L,N)
-       ENDIF
-    ENDIF
-#endif
-
-    ! Add to species concentration array
-    State_Chm%Species(N)%Conc(I,J,L) = State_Chm%Species(N)%Conc(I,J,L) + flux
-
-  END SUBROUTINE Add_Emis_To_Box
-!EOC
-!------------------------------------------------------------------------------
-!                  GEOS-Chem Global Chemical Transport Model                  !
-!------------------------------------------------------------------------------
-!BOP
-!
-! !IROUTINE: check_for_negative_conc
-!
-! !DESCRIPTION: Flags (or, for TOMAS, resets) a negative concentration of
-!  species N at grid box (I,J,L).  CO2 is exempt.  Safe to call from
-!  within a parallel loop.
-!\\
-!\\
-! !INTERFACE:
-!
-  SUBROUTINE Check_For_Negative_Conc( State_Chm, I, J, L, N, is_negative )
-!
-! !USES:
-!
-    USE State_Chm_Mod, ONLY : ChmState
-!
-! !INPUT PARAMETERS:
-!
-    INTEGER,        INTENT(IN)    :: I, J, L     ! Grid box indices
-    INTEGER,        INTENT(IN)    :: N           ! Species index
-!
-! !INPUT/OUTPUT PARAMETERS:
-!
-    TYPE(ChmState), INTENT(INOUT) :: State_Chm   ! Chemistry state
-!
-! !OUTPUT PARAMETERS:
-!
-    LOGICAL,        INTENT(OUT)   :: is_negative ! Was a negative value found?
-!
-! !REMARKS:
-!  Thread-safe: writes only Conc(I,J,L) and the private flag is_negative.
-!  The caller sets RC and the error message after the parallel loop.
-!
-! !REVISION HISTORY:
-!  16 Oct 2026 - R. Yantosca - Initial version, from DO_TEND
-!  See https://github.com/geoschem/geos-chem for complete history
-!EOP
-!------------------------------------------------------------------------------
-!BOC
-    !========================================================================
-    ! Check_For_Negative_Conc begins here!
-    !========================================================================
-
-    ! Initialize
-    is_negative = .FALSE.
-
-    ! Return if the species concentration is not negative
-    IF ( .not. ( State_Chm%Species(N)%Conc(I,J,L) < 0.0_fp ) ) RETURN
-
-#ifdef TOMAS
-
-    ! For TOMAS simulations only, reset negatives to a
-    ! small positive value while we look for the root cause.
-    !  -- Betty Croft, Bob Yantosca (21 Jan 2022)
-    !$OMP CRITICAL
-    PRINT*, 'Found negative ', N, State_Chm%Species(N)%Conc(I,J,L)
-    !$OMP END CRITICAL
-    State_Chm%Species(N)%Conc(I,J,L) = 1e-26_fp
-
-#else
-
-    ! CO2 may be negative (e.g. from the balanced biosphere),
-    ! so don't throw an error in this case.
-    IF ( N == id_CO2 ) RETURN
-
-    ! Otherwise print a warning and set is_negative=T so that
-    ! we can trap the error outside of any parallel loops
-    !$OMP CRITICAL
-    PRINT*, 'WARNING: Negative concentration for species ',                  &
-         TRIM( State_Chm%SpcData(N)%Info%Name ), ' at (I,J,L) = ', I, J, L
-    !$OMP END CRITICAL
-    is_negative = .TRUE.
-
-#endif
-
-  END SUBROUTINE Check_For_Negative_Conc
-!EOC
-!------------------------------------------------------------------------------
-!                  GEOS-Chem Global Chemical Transport Model                  !
-!------------------------------------------------------------------------------
-!BOP
-!
 ! !IROUTINE: is_chemgrid_only
 !
 ! !DESCRIPTION: Returns .TRUE. if emissions of species N must be confined
@@ -1242,59 +1154,6 @@ CONTAINS
     ENDIF
 
   END FUNCTION Is_ChemGrid_Only
-!EOC
-!------------------------------------------------------------------------------
-!                  GEOS-Chem Global Chemical Transport Model                  !
-!------------------------------------------------------------------------------
-!BOP
-!
-! !IROUTINE: get_emis_top
-!
-! !DESCRIPTION: Returns the top level for emissions in column (I,J): the
-!  chemistry grid top if chemGridOnly is .TRUE., otherwise the model top.
-!\\
-!\\
-! !INTERFACE:
-!
-  SUBROUTINE Get_Emis_Top( State_Grid, State_Met, chem_grid_only,            &
-                           I,          J,         emis_top                  )
-!
-! !USES:
-!
-    USE State_Grid_Mod, ONLY : GrdState
-    USE State_Met_Mod,  ONLY : MetState
-!
-! !INPUT PARAMETERS:
-!
-    TYPE(GrdState), INTENT(IN)  :: State_Grid       ! Grid state
-    TYPE(MetState), INTENT(IN)  :: State_Met        ! Met state
-    LOGICAL,        INTENT(IN)  :: chem_grid_only   ! Restrict to chem grid?
-    INTEGER,        INTENT(IN)  :: I, J             ! Lon and lat indices
-!
-! !OUTPUT PARAMETERS
-!
-    INTEGER,        INTENT(OUT) :: emis_top         ! Top emission level
-!
-! !REVISION HISTORY:
-!  16 Oct 2026 - R. Yantosca - Initial version, from DO_TEND
-!  See https://github.com/geoschem/geos-chem for complete history
-!EOP
-!------------------------------------------------------------------------------
-!BOC
-    !========================================================================
-    ! Get_Emis_Top begins here!
-    !========================================================================
-
-    ! Emit to the top of the chemistry grid
-    IF ( chem_grid_only ) THEN
-       emis_top = MIN( State_Grid%NZ, State_Met%ChemGridLev(I,J) )
-       RETURN
-    ENDIF
-
-    ! Otherwise emit to the top of the atmosphere
-    emis_top = State_Grid%NZ
-
-  END SUBROUTINE Get_Emis_Top
 !EOC
 !------------------------------------------------------------------------------
 !                  GEOS-Chem Global Chemical Transport Model                  !
