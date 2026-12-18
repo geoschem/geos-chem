@@ -197,6 +197,7 @@ CONTAINS
     REAL(fp)                 :: TNA,  TCL,  TNH3, TNH4
     REAL(fp)                 :: TNIT, TNO3, TSO4, VOL
     REAL(fp)                 :: HNO3_UGM3
+    REAL(fp)                 :: MW_NITs, MW_SO4s  ! Molecular weights [g/mol]
     REAL(f8)                 :: AERLIQ(NIONSA+NGASAQA+2)
     REAL(f8)                 :: GAS(NGASAQA)
     REAL(f8)                 :: OTHER(NOTHERA)
@@ -472,6 +473,10 @@ CONTAINS
     ! Point to chemical species array [kg]
     Spc => State_Chm%Species
 
+    ! Molecular weights from the species database [g/mol]
+    MW_NITs = State_Chm%SpcData(id_NITs)%Info%MW_g
+    MW_SO4s = State_Chm%SpcData(id_SO4s)%Info%MW_g
+
     !========================================================================
     ! Loop over grid boxes and call HETP (see comments in the
     ! HETP routine hetp_mod.F90 which describes the input/output args)
@@ -631,7 +636,7 @@ CONTAINS
 
              ! Total SO4 [mole/m3], also consider SO4s in SALC
              TSO4 = Spc(id_SO4s)%Conc(I,J,L) *                               &
-                    1.e+3_fp * AlkR / (31.4_fp * VOL) +                      &
+                    1.e+3_fp * AlkR / (MW_SO4s * VOL) +                      &
                     Spc(id_SALC)%Conc(I,J,L) * 0.08_fp *                     &
                     1.e+3_fp * AlkR / (96.0_fp * VOL)
 
@@ -728,7 +733,7 @@ CONTAINS
              IF (N == 1) THEN
                 ANO3 = Spc(id_NIT)%Conc(I,J,L) * 1.e+3_fp / (62.0_fp * VOL)
              ELSE
-                ANO3 = Spc(id_NITs)%Conc(I,J,L) * 1.e+3_fp * AlkR / (31.4_fp * VOL)
+                ANO3 = Spc(id_NITs)%Conc(I,J,L) * 1.e+3_fp * AlkR / (MW_NITs * VOL)
              ENDIF
 
              ! Total NO3 [mole/m3]
@@ -816,7 +821,7 @@ CONTAINS
              IF (N == 1) THEN
                 ANO3 = Spc(id_NIT)%Conc(I,J,L)  * 1.e+3_fp  / (62.0_fp * VOL)
              ELSE
-                ANO3 = Spc(id_NITs)%Conc(I,J,L) * 1.e+3_fp * AlkR / (31.4_fp * VOL)
+                ANO3 = Spc(id_NITs)%Conc(I,J,L) * 1.e+3_fp * AlkR / (MW_NITs * VOL)
              ENDIF
 
           ELSE
@@ -888,9 +893,9 @@ CONTAINS
              ACL  = MAX( 35.45e-3_fp * VOL * ACL,  CONMIN )
              TNH3 = MAX( 17.e-3_fp   * VOL * TNH3, CONMIN )
           ELSE
-             TSO4 = MAX( 31.4e-3_fp  * VOL * TSO4, CONMIN )
+             TSO4 = MAX( MW_SO4s * 1.e-3_fp * VOL * TSO4, CONMIN )
             !TNH4 = MAX( 31.4e-3_fp  * VOL * TNH4, CONMIN )
-             TNIT = MAX( 31.4e-3_fp  * VOL * ANO3, CONMIN )
+             TNIT = MAX( MW_NITs * 1.e-3_fp * VOL * ANO3, CONMIN )
              ACL  = MAX( 35.45e-3_fp * VOL * ACL,  CONMIN )
           ENDIF
           !TNH3 = MAX( 17.e-3_fp * VOL * TNH3, CONMIN )
