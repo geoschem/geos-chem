@@ -2545,7 +2545,15 @@ CONTAINS
     REAL(fp),  PARAMETER  :: HPLUS_45  = 3.16227766016837953e-5_fp  !pH = 4.5
     REAL(fp),  PARAMETER  :: HPLUS_50  = 1.0e-5_fp  !pH = 5.0
     REAL(fp),  PARAMETER  :: MINDAT    = 1.e-20_fp
-    REAL(fp),  PARAMETER  :: TNA_CONV  = 31.6_fp * 0.359_fp / 23.0_fp
+    ! Effective sea-salt non-volatile cations (NVC) per g dry sea salt
+    ! [eq/g dry SS], expressed as Na+ equivalents (seawater cations
+    ! minus the portion balanced by sea-salt SO4):
+    !   Cations (Na+, Mg2+, Ca2+, K+) : ~17.21 [eq/kg dry SS]
+    !   Minus SO4ss (0.0768*2/96.06)  :  -1.60 [eq/kg dry SS]
+    !   Net NVC                       :  15.61 [eq/kg dry SS]
+    !   0.359 [g Na+-eq / g dry SS]   = 15.61e-3 * 23.0
+    !   23.0  [g Na+ / mol Na+]       = rounded atomic mass of Na
+    REAL(fp),  PARAMETER  :: NVC_PER_G_SS = 0.359_fp / 23.0_fp
 !
 ! !LOCAL VARIABLES:
 !
@@ -2604,6 +2612,7 @@ CONTAINS
     REAL(fp)              :: fupdateHOCl_0  !XW
     REAL(fp)              :: HCHOCl, KHOCl, f_srhocl, HOCl0 !XW
     REAL(fp)              :: one_m_KRATE
+    REAL(fp)              :: TNA_CONV_SALA, TNA_CONV_SALC
 
     ! Arrays
     ! tdf 04/07/08
@@ -2686,6 +2695,16 @@ CONTAINS
 
     ! Factor to convert AIRDEN from [kg air/m3] to [molec air/cm3]
     F        = 1000.e+0_fp / AIRMW * AVO * 1.e-6_fp
+
+    ! Conversion from sea-salt mixing ratio to Na+ equivalents [mol Na+ eq / mol SS]
+    TNA_CONV_SALA = 0.0_fp
+    TNA_CONV_SALC = 0.0_fp
+    IF ( id_SALA > 0 ) THEN
+       TNA_CONV_SALA = State_Chm%SpcData(id_SALA)%Info%MW_g * NVC_PER_G_SS
+    ENDIF
+    IF ( id_SALC > 0 ) THEN
+       TNA_CONV_SALC = State_Chm%SpcData(id_SALC)%Info%MW_g * NVC_PER_G_SS
+    ENDIF
 
     ! On first call, get pointers to HEMCO diagnostics arrays.
     ! These are the sea salt aerosol number densities for the fine
@@ -3326,16 +3345,16 @@ CONTAINS
           ! Use a cloud scavenging ratio of 0.7 for fine aerosols
 #ifdef LUO_WETDEP
           TNA = ( Spc(id_SALA)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L)   *           &
-                  TNA_CONV           * one_m_KRATE               /           &
+                  TNA_CONV_SALA      * one_m_KRATE               /           &
                   ( AIRMW * LWC )                                  )         &
               + ( Spc(id_SALC)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L)   *           &
-                  TNA_CONV           / ( AIRMW * LWC )             )
+                  TNA_CONV_SALC      / ( AIRMW * LWC )             )
 #else
           TNA = ( Spc(id_SALA)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L)   *           &
-                  TNA_CONV           * 0.7_fp                    /           &
+                  TNA_CONV_SALA      * 0.7_fp                    /           &
                   ( AIRMW * LWC )                                  )         &
               + ( Spc(id_SALC)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L)   *           &
-                  TNA_CONV           / ( AIRMW * LWC )             )
+                  TNA_CONV_SALC      / ( AIRMW * LWC )             )
 #endif
           ! Get total dust cation concentration [mol/L]
           ! Use a cloud scavenging ratio of 1 for dust

@@ -931,6 +931,15 @@ CONTAINS
     REAL(fp),  PARAMETER  :: HPLUS_45  = 3.16227766016837953e-5_fp  !pH = 4.5
     REAL(fp),  PARAMETER  :: HPLUS_50  = 1.0e-5_fp  !pH = 5.0
     REAL(fp),  PARAMETER  :: MINDAT    = 1.e-20_fp
+    ! Effective sea-salt non-volatile cations (NVC) per g dry sea salt
+    ! [eq/g dry SS], expressed as Na+ equivalents (seawater cations
+    ! minus the portion balanced by sea-salt SO4):
+    !   Cations (Na+, Mg2+, Ca2+, K+) : ~17.21 [eq/kg dry SS]
+    !   Minus SO4ss (0.0768*2/96.06)  :  -1.60 [eq/kg dry SS]
+    !   Net NVC                       :  15.61 [eq/kg dry SS]
+    !   0.359 [g Na+-eq / g dry SS]   = 15.61e-3 * 23.0
+    !   23.0  [g Na+ / mol Na+]       = rounded atomic mass of Na
+    REAL(fp),  PARAMETER  :: NVC_PER_G_SS = 0.359_fp / 23.0_fp
 !
 ! !LOCAL VARIABLES:
 !
@@ -1208,10 +1217,12 @@ CONTAINS
        ! NVC is calculated to balance initial Cl- + alkalinity in
        ! seas salt. Note that we should not consider SO4ss here.
        ! Use a cloud scavenging ratio of 0.7 for fine aerosols
-       TNA      = 1.e3_fp*( Spc(id_SALA)%Conc(I,J,L)*0.7e+0_fp &
-            + Spc(id_SALC)%Conc(I,J,L) ) * &
-            ( 31.6e+0_fp * 0.359e+0_fp / 23.e+0_fp ) / &
-            ( LWC * AVO ) ! mcl/cm3 -> mol/L
+       TNA      = 1.e3_fp * (                                                &
+                  Spc(id_SALA)%Conc(I,J,L) * 0.7e+0_fp                       &
+                  * State_Chm%SpcData(id_SALA)%Info%MW_g                     &
+                + Spc(id_SALC)%Conc(I,J,L)                                   &
+                  * State_Chm%SpcData(id_SALC)%Info%MW_g )                   &
+                * NVC_PER_G_SS / ( LWC * AVO ) ! mcl/cm3 -> mol/L
 
        ! Get total dust cation concentration [mol/L]
        ! Use a cloud scavenging ratio of 1 for dust
