@@ -30,10 +30,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Fixed stale aerosol water (`State_Chm%AeroH2O`) in grid boxes where HETP is not called, by resetting it to zero in `GeosCore/aerosol_thermodynamics_mod.F90`
 - Fixed column alignment in bash function `print_submodule_head_commits` (located in `test/shared/commonFunctionsForTests.sh`)
 - Fixed condition for updating mixing ratio to only when dry pressure changes
+- Fixed hardcoded sea-salt molecular weight (`31.6` g/mol) in cloud-pH `TNA` calculation to use `SALA`/`SALC` `MW_g` from `species_database.yml` (`GeosCore/sulfate_mod.F90`, `KPP/fullchem/fullchem_SulfurChemFuncs.F90`)
+- Fixed hardcoded molecular weight mismatches in `DUST_CHEM` molar/equivalent conversions and replaced hardcoded air mass (`28.97`) with `AIRMW` in `CHEM_SO2` ionic strength (`GeosCore/sulfate_mod.F90`)
 
 ### Removed
 - Removed the EPA NEI2016 (`NEI2016_MONMEAN`) option from the run directory template files; superseded by `NEI2022_MONMEAN`
 - Removed the `OnlyAbovePBL` argument from `Do_Tend` (in `GeosCore/mixing_mod.F90`)
+- Removed unused hardcoded-MW parameters `XNUMOL_O3`, `XNUMOL_H2O2`, and `S_SO4` from `GeosCore/sulfate_mod.F90`
 
 ## [14.8.1] - 2026-12-02
 ### Added
