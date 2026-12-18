@@ -2250,7 +2250,7 @@ ICNOO:
   Formula: C5H8NO7
   FullName: Peroxy radicals from ICN
   Is_Gas: true
-  MW_g: 176.1
+  MW_g: 176.10
 ICPDH:
   DD_F0: 1.0
   DD_Hstar: 1.0e+8
@@ -3918,14 +3918,14 @@ PbF1:
   Density: 2500.0
   Formula: Pb
   FullName: Lead on dust. Reff = 0.7 microns
-  MW_g: 207.2
+  MW_g: 207.20
   Radius: 7.3e-7
 PbF2:
   << : *METALSproperties
   Density: 2650.0
   Formula: Pb
   FullName: Lead on dust, Reff = 1.4 microns
-  MW_g: 207.2
+  MW_g: 207.20
   Radius: 1.4e-6
 PCO:
   FullName: Dummy species to track production rate of CO
@@ -4088,7 +4088,7 @@ PINONIC:
   Is_Gas: true
   Is_Photolysis: true
   Is_WetDep: true
-  MW_g: 184.23
+  MW_g: 184.24
   WD_RetFactor: 2.0e-2
 PINPAN:
   DD_F0: 1.0
@@ -5007,7 +5007,7 @@ TMB:
   Formula: C8H10
   FullName: Trimethylbenzenes
   Is_Gas: true
-  MW_g: 120.2
+  MW_g: 120.20
 TOLU:
   Formula: C7H8
   FullName: Toluene
