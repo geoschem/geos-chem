@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Added the option to use stratospheric-adjusted radiative forcing with RRTMG in GC-Classic
 - Added the EPA NEI2022 (2022v2 platform) monthly-mean anthropogenic emissions for the CONUS as the `NEI2022_MONMEAN` option (off by default); scaled to 2002-2024 with state-level annual scale factors
 - Added routine `Do_Emis_Above_Sfc` (in `GeosCore/mixing_mod.F90`), which applies emissions in levels 2 and higher before non-local PBL mixing.
+- Added `Is_Organic`, `Is_lumpedSpc`, `SMILES`, `InChI`, `InChIKey`, `PseudoFormula`, `Members`, and `MembersSMILES` chemical metadata fields to `run/shared/species_database.yml`
 
 ### Changed
 - Activated `WetLossConv` and `WetLossLS` collections in fullchem benchmark simulations
@@ -24,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Updated the `SatDiagnSurfFlux` diagnostic metadata to state that it contains surface (level 1) emissions minus dry deposition
 - Updated `HMSDecomp` and `HMSOxidation` rate law functions to return `k=0` when aerosol is not liquid (prevents numerical instability)
 - Bumped GitHub Action `actions/stale` to v11
+- Corrected `FullName` and `Formula` entries in `run/shared/species_database.yml` and harmonized `#DEFVAR`/`#DEFFIX` comments in `KPP/fullchem/fullchem.eqn`, `KPP/custom/custom.eqn`, and `KPP/Hg/Hg.eqn`
 
 ### Fixed
 - Fixed the water activity in routine `CALC_SLA_GAMMA` (`GeosCore/ucx_mod.F90`), which was clamped with `MAX` instead of `MIN`
@@ -34,6 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Removed
 - Removed the EPA NEI2016 (`NEI2016_MONMEAN`) option from the run directory template files; superseded by `NEI2022_MONMEAN`
 - Removed the `OnlyAbovePBL` argument from `Do_Tend` (in `GeosCore/mixing_mod.F90`)
+- Removed out-of-order duplicate `RNO3` entry from `run/shared/species_database.yml` and unused `O3A`, `O3C`, `SALASO2`, `SALCSO2`, `SALASO3`, and `SALCSO3` species from `KPP/fullchem/fullchem.eqn` and `KPP/custom/custom.eqn`
 
 ## [14.8.1] - 2026-12-02
 ### Added
