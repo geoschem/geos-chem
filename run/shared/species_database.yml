@@ -4,7 +4,7 @@
 A3O2:
   Formula: CH3CH2CH2OO
   FullName: Primary peroxy radical from C3H8
-  InChI: InChI=1S/C3H7O2/c1-2-3-5-4/h2-3H2,1H3
+  InChI: 'InChI=1S/C3H7O2/c1-2-3-5-4/h2-3H2,1H3'
   InChIKey: NALIQVLPVWZDOO-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -18,7 +18,7 @@ ACET:
   FullName: Acetone
   Henry_CR: 5500.0
   Henry_K0: 2.74e+1
-  InChI: InChI=1S/C3H6O/c1-3(2)4/h1-2H3
+  InChI: 'InChI=1S/C3H6O/c1-3(2)4/h1-2H3'
   InChIKey: CSCPPACGZOOCGX-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -34,7 +34,7 @@ ACR:
   FullName: Acrolein
   Henry_CR: 5100.0
   Henry_K0: 7.3
-  InChI: InChI=1S/C3H4O/c1-2-3-4/h2-3H,1H2
+  InChI: 'InChI=1S/C3H4O/c1-2-3-4/h2-3H,1H2'
   InChIKey: HGINCPLSRVDWNT-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -49,7 +49,7 @@ ACTA:
   FullName: Acetic acid
   Henry_CR: 6200.0
   Henry_K0: 4.05e+3
-  InChI: InChI=1S/C2H4O2/c1-2(3)4/h1H3,(H,3,4)
+  InChI: 'InChI=1S/C2H4O2/c1-2(3)4/h1H3,(H,3,4)'
   InChIKey: QTBSBXVTEAMEQO-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -62,7 +62,7 @@ ACTA:
 ACO3:
   Formula: C3H3O3
   FullName: Acryloyl peroxy radical
-  InChI: InChI=1S/C3H3O3/c1-2-3(4)6-5/h2H,1H2
+  InChI: 'InChI=1S/C3H3O3/c1-2-3(4)6-5/h2H,1H2'
   InChIKey: MJKZXIKOMKRHNJ-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -72,7 +72,7 @@ ACO3:
 ACRO2:
   Formula: C3H5O4
   FullName: Peroxy radical from ACR
-  InChI: InChI=1S/C3H5O4/c4-1-3(2-5)7-6/h1,3,5H,2H2
+  InChI: 'InChI=1S/C3H5O4/c4-1-3(2-5)7-6/h1,3,5H,2H2'
   InChIKey: DUARMOCYMPUVME-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -103,7 +103,7 @@ APAN:
   FullName: Peroxyacryloyl nitrate
   Henry_CR: 5700.0
   Henry_K0: 2.94
-  InChI: InChI=1S/C3H3NO5/c1-2-3(5)8-9-4(6)7/h2H,1H2
+  InChI: 'InChI=1S/C3H3NO5/c1-2-3(5)8-9-4(6)7/h2H,1H2'
   InChIKey: SFKRQQJZRXQGLC-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -151,7 +151,7 @@ ALD2:
   FullName: Acetaldehyde
   Henry_CR: 5900.0
   Henry_K0: 1.32e+1
-  InChI: InChI=1S/C2H4O/c1-2-3/h2H,1H3
+  InChI: 'InChI=1S/C2H4O/c1-2-3/h2H,1H3'
   InChIKey: IKHGUXGNUITLKF-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -449,7 +449,7 @@ ASOG3:
 ATO2:
   Formula: CH3C(O)CH2O2
   FullName: Peroxy radical from acetone
-  InChI: InChI=1S/C3H5O3/c1-3(4)2-6-5/h2H2,1H3
+  InChI: 'InChI=1S/C3H5O3/c1-3(4)2-6-5/h2H2,1H3'
   InChIKey: IZQVDMCHUSIAKS-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -463,7 +463,7 @@ ATOOH:
   FullName: ATO2 peroxide
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
-  InChI: InChI=1S/C3H6O3/c1-3(4)2-6-5/h5H,2H2,1H3
+  InChI: 'InChI=1S/C3H6O3/c1-3(4)2-6-5/h5H,2H2,1H3'
   InChIKey: LSIGHSKIPNHVEN-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -477,7 +477,7 @@ ATOOH:
 B3O2:
   Formula: CH3CH(OO)CH3
   FullName: Secondary peroxy radical from C3H8
-  InChI: InChI=1S/C3H7O2/c1-3(2)5-4/h3H,1-2H3
+  InChI: 'InChI=1S/C3H7O2/c1-3(2)5-4/h3H,1-2H3'
   InChIKey: FFBKNWYRUSLYAE-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -585,7 +585,7 @@ Be7s:
 BENZ:
   Formula: C6H6
   FullName: Benzene
-  InChI: InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H
+  InChI: 'InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H'
   InChIKey: UHOVQNZJYSORNB-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -595,7 +595,7 @@ BENZ:
 BENZO:
   Formula: C6H5O
   FullName: Phenoxy radical
-  InChI: InChI=1S/C6H5O/c7-6-4-2-1-3-5-6/h1-5H
+  InChI: 'InChI=1S/C6H5O/c7-6-4-2-1-3-5-6/h1-5H'
   InChIKey: KHUXNRRPPZOJPT-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -605,7 +605,7 @@ BENZO:
 BENZO2:
   Formula: C6H5O2
   FullName: Phenylperoxy radical
-  InChI: InChI=1S/C6H5O2/c7-8-6-4-2-1-3-5-6/h1-5H
+  InChI: 'InChI=1S/C6H5O2/c7-8-6-4-2-1-3-5-6/h1-5H'
   InChIKey: VRICPVXYTCCWOE-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -619,7 +619,7 @@ BENZP:
   FullName: Phenyl hydroperoxide
   Henry_CR: 6800.0
   Henry_K0: 2.9e+3
-  InChI: InChI=1S/C6H6O2/c7-8-6-4-2-1-3-5-6/h1-5,7H
+  InChI: 'InChI=1S/C6H6O2/c7-8-6-4-2-1-3-5-6/h1-5,7H'
   InChIKey: JYINMLPNDRBKKZ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -651,7 +651,7 @@ BPINO:
   FullName: Ketone from BPIN
   Henry_CR: 6039.0
   Henry_K0: 1.0e+3
-  InChI: InChI=1S/C9H14O/c1-9(2)6-3-4-8(10)7(9)5-6/h6-7H,3-5H2,1-2H3
+  InChI: 'InChI=1S/C9H14O/c1-9(2)6-3-4-8(10)7(9)5-6/h6-7H,3-5H2,1-2H3'
   InChIKey: XZFDKWMYCUEKSS-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -722,7 +722,7 @@ BPINP:
 Br:
   Formula: Br
   FullName: Atomic bromine
-  InChI: InChI=1S/Br
+  InChI: 'InChI=1S/Br'
   InChIKey: WKBOTKDWSSQWDR-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -736,7 +736,7 @@ Br2:
   FullName: Molecular Bromine
   Henry_CR: 3720.0
   Henry_K0: 7.6e-1
-  InChI: InChI=1S/Br2/c1-2
+  InChI: 'InChI=1S/Br2/c1-2'
   InChIKey: GDTBXPJZTBHREO-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -754,7 +754,7 @@ BrCl:
   Henry_K0: 9.7e-1
   Formula: BrCl
   FullName: Bromine chloride
-  InChI: InChI=1S/BrCl/c1-2
+  InChI: 'InChI=1S/BrCl/c1-2'
   InChIKey: CODNYICXDISAEA-UHFFFAOYSA-N
   Is_Gas: true
   Is_DryDep: true
@@ -768,7 +768,7 @@ BrCl:
 BrNO2:
   Formula: BrNO2
   FullName: Nitryl bromide
-  InChI: InChI=1S/BrNO2/c1-2(3)4
+  InChI: 'InChI=1S/BrNO2/c1-2(3)4'
   InChIKey: KFDLHDGFDLHFRW-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -781,7 +781,7 @@ BrNO3:
   DD_Hstar: 1.0e+20
   Formula: BrNO3
   FullName: Bromine nitrate
-  InChI: InChI=1S/BrNO3/c1-5-2(3)4
+  InChI: 'InChI=1S/BrNO3/c1-5-2(3)4'
   InChIKey: RRTWEEAEXPZMPY-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -793,7 +793,7 @@ BrNO3:
 BrO:
   Formula: BrO
   FullName: Bromine monoxide
-  InChI: InChI=1S/BrO/c1-2
+  InChI: 'InChI=1S/BrO/c1-2'
   InChIKey: FMSOWMGJJIHFTQ-UHFFFAOYSA-N
   Is_Gas: true
   Is_DryAlt: true
@@ -864,7 +864,7 @@ BrSALA:
   << : *SALAproperties
   Formula: Br
   FullName: Fine sea salt bromine
-  InChI: InChI=1S/BrH/h1H/p-1
+  InChI: 'InChI=1S/BrH/h1H/p-1'
   InChIKey: CPELXLSAUQHCOX-UHFFFAOYSA-M
   Is_HygroGrowth: false
   Is_lumpedSpc: false
@@ -874,7 +874,7 @@ BrSALA:
 BUTDI:
   Formula: C4H4O2
   FullName: Butenedial
-  InChI: InChI=1S/C4H4O2/c5-3-1-2-4-6/h1-4H
+  InChI: 'InChI=1S/C4H4O2/c5-3-1-2-4-6/h1-4H'
   InChIKey: JGEMYUOFGVHXKV-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -934,7 +934,7 @@ BrSALC:
   << : *SALCproperties
   Formula: Br
   FullName: Coarse sea salt bromine
-  InChI: InChI=1S/BrH/h1H/p-1
+  InChI: 'InChI=1S/BrH/h1H/p-1'
   InChIKey: CPELXLSAUQHCOX-UHFFFAOYSA-M
   Is_HygroGrowth: false
   Is_lumpedSpc: false
@@ -945,7 +945,7 @@ BrSALC:
 C:
   Formula: C
   FullName: Atomic carbon
-  InChI: InChI=1S/C
+  InChI: 'InChI=1S/C'
   InChIKey: OKTJSMMVPCPJKN-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -954,7 +954,7 @@ C:
 C2H2:
   Formula: C2H2
   FullName: Acetylene (aka Ethyne)
-  InChI: InChI=1S/C2H2/c1-2/h1-2H
+  InChI: 'InChI=1S/C2H2/c1-2/h1-2H'
   InChIKey: HSFWRNGVRCDJHI-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -964,7 +964,7 @@ C2H2:
 C2H4:
   Formula: C2H4
   FullName: Ethylene
-  InChI: InChI=1S/C2H4/c1-2/h1-2H2
+  InChI: 'InChI=1S/C2H4/c1-2/h1-2H2'
   InChIKey: VGGSQFUCUMXWEO-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -976,7 +976,7 @@ C2H6:
   FullName: Ethane
   Henry_CR: 2400.0
   Henry_K0: 1.93e-3
-  InChI: InChI=1S/C2H6/c1-2/h1-2H3
+  InChI: 'InChI=1S/C2H6/c1-2/h1-2H3'
   InChIKey: OTMSDBZUPAUEDD-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -988,7 +988,7 @@ C3H8:
   FullName: Propane
   Henry_CR: 2400.0
   Henry_K0: 1.52e-3
-  InChI: InChI=1S/C3H8/c1-3-2/h3H2,1-2H3
+  InChI: 'InChI=1S/C3H8/c1-3-2/h3H2,1-2H3'
   InChIKey: ATUOYWHBWRKTHZ-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1000,7 +1000,7 @@ C4H6:
   FullName: 1,3-butadiene
   Henry_CR: 4500.0
   Henry_K0: 1.40e-2
-  InChI: InChI=1S/C4H6/c1-3-4-2/h3-4H,1-2H2
+  InChI: 'InChI=1S/C4H6/c1-3-4-2/h3-4H,1-2H2'
   InChIKey: KAKZBPTYRLMSJV-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1010,7 +1010,7 @@ C4H6:
 C4HVP1:
   Formula: C4H7O3
   FullName: MVK-side C4 hydroxy-vinyl peroxy radical
-  InChI: InChI=1S/C4H7O3/c1-4(7-6)2-3-5/h2,5H,3H2,1H3
+  InChI: 'InChI=1S/C4H7O3/c1-4(7-6)2-3-5/h2,5H,3H2,1H3'
   InChIKey: RCGYRSPHCIDYDJ-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1020,7 +1020,7 @@ C4HVP1:
 C4HVP2:
   Formula: C4H7O3
   FullName: MACR-side C4 hydroxy-vinyl peroxy radical
-  InChI: InChI=1S/C4H7O3/c1-4(2-5)3-7-6/h3,5H,2H2,1H3
+  InChI: 'InChI=1S/C4H7O3/c1-4(2-5)3-7-6/h3,5H,2H2,1H3'
   InChIKey: NHRWHGYSOYXWPC-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1044,7 +1044,7 @@ C96N:
 C96O2:
   Formula: C9H15O3
   FullName: 2nd-gen peroxy radical from APIN
-  InChI: InChI=1S/C9H15O3/c1-6(10)8-4-7(5-12-11)9(8,2)3/h7-8H,4-5H2,1-3H3
+  InChI: 'InChI=1S/C9H15O3/c1-6(10)8-4-7(5-12-11)9(8,2)3/h7-8H,4-5H2,1-3H3'
   InChIKey: YJLAOFPWGFAEOV-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1058,7 +1058,7 @@ C96O2H:
   FullName: Peroxide from APIN 2nd gen
   Henry_CR: 6039.0
   Henry_K0: 3.14e+5
-  InChI: InChI=1S/C9H16O3/c1-6(10)8-4-7(5-12-11)9(8,2)3/h7-8,11H,4-5H2,1-3H3
+  InChI: 'InChI=1S/C9H16O3/c1-6(10)8-4-7(5-12-11)9(8,2)3/h7-8,11H,4-5H2,1-3H3'
   InChIKey: UOSOYGOFRNBVGT-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -1108,7 +1108,7 @@ CaC4:
 CCl4:
   Formula: CCl4
   FullName: Carbon tetrachloride
-  InChI: InChI=1S/CCl4/c2-1(3,4)5
+  InChI: 'InChI=1S/CCl4/c2-1(3,4)5'
   InChIKey: VZGDMQKNWNREIO-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1137,7 +1137,7 @@ CdF2:
 CFC11:
   Formula: CCl3F
   FullName: CFC-11
-  InChI: InChI=1S/CCl3F/c2-1(3,4)5
+  InChI: 'InChI=1S/CCl3F/c2-1(3,4)5'
   InChIKey: CYRMSUTZVYGINF-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1148,7 +1148,7 @@ CFC11:
 CFC113:
   Formula: C2Cl3F3
   FullName: CFC-113
-  InChI: InChI=1S/C2Cl3F3/c3-1(4,6)2(5,7)8
+  InChI: 'InChI=1S/C2Cl3F3/c3-1(4,6)2(5,7)8'
   InChIKey: AJDIZQLSFPQPEY-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1159,7 +1159,7 @@ CFC113:
 CFC114:
   Formula: C2Cl2F4
   FullName: CFC-114
-  InChI: InChI=1S/C2Cl2F4/c3-1(5,6)2(4,7)8
+  InChI: 'InChI=1S/C2Cl2F4/c3-1(5,6)2(4,7)8'
   InChIKey: DDMOUSALMHHKOS-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1170,7 +1170,7 @@ CFC114:
 CFC115:
   Formula: C2ClF5
   FullName: CFC-115
-  InChI: InChI=1S/C2ClF5/c3-1(4,5)2(6,7)8
+  InChI: 'InChI=1S/C2ClF5/c3-1(4,5)2(6,7)8'
   InChIKey: RFCAUADVODFSLZ-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1181,7 +1181,7 @@ CFC115:
 CFC12:
   Formula: CCl2F2
   FullName: CFC-12
-  InChI: InChI=1S/CCl2F2/c2-1(3,4)5
+  InChI: 'InChI=1S/CCl2F2/c2-1(3,4)5'
   InChIKey: PXBRQCKWGAHEHS-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1194,7 +1194,7 @@ CH2Br2:
   FullName: Dibromomethane
   Henry_CR: 5000.0
   Henry_K0: 1.22
-  InChI: InChI=1S/CH2Br2/c2-1-3/h1H2
+  InChI: 'InChI=1S/CH2Br2/c2-1-3/h1H2'
   InChIKey: FJBFPHVGVWTDIP-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1205,7 +1205,7 @@ CH2Br2:
 CH2Cl2:
   Formula: CH2Cl2
   FullName: Dichloromethane
-  InChI: InChI=1S/CH2Cl2/c2-1-3/h1H2
+  InChI: 'InChI=1S/CH2Cl2/c2-1-3/h1H2'
   InChIKey: YMWUJEATGCHHMB-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1216,7 +1216,7 @@ CH2Cl2:
 CH2I2:
   Formula: CH2I2
   FullName: Diiodomethane
-  InChI: InChI=1S/CH2I2/c2-1-3/h1H2
+  InChI: 'InChI=1S/CH2I2/c2-1-3/h1H2'
   InChIKey: NZZFYRREKKOMAT-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1227,7 +1227,7 @@ CH2I2:
 CH2IBr:
   Formula: CH2IBr
   FullName: Bromoiodomethane
-  InChI: InChI=1S/CH2BrI/c2-1-3/h1H2
+  InChI: 'InChI=1S/CH2BrI/c2-1-3/h1H2'
   InChIKey: TUDWMIUPYRKEFN-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1238,7 +1238,7 @@ CH2IBr:
 CH2ICl:
   Formula: CH2ICl
   FullName: Chloroiodomethane
-  InChI: InChI=1S/CH2ClI/c2-1-3/h1H2
+  InChI: 'InChI=1S/CH2ClI/c2-1-3/h1H2'
   InChIKey: PJGJQVRXEUVAFT-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1254,7 +1254,7 @@ CH2O:
   FullName: Formaldehyde
   Henry_CR: 6800.0
   Henry_K0: 3.24e+3
-  InChI: InChI=1S/CH2O/c1-2/h1H2
+  InChI: 'InChI=1S/CH2O/c1-2/h1H2'
   InChIKey: WSFSSNUMVMOOMR-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -1268,7 +1268,7 @@ CH2O:
 CH2OO:
   Formula: CH2OO
   FullName: Criegee intermediate
-  InChI: InChI=1S/CH2O2/c1-3-2/h1H2
+  InChI: 'InChI=1S/CH2O2/c1-3-2/h1H2'
   InChIKey: SBHHFAIXPSFQLT-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1280,7 +1280,7 @@ CH3Br:
   FullName: Methyl bromide
   Henry_CR: 2800.0
   Henry_K0: 1.32e-1
-  InChI: InChI=1S/CH3Br/c1-2/h1H3
+  InChI: 'InChI=1S/CH3Br/c1-2/h1H3'
   InChIKey: GZUXJHMPEANEGY-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1291,7 +1291,7 @@ CH3Br:
 CH3CCl3:
   Formula: CH3CCl3
   FullName: Methyl chloroform
-  InChI: InChI=1S/C2H3Cl3/c1-2(3,4)5/h1H3
+  InChI: 'InChI=1S/C2H3Cl3/c1-2(3,4)5/h1H3'
   InChIKey: UOCLXMDMGBRAIB-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1302,7 +1302,7 @@ CH3CCl3:
 CH3CHOO:
   Formula: CH3CHOO
   FullName: Criegee intermediate
-  InChI: InChI=1S/C2H4O2/c1-2-4-3/h2H,1H3
+  InChI: 'InChI=1S/C2H4O2/c1-2-4-3/h2H,1H3'
   InChIKey: OATRENYCMVOEIQ-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1312,7 +1312,7 @@ CH3CHOO:
 CH3Cl:
   Formula: CH3Cl
   FullName: Chloromethane
-  InChI: InChI=1S/CH3Cl/c1-2/h1H3
+  InChI: 'InChI=1S/CH3Cl/c1-2/h1H3'
   InChIKey: NEHMKBQYUWJMIP-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1326,7 +1326,7 @@ CH3I:
   FullName: Methyl iodide
   Henry_CR: 3.6e+3
   Henry_K0: 0.20265
-  InChI: InChI=1S/CH3I/c1-2/h1H3
+  InChI: 'InChI=1S/CH3I/c1-2/h1H3'
   InChIKey: INQOMBQAUSQDDS-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1349,7 +1349,7 @@ CH4:
   << : *CH4properties
   Background_VV: 1.8e-6
   FullName: Methane
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1359,7 +1359,7 @@ CH4_BBN:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from biomass burning emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1368,7 +1368,7 @@ CH4_COL:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from coal emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1377,7 +1377,7 @@ CH4_GAS:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from gas emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1386,7 +1386,7 @@ CH4_LAK:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from lake emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1395,7 +1395,7 @@ CH4_LDF:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from landfill emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1404,7 +1404,7 @@ CH4_LIV:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from livestock emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1413,7 +1413,7 @@ CH4_OIL:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from oil emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1422,7 +1422,7 @@ CH4_OTA:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from other anthropogenic emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1431,7 +1431,7 @@ CH4_RES:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from hydroelectric reservoir emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1440,7 +1440,7 @@ CH4_RIC:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from rice emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1449,7 +1449,7 @@ CH4_SAB:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from soil absorption
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1458,7 +1458,7 @@ CH4_SEE:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from geological seep emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1467,7 +1467,7 @@ CH4_TER:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from termite emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1476,7 +1476,7 @@ CH4_WST:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from waste emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1485,7 +1485,7 @@ CH4_WTL:
   << : *CH4properties
   Background_VV: 1.0e-20
   FullName: Methane from wetland emissions
-  InChI: InChI=1S/CH4/h1H4
+  InChI: 'InChI=1S/CH4/h1H4'
   InChIKey: VNWKTOKETHGBQD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: true
@@ -1495,7 +1495,7 @@ CHBr3:
   FullName: Bromoform
   Henry_CR: 5200.0
   Henry_K0: 1.72
-  InChI: InChI=1S/CHBr3/c2-1(3)4/h1H
+  InChI: 'InChI=1S/CHBr3/c2-1(3)4/h1H'
   InChIKey: DIKBFYAXUHHXCS-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1506,7 +1506,7 @@ CHBr3:
 CHCl3:
   Formula: CHCl3
   FullName: Chloroform
-  InChI: InChI=1S/CHCl3/c2-1(3)4/h1H
+  InChI: 'InChI=1S/CHCl3/c2-1(3)4/h1H'
   InChIKey: HEDRZPFGACZZDS-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1516,7 +1516,7 @@ CHCl3:
 Cl:
   Formula: Cl
   FullName: Atomic chlorine
-  InChI: InChI=1S/Cl
+  InChI: 'InChI=1S/Cl'
   InChIKey: ZAMOUSCENKQFHK-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1528,7 +1528,7 @@ Cl2:
   DD_Hstar: 9.2e-2
   Formula: Cl2
   FullName: Molecular chlorine
-  InChI: InChI=1S/Cl2/c1-2
+  InChI: 'InChI=1S/Cl2/c1-2'
   InChIKey: KZBUYRJDOAKODT-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1542,7 +1542,7 @@ Cl2:
 Cl2O2:
   Formula: Cl2O2
   FullName: Dichlorine dioxide
-  InChI: InChI=1S/Cl2O2/c1-3-4-2
+  InChI: 'InChI=1S/Cl2O2/c1-3-4-2'
   InChIKey: MAYPHUUCLRDEAZ-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1555,7 +1555,7 @@ ClNO2:
   DD_Hstar: 4.5e-2
   Formula: ClNO2
   FullName: Nitryl chloride
-  InChI: InChI=1S/ClNO2/c1-2(3)4
+  InChI: 'InChI=1S/ClNO2/c1-2(3)4'
   InChIKey: HVZWVEKIQMJYIK-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1569,7 +1569,7 @@ ClNO3:
   DD_Hstar: 1.0e+20
   Formula: ClNO3
   FullName: Chlorine nitrate
-  InChI: InChI=1S/ClNO3/c1-5-2(3)4
+  InChI: 'InChI=1S/ClNO3/c1-5-2(3)4'
   InChIKey: XYLGPCWDPLOBGP-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -1586,7 +1586,7 @@ ClO:
   DD_Hstar: 7.0e-1
   Formula: ClO
   FullName: Chlorine monoxide
-  InChI: InChI=1S/ClO/c1-2
+  InChI: 'InChI=1S/ClO/c1-2'
   InChIKey: NHYCGSASNAIGLD-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1600,7 +1600,7 @@ ClOO:
   DD_Hstar: 1.0
   Formula: ClOO
   FullName: Chlorine peroxy radical
-  InChI: InChI=1S/ClO2/c1-3-2
+  InChI: 'InChI=1S/ClO2/c1-3-2'
   InChIKey: ASCHNMXUWBEZDM-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -1624,7 +1624,7 @@ CO2:
   << : *CO2properties
   Background_VV: 3.55e-4
   FullName: Carbon dioxide
-  InChI: InChI=1S/CO2/c2-1-3
+  InChI: 'InChI=1S/CO2/c2-1-3'
   InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1633,7 +1633,7 @@ CO2av:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from aviation emissions
-  InChI: InChI=1S/CO2/c2-1-3
+  InChI: 'InChI=1S/CO2/c2-1-3'
   InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1642,7 +1642,7 @@ CO2bal:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from balanced biosphere
-  InChI: InChI=1S/CO2/c2-1-3
+  InChI: 'InChI=1S/CO2/c2-1-3'
   InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1651,7 +1651,7 @@ CO2bb:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from biomass burning emissions
-  InChI: InChI=1S/CO2/c2-1-3
+  InChI: 'InChI=1S/CO2/c2-1-3'
   InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1660,7 +1660,7 @@ CO2bf:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from biofuel emissions
-  InChI: InChI=1S/CO2/c2-1-3
+  InChI: 'InChI=1S/CO2/c2-1-3'
   InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1669,7 +1669,7 @@ CO2ch:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from chemical sources
-  InChI: InChI=1S/CO2/c2-1-3
+  InChI: 'InChI=1S/CO2/c2-1-3'
   InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1678,7 +1678,7 @@ CO2corr:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide chemical source surface correction
-  InChI: InChI=1S/CO2/c2-1-3
+  InChI: 'InChI=1S/CO2/c2-1-3'
   InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1687,7 +1687,7 @@ CO2ff:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from fossil fuel emissions
-  InChI: InChI=1S/CO2/c2-1-3
+  InChI: 'InChI=1S/CO2/c2-1-3'
   InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1696,7 +1696,7 @@ CO2nte:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from net terrestrial exchange
-  InChI: InChI=1S/CO2/c2-1-3
+  InChI: 'InChI=1S/CO2/c2-1-3'
   InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1705,7 +1705,7 @@ CO2oc:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from ocean emissions
-  InChI: InChI=1S/CO2/c2-1-3
+  InChI: 'InChI=1S/CO2/c2-1-3'
   InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1714,7 +1714,7 @@ CO2se:
   << : *CO2properties
   Background_VV: 1.0e-20
   FullName: Carbon dioxide from ship emissions
-  InChI: InChI=1S/CO2/c2-1-3
+  InChI: 'InChI=1S/CO2/c2-1-3'
   InChIKey: CURLTUGMZLYLDI-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1727,7 +1727,7 @@ CO:
   << : *COproperties
   FullName: Carbon monoxide
   Background_VV: 1.0e-7
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1736,7 +1736,7 @@ COacet:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from acetone oxidation
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1745,7 +1745,7 @@ CO_25:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Anthropogenic CO 25 day tracer
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1761,7 +1761,7 @@ CO_50:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Anthropogenic CO 50 day tracer
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1777,7 +1777,7 @@ COasia:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Anthropogenic + biofuel CO emitted over Asia
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1786,7 +1786,7 @@ CObbaf:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Biomass burning CO emitted over Africa
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1795,7 +1795,7 @@ CObbam:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Biomass burning CO emitted over South America
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1804,7 +1804,7 @@ CObbas:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Biomass burning CO emitted over Asia
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1813,7 +1813,7 @@ CObbeu:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Biomass burning CO emitted over Europe
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1822,7 +1822,7 @@ CObboc:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Biomass burning CO emitted over Oceania
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1831,7 +1831,7 @@ CObboth:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Biomass burning CO emitted everywhere else
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1840,7 +1840,7 @@ CObiof:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from biofuels (whole world)
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1849,7 +1849,7 @@ COch4:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from methane oxidation
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1858,7 +1858,7 @@ COeur:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Anthropogenic + biofuel CO emitted over Europe
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1867,7 +1867,7 @@ COisop:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from isoprene oxidation
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1876,7 +1876,7 @@ COmeoh:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from methanol oxidation
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1885,7 +1885,7 @@ COmono:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from monoterpene oxidation
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1894,7 +1894,7 @@ COnmvoc:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO produced from NMVOC oxidation
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1903,7 +1903,7 @@ COoth:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Anthropogenic + biofuel CO emitted everywhere else
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1912,7 +1912,7 @@ COUniformEmis25dayTracer:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: CO_with_uniform_emission_and_25day_lifetime
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1921,7 +1921,7 @@ COus:
   << : *COproperties
   Background_VV: 1.0e-20
   FullName: Anthropogenic + biofuel CO emitted over the USA
-  InChI: InChI=1S/CO/c1-2
+  InChI: 'InChI=1S/CO/c1-2'
   InChIKey: UGFAIRIUMAVXCW-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -1945,7 +1945,7 @@ DMS:
   FullName: Dimethyl sulfide
   Henry_CR: 3100.0
   Henry_K0: 0.48
-  InChI: InChI=1S/C2H6S/c1-3-2/h1-2H3
+  InChI: 'InChI=1S/C2H6S/c1-3-2/h1-2H3'
   InChIKey: QMMFVYPAHWMCMS-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2147,7 +2147,7 @@ e90_s:
 EBZ:
   Formula: C8H10
   FullName: Ethylbenzene
-  InChI: InChI=1S/C8H10/c1-2-8-6-4-3-5-7-8/h3-7H,2H2,1H3
+  InChI: 'InChI=1S/C8H10/c1-2-8-6-4-3-5-7-8/h3-7H,2H2,1H3'
   InChIKey: YNQLUTRBYVCPMQ-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2161,7 +2161,7 @@ EOH:
   FullName: Ethanol
   Henry_CR: 6400.0
   Henry_K0: 1.93e+2
-  InChI: InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3
+  InChI: 'InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3'
   InChIKey: LFQSCWFLJHTTHZ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2178,7 +2178,7 @@ ETHLN:
   FullName: Ethanal nitrate
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
-  InChI: InChI=1S/C2H3NO4/c4-1-2-7-3(5)6/h1H,2H2
+  InChI: 'InChI=1S/C2H3NO4/c4-1-2-7-3(5)6/h1H,2H2'
   InChIKey: ABUBKAMLUVOXSP-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2192,7 +2192,7 @@ ETHLN:
 ETHN:
   Formula: HOCH2CH2ONO2
   FullName: hydroxy-nitrooxy-ethane
-  InChI: InChI=1S/C2H5NO4/c4-1-2-7-3(5)6/h4H,1-2H2
+  InChI: 'InChI=1S/C2H5NO4/c4-1-2-7-3(5)6/h4H,1-2H2'
   InChIKey: HTKIMWYSDZQQBP-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2209,7 +2209,7 @@ ETHN:
 ETHP:
   Formula: HOCH2CH2OOH
   FullName: hydroxy-hydroperoxy-ethane
-  InChI: InChI=1S/C2H6O3/c3-1-2-5-4/h3-4H,1-2H2
+  InChI: 'InChI=1S/C2H6O3/c3-1-2-5-4/h3-4H,1-2H2'
   InChIKey: FKPAKAOEHCFKLE-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2231,7 +2231,7 @@ ETNO3:
   FullName: Ethyl nitrate
   Henry_CR: 5400.0
   Henry_K0: 1.6
-  InChI: InChI=1S/C2H5NO3/c1-2-6-3(4)5/h2H2,1H3
+  InChI: 'InChI=1S/C2H5NO3/c1-2-6-3(4)5/h2H2,1H3'
   InChIKey: IDNUEBSJWINEMI-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2243,7 +2243,7 @@ ETNO3:
 ETO2:
   Formula: CH3CH2OO
   FullName: Ethylperoxy radical
-  InChI: InChI=1S/C2H5O2/c1-2-4-3/h2H2,1H3
+  InChI: 'InChI=1S/C2H5O2/c1-2-4-3/h2H2,1H3'
   InChIKey: CGVQNDZUWCSFFT-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2253,7 +2253,7 @@ ETO2:
 ETO:
   Formula: HOCH2CH2O
   FullName: alkoxy radical from ETOO
-  InChI: InChI=1S/C2H5O2/c3-1-2-4/h3H,1-2H2
+  InChI: 'InChI=1S/C2H5O2/c3-1-2-4/h3H,1-2H2'
   InChIKey: QKCFVDWBORTSIN-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2263,7 +2263,7 @@ ETO:
 ETOO:
   Formula: HOCH2CH2OO
   FullName: peroxy radical from ethene
-  InChI: InChI=1S/C2H5O3/c3-1-2-5-4/h3H,1-2H2
+  InChI: 'InChI=1S/C2H5O3/c3-1-2-5-4/h3H,1-2H2'
   InChIKey: AONOSQAJVFLOQD-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2277,7 +2277,7 @@ ETP:
   FullName: Ethylhydroperoxide
   Henry_CR: 6000.0
   Henry_K0: 3.34e+2
-  InChI: InChI=1S/C2H6O2/c1-2-4-3/h3H,2H2,1H3
+  InChI: 'InChI=1S/C2H6O2/c1-2-4-3/h3H,2H2,1H3'
   InChIKey: ILHIHKRJJMKBEE-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2309,7 +2309,7 @@ FeF2:
 FixedCl:
   Formula: Cl
   FullName: Atomic chlorine (external input for carbon mechanism)
-  InChI: InChI=1S/Cl
+  InChI: 'InChI=1S/Cl'
   InChIKey: ZAMOUSCENKQFHK-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2320,7 +2320,7 @@ FixedOH:
   Background_VV: 4.0e-15
   Formula: OH
   FullName: Hydroxyl radical (external input for carbon mechanism)
-  InChI: InChI=1S/HO/h1H
+  InChI: 'InChI=1S/HO/h1H'
   InChIKey: TUJKJAMUKRIRHC-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2345,7 +2345,7 @@ FURA:
 GCO3:
   Formula: HOCH2CO3
   FullName: Hydroxyacetyl peroxy radical
-  InChI: InChI=1S/C2H3O4/c3-1-2(4)6-5/h3H,1H2
+  InChI: 'InChI=1S/C2H3O4/c3-1-2(4)6-5/h3H,1H2'
   InChIKey: GOSHLRYOEQSDFZ-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2359,7 +2359,7 @@ GLYC:
   FullName: Glycolaldehyde
   Henry_CR: 4600.0
   Henry_K0: 4.15e+4
-  InChI: InChI=1S/C2H4O2/c3-1-2-4/h1,4H,2H2
+  InChI: 'InChI=1S/C2H4O2/c3-1-2-4/h1,4H,2H2'
   InChIKey: WGCNASOHLSPBMP-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2377,7 +2377,7 @@ GLYX:
   FullName: Glyoxal
   Henry_CR: 7500.0
   Henry_K0: 4.15e+5
-  InChI: InChI=1S/C2H2O2/c3-1-2-4/h1-2H
+  InChI: 'InChI=1S/C2H2O2/c3-1-2-4/h1-2H'
   InChIKey: LEQAOMBKQFMDFZ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2391,7 +2391,7 @@ GLYX:
 H:
   Formula: H
   FullName: Atomic hydrogen
-  InChI: InChI=1S/H
+  InChI: 'InChI=1S/H'
   InChIKey: YZCKVEUIGOORGS-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2401,7 +2401,7 @@ H:
 H1211:
   Formula: CBrClF2
   FullName: Halon 1211, Freon 12B1
-  InChI: InChI=1S/CBrClF2/c2-1(3,4)5
+  InChI: 'InChI=1S/CBrClF2/c2-1(3,4)5'
   InChIKey: MEXUFEQDCXZEON-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2412,7 +2412,7 @@ H1211:
 H1301:
   Formula: CBrF3
   FullName: Halon 1301, Freon 13B1
-  InChI: InChI=1S/CBrF3/c2-1(3,4)5
+  InChI: 'InChI=1S/CBrF3/c2-1(3,4)5'
   InChIKey: RJCQBQGAPKAMLL-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2424,7 +2424,7 @@ H2:
   Background_VV: 5.0e-7
   Formula: H2
   FullName: Molecular hydrogen
-  InChI: InChI=1S/H2/h1H
+  InChI: 'InChI=1S/H2/h1H'
   InChIKey: UFHFLCQGNIYNRP-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2434,7 +2434,7 @@ H2:
 H2402:
   Formula: C2Br2F4
   FullName: Halon 2402
-  InChI: InChI=1S/C2Br2F4/c3-1(5,6)2(4,7)8
+  InChI: 'InChI=1S/C2Br2F4/c3-1(5,6)2(4,7)8'
   InChIKey: KVBKAPANDHPRDG-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2446,7 +2446,7 @@ H2O:
   Background_VV: 1.839e-2
   Formula: H2O
   FullName: Water vapor
-  InChI: InChI=1S/H2O/h1H2
+  InChI: 'InChI=1S/H2O/h1H2'
   InChIKey: XLYOFNOQVPJJNP-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2461,7 +2461,7 @@ H2O2:
   FullName: Hydrogen peroxide
   Henry_CR: 7400.0
   Henry_K0: 8.3e+4
-  InChI: InChI=1S/H2O2/c1-2/h1-2H
+  InChI: 'InChI=1S/H2O2/c1-2/h1-2H'
   InChIKey: MHAJPDPJQMAIIY-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2481,7 +2481,7 @@ HAC:
   FullName: Hydroxyacetone
   Henry_CR: 0.0
   Henry_K0: 7800.0
-  InChI: InChI=1S/C3H6O2/c1-3(5)2-4/h4H,2H2,1H3
+  InChI: 'InChI=1S/C3H6O2/c1-3(5)2-4/h4H,2H2,1H3'
   InChIKey: XLSMFKSTNGKWQX-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2499,7 +2499,7 @@ HACTA:
   FullName: Hydroxyacetic/glycolic acid
   Henry_CR: 4000.0
   Henry_K0: 2.83e+4
-  InChI: InChI=1S/C2H4O3/c3-1-2(4)5/h3H,1H2,(H,4,5)
+  InChI: 'InChI=1S/C2H4O3/c3-1-2(4)5/h3H,1H2,(H,4,5)'
   InChIKey: AEMRFAOFKBGASW-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2516,7 +2516,7 @@ HBr:
   FullName: Hydrogen bromide
   Henry_CR: 10200.0
   Henry_K0: 7.1e+13
-  InChI: InChI=1S/BrH/h1H
+  InChI: 'InChI=1S/BrH/h1H'
   InChIKey: CPELXLSAUQHCOX-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2549,7 +2549,7 @@ HC5A:
 HCFC123:
   Formula: C2HCl2F3
   FullName: HCFC-123, Freon 123
-  InChI: InChI=1S/C2HCl2F3/c3-1(4)2(5,6)7/h1H
+  InChI: 'InChI=1S/C2HCl2F3/c3-1(4)2(5,6)7/h1H'
   InChIKey: OHMHBGPWCHTMQE-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2560,7 +2560,7 @@ HCFC123:
 HCFC141b:
   Formula: C(CH3)Cl2F
   FullName: HCFC-141b, Freon 141b
-  InChI: InChI=1S/C2H3Cl2F/c1-2(3,4)5/h1H3
+  InChI: 'InChI=1S/C2H3Cl2F/c1-2(3,4)5/h1H3'
   InChIKey: FRCHKSNAZZFGCA-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2571,7 +2571,7 @@ HCFC141b:
 HCFC142b:
   Formula: C(CH3)ClF2
   FullName: HCFC-142b, Freon 142b
-  InChI: InChI=1S/C2H3ClF2/c1-2(3,4)5/h1H3
+  InChI: 'InChI=1S/C2H3ClF2/c1-2(3,4)5/h1H3'
   InChIKey: BHNZEZWIUMJCGF-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2582,7 +2582,7 @@ HCFC142b:
 HCFC22:
   Formula: CHClF2
   FullName: HCFC-22, Freon 22
-  InChI: InChI=1S/CHClF2/c2-1(3)4/h1H
+  InChI: 'InChI=1S/CHClF2/c2-1(3)4/h1H'
   InChIKey: VOPWNXZWBYDODV-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2597,7 +2597,7 @@ HCl:
   FullName: Hydrochloric acid
   Henry_CR: 9000.0
   Henry_K0: 6.3e+10
-  InChI: InChI=1S/ClH/h1H
+  InChI: 'InChI=1S/ClH/h1H'
   InChIKey: VEXZGXHMUGYJMC-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2614,7 +2614,7 @@ HCOOH:
   FullName: Formic acid
   Henry_CR: 6100.0
   Henry_K0: 8.92e+3
-  InChI: InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)
+  InChI: 'InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)'
   InChIKey: BDAGIHXWWSANSR-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2629,7 +2629,7 @@ Hg0:
   DD_Hstar: 0.11
   Formula: 'Hg'
   FullName: Elemental mercury
-  InChI: InChI=1S/Hg
+  InChI: 'InChI=1S/Hg'
   InChIKey: QSHDDOUJBYECFT-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2652,7 +2652,7 @@ Hg_CHEM_PROP: &HgChemProperties
 HgBr:
   FullName: Bromidomercury(I)
   Formula: HgBr
-  InChI: InChI=1S/BrH.Hg/h1H;/q;+1/p-1
+  InChI: 'InChI=1S/BrH.Hg/h1H;/q;+1/p-1'
   InChIKey: RSBFLMXMTDFOBK-UHFFFAOYSA-M
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2664,7 +2664,7 @@ HgBrNO2:
   << : *HgChemProperties
   FullName: syn-Bromido(nitrito-kO)mercury(II)
   Formula: BrHgONO
-  InChI: InChI=1S/BrH.Hg.HNO2/c;;2-1-3/h1H;;(H,2,3)/q;+2;/p-2
+  InChI: 'InChI=1S/BrH.Hg.HNO2/c;;2-1-3/h1H;;(H,2,3)/q;+2;/p-2'
   InChIKey: IZLSXKHBVFEGMQ-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2674,7 +2674,7 @@ HgBrHO2:
   << : *HgChemProperties
   FullName: Bromido(hydroperoxo)mercury(II)
   Formula:  BrHgOOH
-  InChI: InChI=1S/BrH.Hg.H2O2/c;;1-2/h1H;;1-2H/q;+2;/p-2
+  InChI: 'InChI=1S/BrH.Hg.H2O2/c;;1-2/h1H;;1-2H/q;+2;/p-2'
   InChIKey: YMTBFKAYSUWNOC-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2684,7 +2684,7 @@ HgBrBrO:
   << : *HgChemProperties
   FullName: Bromido(hypobromito-kO)mercury(II)
   Formula: BrHgOBr
-  InChI: InChI=1S/BrO.BrH.Hg/c1-2;;/h;1H;/q-1;;+2/p-1
+  InChI: 'InChI=1S/BrO.BrH.Hg/c1-2;;/h;1H;/q-1;;+2/p-1'
   InChIKey: CQAGUQYOGWRWOH-UHFFFAOYSA-M
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2694,7 +2694,7 @@ HgBrClO:
   << : *HgChemProperties
   FullName: Bromido(hypochlorito-kO)mercury(II)
   Formula: BrHgOCl
-  InChI: InChI=1S/BrH.ClO.Hg/c;1-2;/h1H;;/q;-1;+2/p-1
+  InChI: 'InChI=1S/BrH.ClO.Hg/c;1-2;/h1H;;/q;-1;+2/p-1'
   InChIKey: DMPVLAPKKXCBRF-UHFFFAOYSA-M
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2703,7 +2703,7 @@ HgBrClO:
 HgBrO:
   FullName: Bromido(oxido)mercury(II) radical
   Formula: BrHgO
-  InChI: InChI=1S/BrH.Hg.O/h1H;;/q;+1;/p-1
+  InChI: 'InChI=1S/BrH.Hg.O/h1H;;/q;+1;/p-1'
   InChIKey: XAHGKEBCRVLEIG-UHFFFAOYSA-M
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2714,7 +2714,7 @@ HgBrOH:
   << : *HgChemProperties
   FullName: Bromido(hydroxido)mercury(II)
   Formula: BrHgOH
-  InChI: InChI=1S/BrH.Hg.H2O/h1H;;1H2/q;+2;/p-2
+  InChI: 'InChI=1S/BrH.Hg.H2O/h1H;;1H2/q;+2;/p-2'
   InChIKey: IRTGVDOAJPQAAL-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2725,7 +2725,7 @@ HgBr2:
   << : *HgChemProperties
   FullName: Dibromidomercury(II)
   Formula: HgBr2
-  InChI: InChI=1S/2BrH.Hg/h2*1H;/q;;+2/p-2
+  InChI: 'InChI=1S/2BrH.Hg/h2*1H;/q;;+2/p-2'
   InChIKey: NGYIMTKLQULBOO-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2734,7 +2734,7 @@ HgBr2:
 HgCl:
   FullName: Chloridomercury(I)
   Formula: HgCl
-  InChI: InChI=1S/ClH.Hg/h1H;/q;+1/p-1
+  InChI: 'InChI=1S/ClH.Hg/h1H;/q;+1/p-1'
   InChIKey: RCTYPNKXASFOBE-UHFFFAOYSA-M
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2747,7 +2747,7 @@ HgClNO2:
   << : *HgChemProperties
   FullName: syn-Chlorido(nitrito-kO)mercury(II)
   Formula: ClHgONO
-  InChI: InChI=1S/ClH.Hg.HNO2/c;;2-1-3/h1H;;(H,2,3)/q;+2;/p-2
+  InChI: 'InChI=1S/ClH.Hg.HNO2/c;;2-1-3/h1H;;(H,2,3)/q;+2;/p-2'
   InChIKey: SIMKTRUKFWJCJB-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2757,7 +2757,7 @@ HgClHO2:
   << : *HgChemProperties
   FullName: Chlorido(hydroperoxido)mercury(II)
   Formula: ClHgOOH
-  InChI: InChI=1S/ClH.Hg.H2O2/c;;1-2/h1H;;1-2H/q;+2;/p-2
+  InChI: 'InChI=1S/ClH.Hg.H2O2/c;;1-2/h1H;;1-2H/q;+2;/p-2'
   InChIKey: ICAXEFAVKNAEHH-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2767,7 +2767,7 @@ HgClClO:
   << : *HgChemProperties
   FullName: Chlorido(hypochlorito-kO)mercury(II)
   Formula: ClHgOCl
-  InChI: InChI=1S/ClO.ClH.Hg/c1-2;;/h;1H;/q-1;;+2/p-1
+  InChI: 'InChI=1S/ClO.ClH.Hg/c1-2;;/h;1H;/q-1;;+2/p-1'
   InChIKey: DPCYKHMKNKVRIS-UHFFFAOYSA-M
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2777,7 +2777,7 @@ HgClBrO:
   << : *HgChemProperties
   FullName: Chlorido(hypobromito-kO)mercury(II)
   Formula: ClHgOBr
-  InChI: InChI=1S/BrO.ClH.Hg/c1-2;;/h;1H;/q-1;;+2/p-1
+  InChI: 'InChI=1S/BrO.ClH.Hg/c1-2;;/h;1H;/q-1;;+2/p-1'
   InChIKey: SVAAMLKKWPZFPV-UHFFFAOYSA-M
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2787,7 +2787,7 @@ HgClBr:
   << : *HgChemProperties
   FullName: Bromidochloridomercury(II)
   Formula: HgBrCl
-  InChI: InChI=1S/BrH.ClH.Hg/h2*1H;/q;;+2/p-2
+  InChI: 'InChI=1S/BrH.ClH.Hg/h2*1H;/q;;+2/p-2'
   InChIKey: UEMYKCIZQBPSBX-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2796,7 +2796,7 @@ HgClBr:
 HgClO:
   FullName: Chlorido(oxido)mercury(II) radical
   Formula: ClHgO
-  InChI: InChI=1S/ClH.Hg.O/h1H;;/q;+1;/p-1
+  InChI: 'InChI=1S/ClH.Hg.O/h1H;;/q;+1;/p-1'
   InChIKey: UZOZHPQLEPEYBI-UHFFFAOYSA-M
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2807,7 +2807,7 @@ HgClOH:
   << : *HgChemProperties
   FullName: Chlorido(hydroxido)mercury(II)
   Formula: ClHgOH
-  InChI: InChI=1S/ClH.Hg.H2O/h1H;;1H2/q;+2;/p-2
+  InChI: 'InChI=1S/ClH.Hg.H2O/h1H;;1H2/q;+2;/p-2'
   InChIKey: TWPJWWZLHMWVEN-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2817,7 +2817,7 @@ HgClOH:
 HgOH:
   FullName: Hydroxidomercury(I)
   Formula: HgOH
-  InChI: InChI=1S/Hg.H2O/h;1H2/q+1;/p-1
+  InChI: 'InChI=1S/Hg.H2O/h;1H2/q+1;/p-1'
   InChIKey: MTAGIWZLHXMRFR-UHFFFAOYSA-M
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2828,7 +2828,7 @@ HgOH:
 HgOHO:
   FullName: Hydroxido(oxido)mercury(II) radical
   Formula: HOHgO
-  InChI: InChI=1S/Hg.H2O.O/h;1H2;/q+1;;/p-1
+  InChI: 'InChI=1S/Hg.H2O.O/h;1H2;/q+1;;/p-1'
   InChIKey: KRUCXZZJICRIEH-UHFFFAOYSA-M
   Is_Gas: true
   Is_lumpedSpc: false
@@ -2839,7 +2839,7 @@ HgOHNO2:
   << : *HgChemProperties
   FullName: syn-Hydroxido(nitrito-kO)mercury(II)
   Formula: HOHgONO
-  InChI: InChI=1S/Hg.HNO2.H2O/c;2-1-3;/h;(H,2,3);1H2/q+2;;/p-2
+  InChI: 'InChI=1S/Hg.HNO2.H2O/c;2-1-3;/h;(H,2,3);1H2/q+2;;/p-2'
   InChIKey: RPNQEANOXMFTQJ-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2849,7 +2849,7 @@ HgOHHO2:
   << : *HgChemProperties
   FullName: Hydroperoxo(hydroxido)mercury(II)
   Formula: HOHgOOH
-  InChI: InChI=1S/Hg.H2O2.H2O/c;1-2;/h;1-2H;1H2/q+2;;/p-2
+  InChI: 'InChI=1S/Hg.H2O2.H2O/c;1-2;/h;1-2H;1H2/q+2;;/p-2'
   InChIKey: XATWENNZZIPLEB-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2859,7 +2859,7 @@ HgOHClO:
   << : *HgChemProperties
   FullName: Hydroxido(hypochlorito-kO)mercury(II)
   Formula: HOHgOCl
-  InChI: InChI=1S/ClO.Hg.H2O/c1-2;;/h;;1H2/q-1;+2;/p-1
+  InChI: 'InChI=1S/ClO.Hg.H2O/c1-2;;/h;;1H2/q-1;+2;/p-1'
   InChIKey: YFWXSXOSZGQEKA-UHFFFAOYSA-M
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2870,7 +2870,7 @@ HgOHBrO:
   << : *HgChemProperties
   FullName: Hydroxido(hypobromito-kO)mercury(II)
   Formula: HOHgOBr
-  InChI: InChI=1S/BrO.Hg.H2O/c1-2;;/h;;1H2/q-1;+2;/p-1
+  InChI: 'InChI=1S/BrO.Hg.H2O/c1-2;;/h;;1H2/q-1;+2;/p-1'
   InChIKey: ZBPWMPUMEVNKIA-UHFFFAOYSA-M
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2880,7 +2880,7 @@ HgOHOH:
   << : *HgChemProperties
   FullName: Dihydroxidomercury(II)
   Formula: HOHgOH
-  InChI: InChI=1S/Hg.2H2O/h;2*1H2/q+2;;/p-2
+  InChI: 'InChI=1S/Hg.2H2O/h;2*1H2/q+2;;/p-2'
   InChIKey: VLKKXDVIWIBHHS-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2890,7 +2890,7 @@ HgCl2:
   << : *HgChemProperties
   FullName: Dichloridomercury(II)
   Formula: HgCl2
-  InChI: InChI=1S/2ClH.Hg/h2*1H;/q;;+2/p-2
+  InChI: 'InChI=1S/2ClH.Hg/h2*1H;/q;;+2/p-2'
   InChIKey: LWJROJCJINYWOX-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -2938,7 +2938,7 @@ HI:
   FullName: Hydrogen iodide
   Henry_CR: 3.1872e+3
   Henry_K0: 7.43e+13
-  InChI: InChI=1S/HI/h1H
+  InChI: 'InChI=1S/HI/h1H'
   InChIKey: XMBWDFGMSWQBCA-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2955,7 +2955,7 @@ HMHP:
   FullName: Hydroxymethyl hydroperoxide
   Henry_CR: 5200.0
   Henry_K0: 1.3e+6
-  InChI: InChI=1S/CH4O3/c2-1-4-3/h2-3H,1H2
+  InChI: 'InChI=1S/CH4O3/c2-1-4-3/h2-3H,1H2'
   InChIKey: NEZWFWIACBUQMN-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2973,7 +2973,7 @@ HMML:
   FullName: hydroxymethyl-methyl-a-lactone
   Henry_CR: 7200.0
   Henry_K0: 1.2e+5
-  InChI: InChI=1S/C4H6O3/c1-4(2-5)3(6)7-4/h5H,2H2,1H3
+  InChI: 'InChI=1S/C4H6O3/c1-4(2-5)3(6)7-4/h5H,2H2,1H3'
   InChIKey: GZBUICGDPKIUBB-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -2991,7 +2991,7 @@ HMS:
   DD_Hstar: 0.0
   Formula: HOCH2SO3-
   FullName: Hydroxymethanesulfonate
-  InChI: InChI=1S/CH4O4S/c2-1-6(3,4)5/h2H,1H2,(H,3,4,5)/p-1
+  InChI: 'InChI=1S/CH4O4S/c2-1-6(3,4)5/h2H,1H2,(H,3,4,5)/p-1'
   InChIKey: DETXZQGDWUJKMO-UHFFFAOYSA-M
   Is_Aerosol: true
   Is_DryDep: true
@@ -3007,7 +3007,7 @@ HNO2:
   Background_VV: 4.0e-15
   Formula: HNO2
   FullName: Nitrous acid
-  InChI: InChI=1S/HNO2/c2-1-3/h(H,2,3)
+  InChI: 'InChI=1S/HNO2/c2-1-3/h(H,2,3)'
   InChIKey: IOVCWXUNBOPUCH-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -3023,7 +3023,7 @@ HNO3:
   FullName: Nitric acid
   Henry_CR: 7400.0
   Henry_K0: 8.3e+4
-  InChI: InChI=1S/HNO3/c2-1(3)4/h(H,2,3,4)
+  InChI: 'InChI=1S/HNO3/c2-1(3)4/h(H,2,3,4)'
   InChIKey: GRYLNZFGIOXLOG-UHFFFAOYSA-N
   Is_DryAlt: true
   Is_DryDep: true
@@ -3044,7 +3044,7 @@ HNO4:
   Background_VV: 4.0e-15
   Formula: HNO4
   FullName: Peroxynitric acid
-  InChI: InChI=1S/HNO4/c2-1(3)5-4/h4H
+  InChI: 'InChI=1S/HNO4/c2-1(3)5-4/h4H'
   InChIKey: UUZZMWZGAZGXSF-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -3056,7 +3056,7 @@ HO2:
   Background_VV: 4.0e-15
   Formula: HO2
   FullName: Hydroperoxyl radical
-  InChI: InChI=1S/HO2/c1-2/h1H
+  InChI: 'InChI=1S/HO2/c1-2/h1H'
   InChIKey: OUUQCZGPVNCOIJ-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -3071,7 +3071,7 @@ HOBr:
   FullName: Hypobromous acid
   Henry_CR: 4000.0
   Henry_K0: 1.3e+3
-  InChI: InChI=1S/BrHO/c1-2/h2H
+  InChI: 'InChI=1S/BrHO/c1-2/h2H'
   InChIKey: CUILPNURFADTPE-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3089,7 +3089,7 @@ HOCl:
   FullName: Hypochlorous acid
   Henry_CR: 5900.0
   Henry_K0: 6.50e+2
-  InChI: InChI=1S/ClHO/c1-2/h2H
+  InChI: 'InChI=1S/ClHO/c1-2/h2H'
   InChIKey: QWPPOHNGKGFGJK-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3107,7 +3107,7 @@ HOI:
   FullName: Hypoiodous acid
   Henry_CR: 8371.0
   Henry_K0: 1.54e+4
-  InChI: InChI=1S/HIO/c1-2/h2H
+  InChI: 'InChI=1S/HIO/c1-2/h2H'
   InChIKey: GEOVEUCEIQCBKH-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3137,7 +3137,7 @@ HPALD1:
   DD_Hstar: 4.0e+4
   Formula: C5H8O3
   FullName: d-4,1-C5-hydroperoxyaldehyde
-  InChI: InChI=1S/C5H8O3/c1-5(4-6)2-3-8-7/h2,4,7H,3H2,1H3/b5-2-
+  InChI: 'InChI=1S/C5H8O3/c1-5(4-6)2-3-8-7/h2,4,7H,3H2,1H3/b5-2-'
   InChIKey: DWMPFYPXEBRYFV-DJWKRKHSSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3158,7 +3158,7 @@ HPALD2:
   DD_Hstar: 4.0e+4
   Formula: C5H8O3
   FullName: d-1,4-C5-hydroperoxyaldehyde
-  InChI: InChI=1S/C5H8O3/c1-5(2-3-6)4-8-7/h2-3,7H,4H2,1H3/b5-2-
+  InChI: 'InChI=1S/C5H8O3/c1-5(2-3-6)4-8-7/h2-3,7H,4H2,1H3/b5-2-'
   InChIKey: BPZRGIZJNCBMEK-DJWKRKHSSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3179,7 +3179,7 @@ HPALD3:
   DD_Hstar: 4.0e+4
   Formula: C5H8O3
   FullName: b-2,1-C5-hydroperoxyaldehyde
-  InChI: InChI=1S/C5H8O3/c1-3-5(2,4-6)8-7/h3-4,7H,1H2,2H3
+  InChI: 'InChI=1S/C5H8O3/c1-3-5(2,4-6)8-7/h3-4,7H,1H2,2H3'
   InChIKey: TUGVYUMKOFIAGE-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3193,7 +3193,7 @@ HPALD4:
   DD_Hstar: 4.0e+4
   Formula: C5H8O3
   FullName: b-3,4-C5-hydroperoxyaldehyde
-  InChI: InChI=1S/C5H8O3/c1-4(2)5(3-6)8-7/h3,5,7H,1H2,2H3
+  InChI: 'InChI=1S/C5H8O3/c1-4(2)5(3-6)8-7/h3,5,7H,1H2,2H3'
   InChIKey: CZLMDGGNHQPRPK-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3209,7 +3209,7 @@ HPETHNL:
   FullName: Hydroperoxy ethanal
   Henry_CR: 4600.0
   Henry_K0: 4.1e+4
-  InChI: InChI=1S/C2H4O3/c3-1-2-5-4/h1,4H,2H2
+  InChI: 'InChI=1S/C2H4O3/c3-1-2-5-4/h1,4H,2H2'
   InChIKey: TUJPSEFVDYHSJJ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3223,7 +3223,7 @@ HPETHNL:
 HSO3m:
   Formula: HSO3-
   FullName: Hydrogen sulfite
-  InChI: InChI=1S/H2O3S/c1-4(2)3/h(H2,1,2,3)/p-1
+  InChI: 'InChI=1S/H2O3S/c1-4(2)3/h(H2,1,2,3)/p-1'
   InChIKey: LSNNMFCWUKXFEE-UHFFFAOYSA-M
   Is_Gas: true
   Is_lumpedSpc: false
@@ -3233,7 +3233,7 @@ HSO3m:
 I:
   Formula: I
   FullName: Atomic iodine
-  InChI: InChI=1S/I
+  InChI: 'InChI=1S/I'
   InChIKey: ZCYVEMRRCGMTRW-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -3247,7 +3247,7 @@ I2:
   FullName: Molecular iodine
   Henry_CR: 7.5074e+3
   Henry_K0: 2.7
-  InChI: InChI=1S/I2/c1-2
+  InChI: 'InChI=1S/I2/c1-2'
   InChIKey: PNDPGZBMCMUPRI-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3265,7 +3265,7 @@ I2O2:
   FullName: Diiodine dioxide
   Henry_CR: 1.89e+4
   Henry_K0: 1.0e+20
-  InChI: InChI=1S/I2O2/c1-4-2-3
+  InChI: 'InChI=1S/I2O2/c1-4-2-3'
   InChIKey: MJDNFXKNBWCCKE-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3283,7 +3283,7 @@ I2O3:
   FullName: Diiodine trioxide
   Henry_CR: 1.34e+4
   Henry_K0: 1.0e+20
-  InChI: InChI=1S/I2O3/c1-5-2(3)4
+  InChI: 'InChI=1S/I2O3/c1-5-2(3)4'
   InChIKey: NMNCVPKLBXOKQA-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3301,7 +3301,7 @@ I2O4:
   FullName: Diiodine tetraoxide
   Henry_CR: 1.34e+4
   Henry_K0: 1.0e+20
-  InChI: InChI=1S/I2O4/c3-1-6-2(4)5
+  InChI: 'InChI=1S/I2O4/c3-1-6-2(4)5'
   InChIKey: XHTWXUOEQMOFEJ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3319,7 +3319,7 @@ IBr:
   FullName: Iodine monobromide
   Henry_CR: 4.9167e+3
   Henry_K0: 2.4e+1
-  InChI: InChI=1S/BrI/c1-2
+  InChI: 'InChI=1S/BrI/c1-2'
   InChIKey: CBEQRNSPHCCXSH-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3357,7 +3357,7 @@ ICHE:
 ICHOO:
   Formula: C5H9O5
   FullName: ISOP1OH2OO3CO4OH peroxy radical from delta-IEPOX and RIPB oxidation
-  InChI: InChI=1S/C5H9O5/c1-5(3-7,10-9)4(8)2-6/h6-7H,2-3H2,1H3
+  InChI: 'InChI=1S/C5H9O5/c1-5(3-7,10-9)4(8)2-6/h6-7H,2-3H2,1H3'
   InChIKey: QGKPQGBKJXFNGV-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -3371,7 +3371,7 @@ ICl:
   FullName: Iodine monochloride
   Henry_CR: 2.1055e+3
   Henry_K0: 1.11e+2
-  InChI: InChI=1S/ClI/c1-2
+  InChI: 'InChI=1S/ClI/c1-2'
   InChIKey: QZRGKCOWNLSUDK-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3580,7 +3580,7 @@ IEPOXA:
   FullName: trans-Beta isoprene epoxydiol
   Henry_CR: 0.0
   Henry_K0: 8.0e+7
-  InChI: InChI=1S/C5H10O3/c1-5(3-7)4(2-6)8-5/h4,6-7H,2-3H2,1H3/t4-,5-/m1/s1
+  InChI: 'InChI=1S/C5H10O3/c1-5(3-7)4(2-6)8-5/h4,6-7H,2-3H2,1H3/t4-,5-/m1/s1'
   InChIKey: FLVAIUDBQNOKHB-RFZPGFLSSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3593,7 +3593,7 @@ IEPOXA:
 IEPOXAOO:
   Formula: C5H9O5
   FullName: ISOP1CO2OO3OH4OH peroxy radical from beta-IEPOX oxidation
-  InChI: InChI=1S/C5H9O5/c1-5(3-7,10-9)4(8)2-6/h3-4,6,8H,2H2,1H3
+  InChI: 'InChI=1S/C5H9O5/c1-5(3-7,10-9)4(8)2-6/h3-4,6,8H,2H2,1H3'
   InChIKey: PLECCGUGRAAFBS-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -3607,7 +3607,7 @@ IEPOXB:
   FullName: cis-Beta isoprene epoxydiol
   Henry_CR: 0.0
   Henry_K0: 8.0e+7
-  InChI: InChI=1S/C5H10O3/c1-5(3-7)4(2-6)8-5/h4,6-7H,2-3H2,1H3/t4-,5+/m0/s1
+  InChI: 'InChI=1S/C5H10O3/c1-5(3-7)4(2-6)8-5/h4,6-7H,2-3H2,1H3/t4-,5+/m0/s1'
   InChIKey: FLVAIUDBQNOKHB-CRCLSJGQSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3620,7 +3620,7 @@ IEPOXB:
 IEPOXBOO:
   Formula: C5H9O5
   FullName: ISOP1OH2OH3OO4CO peroxy radical from beta-IEPOX oxidation
-  InChI: InChI=1S/C5H9O5/c1-5(8,3-7)4(2-6)10-9/h2,4,7-8H,3H2,1H3
+  InChI: 'InChI=1S/C5H9O5/c1-5(8,3-7)4(2-6)10-9/h2,4,7-8H,3H2,1H3'
   InChIKey: WJBOZRWMTPBFJC-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -3654,7 +3654,7 @@ IHN1:
   FullName: Isoprene-d-4-hydroxy-1-nitrate
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
-  InChI: InChI=1S/C5H9NO4/c1-5(2-3-7)4-10-6(8)9/h2,7H,3-4H2,1H3
+  InChI: 'InChI=1S/C5H9NO4/c1-5(2-3-7)4-10-6(8)9/h2,7H,3-4H2,1H3'
   InChIKey: IDJHVSOIJITEQU-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3672,7 +3672,7 @@ IHN2:
   FullName: Isoprene-b-1-hydroxy-2-nitrate
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
-  InChI: InChI=1S/C5H9NO4/c1-3-5(2,4-7)10-6(8)9/h3,7H,1,4H2,2H3
+  InChI: 'InChI=1S/C5H9NO4/c1-3-5(2,4-7)10-6(8)9/h3,7H,1,4H2,2H3'
   InChIKey: CIXVZPWFWFMUOH-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3690,7 +3690,7 @@ IHN3:
   FullName: Isoprene-b-4-hydroxy-3-nitrate
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
-  InChI: InChI=1S/C5H9NO4/c1-4(2)5(3-7)10-6(8)9/h5,7H,1,3H2,2H3
+  InChI: 'InChI=1S/C5H9NO4/c1-4(2)5(3-7)10-6(8)9/h5,7H,1,3H2,2H3'
   InChIKey: PYTOMGVARIWPAT-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3708,7 +3708,7 @@ IHN4:
   FullName: Isoprene-d-1-hydroxy-4-nitrate
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
-  InChI: InChI=1S/C5H9NO4/c1-5(4-7)2-3-10-6(8)9/h2,7H,3-4H2,1H3
+  InChI: 'InChI=1S/C5H9NO4/c1-5(4-7)2-3-10-6(8)9/h2,7H,3-4H2,1H3'
   InChIKey: ISDFXKLTMWDHJL-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3843,7 +3843,7 @@ INDIOL:
 INO:
   Formula: INO
   FullName: Nitrosyl iodide
-  InChI: InChI=1S/INO/c1-2-3
+  InChI: 'InChI=1S/INO/c1-2-3'
   InChIKey: VBAXOVGEFYCYMW-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -3916,7 +3916,7 @@ INPD:
 IO:
   Formula: IO
   FullName: Iodine monoxide
-  InChI: InChI=1S/IO/c1-2
+  InChI: 'InChI=1S/IO/c1-2'
   InChIKey: AFSVSXMRDKPOEW-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -3946,7 +3946,7 @@ IONO:
   FullName: Nitryl iodide
   Henry_CR: 7.2404e+3
   Henry_K0: 3.0e-1
-  InChI: InChI=1S/INO2/c1-2(3)4
+  InChI: 'InChI=1S/INO2/c1-2(3)4'
   InChIKey: CTBNYRDNMZZICP-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3964,7 +3964,7 @@ IONO2:
   FullName: Iodine nitrate
   Henry_CR: 3.98e+3
   Henry_K0: 1.0e+20
-  InChI: InChI=1S/INO3/c1-5-2(3)4
+  InChI: 'InChI=1S/INO3/c1-5-2(3)4'
   InChIKey: CCJHDZZUWZIVJF-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -3982,7 +3982,7 @@ IPRNO3:
   FullName: Isopropyl nitrate
   Henry_CR: 5400.0
   Henry_K0: 0.79
-  InChI: InChI=1S/C3H7NO3/c1-3(2)7-4(5)6/h3H,1-2H3
+  InChI: 'InChI=1S/C3H7NO3/c1-3(2)7-4(5)6/h3H,1-2H3'
   InChIKey: GAPFWGOSHOCNBM-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4013,7 +4013,7 @@ ISOP:
   FullName: Isoprene
   Henry_CR: 4400.0
   Henry_K0: 3.45e-2
-  InChI: InChI=1S/C5H8/c1-4-5(2)3/h4H,1-2H2,3H3
+  InChI: 'InChI=1S/C5H8/c1-4-5(2)3/h4H,1-2H2,3H3'
   InChIKey: RRHGJUQNOFWUDK-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -4170,7 +4170,7 @@ LIMAL:
   FullName: Aldehyde from limonene
   Henry_CR: 6039.0
   Henry_K0: 1.0e+3
-  InChI: InChI=1S/C10H16O2/c1-8(2)10(6-7-11)5-4-9(3)12/h7,10H,1,4-6H2,2-3H3
+  InChI: 'InChI=1S/C10H16O2/c1-8(2)10(6-7-11)5-4-9(3)12/h7,10H,1,4-6H2,2-3H3'
   InChIKey: OGCGCISRMFSLTC-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4251,7 +4251,7 @@ LIMO:
   FullName: Limonene
   Henry_CR: 0.0
   Henry_K0: 7.0e-2
-  InChI: InChI=1S/C10H16/c1-8(2)10-6-4-9(3)5-7-10/h4,10H,1,5-7H2,2-3H3
+  InChI: 'InChI=1S/C10H16/c1-8(2)10-6-4-9(3)5-7-10/h4,10H,1,5-7H2,2-3H3'
   InChIKey: XMGQYMWWDOXHJM-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4400,7 +4400,7 @@ MACR:
   FullName: Methacrolein
   Henry_CR: 4300.0
   Henry_K0: 4.86
-  InChI: InChI=1S/C4H6O/c1-4(2)3-5/h3H,1H2,2H3
+  InChI: 'InChI=1S/C4H6O/c1-4(2)3-5/h3H,1H2,2H3'
   InChIKey: STNJBCKSHOAVAJ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4412,7 +4412,7 @@ MACR:
 MACR1OO:
   Formula: CH2=C(CH3)C(O)OO
   FullName: Peroxyacyl radical from MACR + OH
-  InChI: InChI=1S/C4H5O3/c1-3(2)4(5)7-6/h1H2,2H3
+  InChI: 'InChI=1S/C4H5O3/c1-3(2)4(5)7-6/h1H2,2H3'
   InChIKey: DLIMDSINNMMVHE-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -4437,7 +4437,7 @@ MACR1OOH:
 MACRNO2:
   Formula: C4H6NO7
   FullName: Hydroxy-nitrooxy-methylpropionyl peroxy radical
-  InChI: InChI=1S/C4H6NO7/c1-4(2-6,3(7)11-10)12-5(8)9/h6H,2H2,1H3
+  InChI: 'InChI=1S/C4H6NO7/c1-4(2-6,3(7)11-10)12-5(8)9/h6H,2H2,1H3'
   InChIKey: RWPAECNMNLCFDT-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -4451,7 +4451,7 @@ MAP:
   FullName: Peroxyacetic acid
   Henry_CR: 5300.0
   Henry_K0: 8.4e+2
-  InChI: InChI=1S/C2H4O3/c1-2(3)5-4/h4H,1H3
+  InChI: 'InChI=1S/C2H4O3/c1-2(3)5-4/h4H,1H3'
   InChIKey: KFSLWBXXFJQRDL-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4465,7 +4465,7 @@ MAP:
 MCO3:
   Formula: CH3C(O)OO
   FullName: Peroxyacetyl radical
-  InChI: InChI=1S/C2H3O3/c1-2(3)5-4/h1H3
+  InChI: 'InChI=1S/C2H3O3/c1-2(3)5-4/h1H3'
   InChIKey: ZBQKPDHUDKSCRS-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -4479,7 +4479,7 @@ MCRDH:
   FullName: Dihydroxy-methacrolein
   Henry_CR: 7200.0
   Henry_K0: 1.4e+6
-  InChI: InChI=1S/C4H8O3/c1-4(7,2-5)3-6/h2,6-7H,3H2,1H3
+  InChI: 'InChI=1S/C4H8O3/c1-4(7,2-5)3-6/h2,6-7H,3H2,1H3'
   InChIKey: JBCPUXACCOWZEB-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4517,7 +4517,7 @@ MCRHN:
   FullName: 3-hydroxy-2-nitrate from MACR
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
-  InChI: InChI=1S/C4H7NO5/c1-4(2-6,3-7)10-5(8)9/h2,7H,3H2,1H3
+  InChI: 'InChI=1S/C4H7NO5/c1-4(2-6,3-7)10-5(8)9/h2,7H,3H2,1H3'
   InChIKey: ALINXPRBVMXOGH-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4535,7 +4535,7 @@ MCRHNB:
   FullName: 2-hydroxy-3-nitrate from MACR
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
-  InChI: InChI=1S/C4H7NO5/c1-4(7,2-6)3-10-5(8)9/h2,7H,3H2,1H3
+  InChI: 'InChI=1S/C4H7NO5/c1-4(7,2-6)3-10-5(8)9/h2,7H,3H2,1H3'
   InChIKey: DLZDCWJOERFHAS-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4570,7 +4570,7 @@ MCRHP:
 MCROHOO:
   Formula: C4H7O4
   FullName: Peroxy radical from MACR + OH
-  InChI: InChI=1S/C4H7O4/c1-4(2-5,3-6)8-7/h2,6H,3H2,1H3
+  InChI: 'InChI=1S/C4H7O4/c1-4(2-5,3-6)8-7/h2,6H,3H2,1H3'
   InChIKey: VXPZASQQDXRJKS-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -4598,7 +4598,7 @@ MDL:
   FullName: Methanediol
   Henry_CR: 5200.0
   Henry_K0: 8.1e+5
-  InChI: InChI=1S/CH4O2/c2-1-3/h2-3H,1H2
+  InChI: 'InChI=1S/CH4O2/c2-1-3/h2-3H,1H2'
   InChIKey: CKFGINPQOCXMAZ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4611,7 +4611,7 @@ MDL:
 MEKCO3:
   Formula: C3H5O4
   FullName: 3-Hydroxypropionyl peroxy radical (from KO2)
-  InChI: InChI=1S/C3H5O4/c4-2-1-3(5)7-6/h4H,1-2H2
+  InChI: 'InChI=1S/C3H5O4/c4-2-1-3(5)7-6/h4H,1-2H2'
   InChIKey: IVLKWQHRWOCZBQ-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -4623,7 +4623,7 @@ MEK:
   FullName: Methyl Ethyl Ketone
   Henry_CR: 5700.0
   Henry_K0: 1.82e+1
-  InChI: InChI=1S/C4H8O/c1-3-4(2)5/h3H2,1-2H3
+  InChI: 'InChI=1S/C4H8O/c1-3-4(2)5/h3H2,1-2H3'
   InChIKey: ZWEHNKRNPOVVGH-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -4640,7 +4640,7 @@ MEKPN:
   FullName: MEK peroxyacetyl nitrate
   Henry_CR: 5700.0
   Henry_K0: 2.94
-  InChI: InChI=1S/C3H5NO6/c5-2-1-3(6)9-10-4(7)8/h5H,1-2H2
+  InChI: 'InChI=1S/C3H5NO6/c5-2-1-3(6)9-10-4(7)8/h5H,1-2H2'
   InChIKey: ZDHDBTZUUXEIQG-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4657,7 +4657,7 @@ MENO3:
   FullName: Methyl nitrate
   Henry_CR: 4700.0
   Henry_K0: 1.1e+1
-  InChI: InChI=1S/CH3NO3/c1-5-2(3)4/h1H3
+  InChI: 'InChI=1S/CH3NO3/c1-5-2(3)4/h1H3'
   InChIKey: LRMHVVPPGGOAJQ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4709,7 +4709,7 @@ MGLY:
   FullName: Methylglyoxal
   Henry_CR: 6200.0
   Henry_K0: 3.24e+4
-  InChI: InChI=1S/C3H4O2/c1-3(5)2-4/h2H,1H3
+  InChI: 'InChI=1S/C3H4O2/c1-3(5)2-4/h2H,1H3'
   InChIKey: AIJULSRZWUXGPQ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4742,7 +4742,7 @@ MO2:
   Background_VV: 4.0e-15
   Formula: CH3O2
   FullName: Methylperoxy radical
-  InChI: InChI=1S/CH3O2/c1-3-2/h1H3
+  InChI: 'InChI=1S/CH3O2/c1-3-2/h1H3'
   InChIKey: WTFNSXYULBQCQV-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -4756,7 +4756,7 @@ MOH:
   FullName: Methanol
   Henry_CR: 5600.0
   Henry_K0: 2.03e+2
-  InChI: InChI=1S/CH4O/c1-2/h2H,1H3
+  InChI: 'InChI=1S/CH4O/c1-2/h2H,1H3'
   InChIKey: OKKJLVBELUTLKV-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4850,7 +4850,7 @@ MP:
   FullName: Methyl hydro peroxide
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
-  InChI: InChI=1S/CH4O2/c1-3-2/h2H,1H3
+  InChI: 'InChI=1S/CH4O2/c1-3-2/h2H,1H3'
   InChIKey: MEUKEBNAABNAEX-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -4867,7 +4867,7 @@ MPAN:
   FullName: Peroxymethacroyl nitrate (PMN)
   Henry_CR: 0.0
   Henry_K0: 1.72
-  InChI: InChI=1S/C4H5NO5/c1-3(2)4(6)9-10-5(7)8/h1H2,2H3
+  InChI: 'InChI=1S/C4H5NO5/c1-3(2)4(6)9-10-5(7)8/h1H2,2H3'
   InChIKey: LLZWPQFQEBKRLX-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4882,7 +4882,7 @@ MPN:
   FullName: Methyl peroxy nitrate
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
-  InChI: InChI=1S/CH3NO4/c1-5-6-2(3)4/h1H3
+  InChI: 'InChI=1S/CH3NO4/c1-5-6-2(3)4/h1H3'
   InChIKey: LCFGXMPUQSXLCQ-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -4899,7 +4899,7 @@ MSA:
   DD_Hstar: 0.0
   Formula: CH4SO3
   FullName: Methyl sulfonic acid
-  InChI: InChI=1S/CH4O3S/c1-5(2,3)4/h1H3,(H,2,3,4)
+  InChI: 'InChI=1S/CH4O3S/c1-5(2,3)4/h1H3,(H,2,3,4)'
   InChIKey: AFVFQIVMOAPDHO-UHFFFAOYSA-N
   Is_Aerosol: true
   Is_DryDep: true
@@ -4956,7 +4956,7 @@ MVK:
   FullName: Methyl vinyl ketone
   Henry_CR: 4800.0
   Henry_K0: 2.63e+1
-  InChI: InChI=1S/C4H6O/c1-3-4(2)5/h3H,1H2,2H3
+  InChI: 'InChI=1S/C4H6O/c1-3-4(2)5/h3H,1H2,2H3'
   InChIKey: FUSUHKVFWTUUBE-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4974,7 +4974,7 @@ MVKDH:
   FullName: dihydroxy-MVK
   Henry_CR: 7200.0
   Henry_K0: 1.4e+6
-  InChI: InChI=1S/C4H8O3/c1-3(6)4(7)2-5/h4-5,7H,2H2,1H3
+  InChI: 'InChI=1S/C4H8O3/c1-3(6)4(7)2-5/h4-5,7H,2H2,1H3'
   InChIKey: SEYLPRWNVFCVRQ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -4991,7 +4991,7 @@ MVKHC:
   FullName: MVK hydroxy-carbonyl
   Henry_CR: 7200.0
   Henry_K0: 1.4e+6
-  InChI: InChI=1S/C4H6O3/c1-3(6)4(7)2-5/h5H,2H2,1H3
+  InChI: 'InChI=1S/C4H6O3/c1-3(6)4(7)2-5/h5H,2H2,1H3'
   InChIKey: NXIVQSJQXMAXJR-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -5051,7 +5051,7 @@ MVKN:
   FullName: Hydroxynitrate from MVK
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
-  InChI: InChI=1S/C4H7NO5/c1-3(7)4(2-6)10-5(8)9/h4,6H,2H2,1H3
+  InChI: 'InChI=1S/C4H7NO5/c1-3(7)4(2-6)10-5(8)9/h4,6H,2H2,1H3'
   InChIKey: SCJOQBCZNBCTOQ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -5082,7 +5082,7 @@ MVKPC:
   FullName: MVK hydroperoxy-carbonyl
   Henry_CR: 7200.0
   Henry_K0: 1.4e+6
-  InChI: InChI=1S/C4H6O4/c1-3(6)4(2-5)8-7/h2,4,7H,1H3
+  InChI: 'InChI=1S/C4H6O4/c1-3(6)4(2-5)8-7/h2,4,7H,1H3'
   InChIKey: NOBUEMWCPQFCCN-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -5111,7 +5111,7 @@ N:
   Background_VV: 4.0e-20
   Formula: N
   FullName: Atomic nitrogen
-  InChI: InChI=1S/N
+  InChI: 'InChI=1S/N'
   InChIKey: QJGQUHMNIGDVPM-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -5122,7 +5122,7 @@ N2:
   Background_VV: 7.808e-1
   Formula: N2
   FullName: Molecular nitrogen
-  InChI: InChI=1S/N2/c1-2
+  InChI: 'InChI=1S/N2/c1-2'
   InChIKey: IJGRMHOSHXDMSA-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -5133,7 +5133,7 @@ N2O:
   Background_VV: 3.0e-7
   Formula: N2O
   FullName: Nitrous oxide
-  InChI: InChI=1S/N2O/c1-2-3
+  InChI: 'InChI=1S/N2O/c1-2-3'
   InChIKey: GQPLMRYTRLFLPF-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -5147,7 +5147,7 @@ N2O5:
   DD_Hstar: 1.0e+14
   Formula: N2O5
   FullName: Dinitrogen pentoxide
-  InChI: InChI=1S/N2O5/c3-1(4)7-2(5)6
+  InChI: 'InChI=1S/N2O5/c3-1(4)7-2(5)6'
   InChIKey: ZWWCURLKEXEFQT-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -5197,7 +5197,7 @@ NH3:
   Henry_CR_Luo: 4200.0
   Henry_K0: 3.3e+6
   Henry_K0_Luo: 59.78175
-  InChI: InChI=1S/H3N/h1H3
+  InChI: 'InChI=1S/H3N/h1H3'
   InChIKey: QGZKDVFQNNGYKY-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -5216,7 +5216,7 @@ NH4:
   DD_Hstar: 0.0
   Formula: NH4
   FullName: Ammonium
-  InChI: InChI=1S/H3N/h1H3/p+1
+  InChI: 'InChI=1S/H3N/h1H3/p+1'
   InChIKey: QGZKDVFQNNGYKY-UHFFFAOYSA-O
   Is_Aerosol: true
   Is_DryAlt: true
@@ -5255,7 +5255,7 @@ NIT:
   DD_Hstar: 0.0
   Formula: NO3
   FullName: Inorganic nitrate
-  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChI: 'InChI=1S/NO3/c2-1(3)4/q-1'
   InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
   Is_Aerosol: true
   Is_DryAlt: true
@@ -5275,7 +5275,7 @@ NITDbin1:
   Density: 2500.0
   Formula: NO3
   FullName: Nitrate on DSTbin1
-  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChI: 'InChI=1S/NO3/c2-1(3)4/q-1'
   InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5289,7 +5289,7 @@ NITDbin2:
   Density: 2500.0
   Formula: NO3
   FullName: Nitrate on DSTbin2
-  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChI: 'InChI=1S/NO3/c2-1(3)4/q-1'
   InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5303,7 +5303,7 @@ NITDbin3:
   Density: 2500.0
   Formula: NO3
   FullName: Nitrate on DSTbin3
-  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChI: 'InChI=1S/NO3/c2-1(3)4/q-1'
   InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5317,7 +5317,7 @@ NITDbin4:
   Density: 2500.0
   Formula: NO3
   FullName: Nitrate on DSTbin4
-  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChI: 'InChI=1S/NO3/c2-1(3)4/q-1'
   InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5331,7 +5331,7 @@ NITDbin5:
   Density: 2650.0
   Formula: NO3
   FullName: Nitrate on DSTbin5
-  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChI: 'InChI=1S/NO3/c2-1(3)4/q-1'
   InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5345,7 +5345,7 @@ NITDbin6:
   Density: 2650.0
   Formula: NO3
   FullName: Nitrate on DSTbin6
-  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChI: 'InChI=1S/NO3/c2-1(3)4/q-1'
   InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5359,7 +5359,7 @@ NITDbin7:
   Density: 2650.0
   Formula: NO3
   FullName: Nitrate on DSTbin7
-  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChI: 'InChI=1S/NO3/c2-1(3)4/q-1'
   InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5372,7 +5372,7 @@ NITs:
   << : *SALCproperties
   Formula: NO3
   FullName: Inorganic nitrates on surface of seasalt aerosol
-  InChI: InChI=1S/NO3/c2-1(3)4/q-1
+  InChI: 'InChI=1S/NO3/c2-1(3)4/q-1'
   InChIKey: NHNBFGGVMKEFGY-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5384,7 +5384,7 @@ NITs:
   Background_VV: 4.0e-13
   Formula: 'NO'
   FullName: Nitrogen oxide
-  InChI: InChI=1S/NO/c1-2
+  InChI: 'InChI=1S/NO/c1-2'
   InChIKey: MWUXSHHQAYIFBG-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -5398,7 +5398,7 @@ NO2:
   DD_Hstar: 1.0e-2
   Formula: NO2
   FullName: Nitrogen dioxide
-  InChI: InChI=1S/NO2/c2-1-3
+  InChI: 'InChI=1S/NO2/c2-1-3'
   InChIKey: JCXJVPUVTGWSNB-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -5411,7 +5411,7 @@ NO3:
   Background_VV: 4.0e-15
   Formula: NO3
   FullName: Nitrate radical
-  InChI: InChI=1S/NO3/c2-1(3)4
+  InChI: 'InChI=1S/NO3/c2-1(3)4'
   InChIKey: YPJKMVATUPSWOH-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -5441,7 +5441,7 @@ NPRNO3:
   FullName: n-propyl nitrate
   Henry_CR: 5500.0
   Henry_K0: 1.1
-  InChI: InChI=1S/C3H7NO3/c1-2-3-7-4(5)6/h2-3H2,1H3
+  InChI: 'InChI=1S/C3H7NO3/c1-2-3-7-4(5)6/h2-3H2,1H3'
   InChIKey: JNTOKFNBDFMTIV-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -5460,7 +5460,7 @@ NRO2:
 O:
   Formula: O(3P)
   FullName: Ground state atomic oxygen
-  InChI: InChI=1S/O
+  InChI: 'InChI=1S/O'
   InChIKey: QVGXLLKOCUKJST-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -5471,7 +5471,7 @@ O1D:
   Background_VV: 1.0e-15
   Formula: O(1D)
   FullName: Excited atomic oxygen (1D)
-  InChI: InChI=1S/O
+  InChI: 'InChI=1S/O'
   InChIKey: QVGXLLKOCUKJST-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -5482,7 +5482,7 @@ O2:
   Background_VV: 2.095e-1
   Formula: O2
   FullName: Molecular oxygen
-  InChI: InChI=1S/O2/c1-2
+  InChI: 'InChI=1S/O2/c1-2'
   InChIKey: MYMOFIZGZYHOMD-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -5507,7 +5507,7 @@ O3:
   FullName: Ozone
   Henry_CR: 2800.0
   Henry_K0: 0.0101325e0
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_DryAlt: true
   Is_lumpedSpc: false
@@ -5517,7 +5517,7 @@ O3afbl:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the African boundary layer
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5526,7 +5526,7 @@ O3asbl:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the Asian boundary layer
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5535,7 +5535,7 @@ O3atbl:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the Atlantic Ocean boundary layer
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5544,7 +5544,7 @@ O3eubl:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the European boundary layer
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5553,7 +5553,7 @@ O3init:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone from the initial condition
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5562,7 +5562,7 @@ O3mt:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the middle troposphere
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5571,7 +5571,7 @@ O3nabl:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the North America boundary layer
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5580,7 +5580,7 @@ O3pcbl:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the Pacific Ocean boundary layer
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5589,7 +5589,7 @@ O3row:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the rest of the world
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5598,7 +5598,7 @@ O3Strat:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the stratosphere
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5607,7 +5607,7 @@ O3usa:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced over the United States in PBL
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5616,7 +5616,7 @@ O3ut:
   << : *O3properties
   Background_VV: 1.0e-20
   FullName: Ozone produced in the upper troposphere
-  InChI: InChI=1S/O3/c1-3-2
+  InChI: 'InChI=1S/O3/c1-3-2'
   InChIKey: CBENFWSGALASAD-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -5624,7 +5624,7 @@ O3ut:
 OClO:
   Formula: OClO
   FullName: Chlorine dioxide
-  InChI: InChI=1S/ClO2/c2-1-3
+  InChI: 'InChI=1S/ClO2/c2-1-3'
   InChIKey: OSVXSBDYLRYLIG-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -5670,7 +5670,7 @@ OCS:
   Background_VV: 9.0e-15
   Formula: COS
   FullName: Carbonyl sulfide
-  InChI: InChI=1S/COS/c2-1-3
+  InChI: 'InChI=1S/COS/c2-1-3'
   InChIKey: JJWKPURADFRFRB-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -5682,7 +5682,7 @@ OH:
   Background_VV: 4.0e-15
   Formula: OH
   FullName: Hydroxyl radical
-  InChI: InChI=1S/HO/h1H
+  InChI: 'InChI=1S/HO/h1H'
   InChIKey: TUJKJAMUKRIRHC-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -5692,7 +5692,7 @@ OH:
 OIO:
   Formula: OIO
   FullName: Iodine dioxide
-  InChI: InChI=1S/IO2/c2-1-3
+  InChI: 'InChI=1S/IO2/c2-1-3'
   InChIKey: WXDJHDMIIZKXSK-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -5784,7 +5784,7 @@ PAN:
   FullName: Peroxyacetyl nitrate
   Henry_CR: 5700.0
   Henry_K0: 2.94
-  InChI: InChI=1S/C2H3NO5/c1-2(4)7-8-3(5)6/h1H3
+  InChI: 'InChI=1S/C2H3NO5/c1-2(4)7-8-3(5)6/h1H3'
   InChIKey: VGQXTTSVLMQFHM-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -5900,7 +5900,7 @@ PHAN:
   FullName: Peroxyhydroxyacetic nitric anhydride
   Henry_CR: 5700.0
   Henry_K0: 2.94
-  InChI: InChI=1S/C2H3NO6/c4-1-2(5)8-9-3(6)7/h4H,1H2
+  InChI: 'InChI=1S/C2H3NO6/c4-1-2(5)8-9-3(6)7/h4H,1H2'
   InChIKey: KMDWHTZYVJXWAH-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -5917,7 +5917,7 @@ PHEN:
   FullName: Phenol
   Henry_CR: 2700.0
   Henry_K0: 2.8e+3
-  InChI: InChI=1S/C6H6O/c7-6-4-2-1-3-5-6/h1-5,7H
+  InChI: 'InChI=1S/C6H6O/c7-6-4-2-1-3-5-6/h1-5,7H'
   InChIKey: ISWSIDIOOBJBQZ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -5993,7 +5993,7 @@ PINAL:
   FullName: Pinonaldehyde
   Henry_CR: 6039.0
   Henry_K0: 1.0e+3
-  InChI: InChI=1S/C10H16O2/c1-7(12)9-6-8(4-5-11)10(9,2)3/h5,8-9H,4,6H2,1-3H3
+  InChI: 'InChI=1S/C10H16O2/c1-7(12)9-6-8(4-5-11)10(9,2)3/h5,8-9H,4,6H2,1-3H3'
   InChIKey: GCHDWVBHKDJOKU-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6007,7 +6007,7 @@ PINAL:
 PINO3:
   Formula: C10H15O4
   FullName: Pinonyl acylperoxy radical from pinonaldehyde
-  InChI: InChI=1S/C10H15O4/c1-6(11)8-4-7(10(8,2)3)5-9(12)14-13/h7-8H,4-5H2,1-3H3
+  InChI: 'InChI=1S/C10H15O4/c1-6(11)8-4-7(10(8,2)3)5-9(12)14-13/h7-8H,4-5H2,1-3H3'
   InChIKey: DNPJXHDXXJLQBS-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -6021,7 +6021,7 @@ PINO3H:
   FullName: Pinonic peracid
   Henry_CR: 6039.0
   Henry_K0: 1.0e+5
-  InChI: InChI=1S/C10H16O4/c1-6(11)8-4-7(10(8,2)3)5-9(12)14-13/h7-8,13H,4-5H2,1-3H3
+  InChI: 'InChI=1S/C10H16O4/c1-6(11)8-4-7(10(8,2)3)5-9(12)14-13/h7-8,13H,4-5H2,1-3H3'
   InChIKey: VFMYUIAYOIIENK-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6039,7 +6039,7 @@ PINONIC:
   FullName: Pinonic acid
   Henry_CR: 6039.0
   Henry_K0: 3.14e+5
-  InChI: InChI=1S/C10H16O3/c1-6(11)8-4-7(5-9(12)13)10(8,2)3/h7-8H,4-5H2,1-3H3,(H,12,13)
+  InChI: 'InChI=1S/C10H16O3/c1-6(11)8-4-7(5-9(12)13)10(8,2)3/h7-8H,4-5H2,1-3H3,(H,12,13)'
   InChIKey: SIZDUQQDBXJXLQ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6057,7 +6057,7 @@ PINPAN:
   FullName: PAN from pinonaldehyde
   Henry_CR: 9200.0
   Henry_K0: 1.7e+4
-  InChI: InChI=1S/C10H15NO6/c1-6(12)8-4-7(10(8,2)3)5-9(13)16-17-11(14)15/h7-8H,4-5H2,1-3H3
+  InChI: 'InChI=1S/C10H15NO6/c1-6(12)8-4-7(10(8,2)3)5-9(13)16-17-11(14)15/h7-8H,4-5H2,1-3H3'
   InChIKey: XGWGKMXMXMPDAK-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6159,7 +6159,7 @@ POPG_BaP:
   FullName: Benzo(a)pyrene (gas phase)
   Henry_CR: 5168.269231 # 43.0 / 8.32e-3
   Henry_K0: 1318.496208 # 1.0 / 3.10e-5 / 8.21e-2 / 298.0
-  InChI: InChI=1S/C20H12/c1-2-7-17-15(4-1)12-16-9-8-13-5-3-6-14-10-11-18(17)20(16)19(13)14/h1-12H
+  InChI: 'InChI=1S/C20H12/c1-2-7-17-15(4-1)12-16-9-8-13-5-3-6-14-10-11-18(17)20(16)19(13)14/h1-12H'
   InChIKey: FMMWHPNWAFZXNH-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6177,7 +6177,7 @@ POPG_PHE:
   FullName: Phenanthrene (gas phase)
   Henry_CR: 5649.038462 # 47.0/ 8.32e-3
   Henry_K0: 23.49044968 # 1.0 / 1.74e-3 / 8.21e-2 / 298.0
-  InChI: InChI=1S/C14H10/c1-3-7-13-11(5-1)9-10-12-6-2-4-8-14(12)13/h1-10H
+  InChI: 'InChI=1S/C14H10/c1-3-7-13-11(5-1)9-10-12-6-2-4-8-14(12)13/h1-10H'
   InChIKey: YNPNZTXNASCQKK-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6195,7 +6195,7 @@ POPG_PYR:
   FullName: Pyrene (gas phase)
   Henry_CR: 5168.269231 # 43.0 / 8.32e-3
   Henry_K0: 76.11430621 # 1.0 / 5.37e-4 / 8.21e-2 / 298.0
-  InChI: InChI=1S/C16H10/c1-3-11-7-9-13-5-2-6-14-10-8-12(4-1)15(11)16(13)14/h1-10H
+  InChI: 'InChI=1S/C16H10/c1-3-11-7-9-13-5-2-6-14-10-8-12(4-1)15(11)16(13)14/h1-10H'
   InChIKey: BBEAQIROQSPTKN-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6443,7 +6443,7 @@ PROPNN:
   FullName: Propanone nitrate
   Henry_CR: 0.0
   Henry_K0: 1.0e+3
-  InChI: InChI=1S/C3H5NO4/c1-3(5)2-8-4(6)7/h2H2,1H3
+  InChI: 'InChI=1S/C3H5NO4/c1-3(5)2-8-4(6)7/h2H2,1H3'
   InChIKey: ISWXYJQANHQYSR-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6502,7 +6502,7 @@ PYAC:
   FullName: Pyruvic acid
   Henry_CR: 5100.0
   Henry_K0: 3.14e+5
-  InChI: InChI=1S/C3H4O3/c1-2(4)3(5)6/h1H3,(H,5,6)
+  InChI: 'InChI=1S/C3H4O3/c1-2(4)3(5)6/h1H3,(H,5,6)'
   InChIKey: LCTONWCANYUPML-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6606,7 +6606,7 @@ RA3P:
   FullName: Peroxide from A3O2
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
-  InChI: InChI=1S/C3H8O2/c1-2-3-5-4/h4H,2-3H2,1H3
+  InChI: 'InChI=1S/C3H8O2/c1-2-3-5-4/h4H,2-3H2,1H3'
   InChIKey: TURGQPDWYFJEDY-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6624,7 +6624,7 @@ RB3P:
   FullName: Peroxide from B3O2
   Henry_CR: 5200.0
   Henry_K0: 2.94e+2
-  InChI: InChI=1S/C3H8O2/c1-3(2)5-4/h3-4H,1-2H3
+  InChI: 'InChI=1S/C3H8O2/c1-3(2)5-4/h3-4H,1-2H3'
   InChIKey: SGJUFIMCHSLMRJ-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6674,7 +6674,7 @@ RIPA:
   FullName: 1,2-ISOPOOH
   Henry_CR: 0.0
   Henry_K0: 1.7e+6
-  InChI: InChI=1S/C5H10O3/c1-3-5(2,4-6)8-7/h3,6-7H,1,4H2,2H3
+  InChI: 'InChI=1S/C5H10O3/c1-3-5(2,4-6)8-7/h3,6-7H,1,4H2,2H3'
   InChIKey: QTGGFXPTAQEODO-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6692,7 +6692,7 @@ RIPB:
   FullName: 4,3-ISOPOOH
   Henry_CR: 0.0
   Henry_K0: 1.7e+6
-  InChI: InChI=1S/C5H10O3/c1-4(2)5(3-6)8-7/h5-7H,1,3H2,2H3
+  InChI: 'InChI=1S/C5H10O3/c1-4(2)5(3-6)8-7/h5-7H,1,3H2,2H3'
   InChIKey: HYHMYONEYJINON-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6710,7 +6710,7 @@ RIPC:
   FullName: d-1,4-ISOPOOH
   Henry_CR: 0.0
   Henry_K0: 1.7e+6
-  InChI: InChI=1S/C5H10O3/c1-5(4-6)2-3-8-7/h2,6-7H,3-4H2,1H3
+  InChI: 'InChI=1S/C5H10O3/c1-5(4-6)2-3-8-7/h2,6-7H,3-4H2,1H3'
   InChIKey: PEJOQVDRQFVMLE-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6728,7 +6728,7 @@ RIPD:
   FullName: d-4,1-ISOPOOH
   Henry_CR: 0.0
   Henry_K0: 1.7e+6
-  InChI: InChI=1S/C5H10O3/c1-5(2-3-6)4-8-7/h2,6-7H,3-4H2,1H3
+  InChI: 'InChI=1S/C5H10O3/c1-5(2-3-6)4-8-7/h2,6-7H,3-4H2,1H3'
   InChIKey: FCLDANRCFPUKED-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6794,7 +6794,7 @@ RP:
 S:
   Formula: S
   FullName: Atomic sulfur
-  InChI: InChI=1S/S
+  InChI: 'InChI=1S/S'
   InChIKey: NINIDFKCEFEMDL-UHFFFAOYSA-N
   Is_lumpedSpc: false
   Is_Organic: false
@@ -6818,7 +6818,7 @@ SALACL:
   << : *SALAproperties
   Formula: Cl
   FullName: Chloride in Accumulation mode sea salt aerosol
-  InChI: InChI=1S/ClH/h1H/p-1
+  InChI: 'InChI=1S/ClH/h1H/p-1'
   InChIKey: VEXZGXHMUGYJMC-UHFFFAOYSA-M
   Is_HygroGrowth: false
   Is_lumpedSpc: false
@@ -6845,7 +6845,7 @@ SALCCL:
   << : *SALCproperties
   Formula: Cl
   FullName: Chloride in Coarse mode sea salt aerosol
-  InChI: InChI=1S/ClH/h1H/p-1
+  InChI: 'InChI=1S/ClH/h1H/p-1'
   InChIKey: VEXZGXHMUGYJMC-UHFFFAOYSA-M
   Is_HygroGrowth: false
   Is_lumpedSpc: false
@@ -6857,7 +6857,7 @@ SF6:
   Background_VV: 1.0e-20
   Formula: SF6
   FullName: Sulfur hexafluoride
-  InChI: InChI=1S/F6S/c1-7(2,3,4,5)6
+  InChI: 'InChI=1S/F6S/c1-7(2,3,4,5)6'
   InChIKey: SFZCNBIFKDRMGX-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -6894,7 +6894,7 @@ SO2:
   FullName: Sulfur dioxide
   Henry_CR_Luo: 3100.0
   Henry_K0_Luo: 1.22
-  InChI: InChI=1S/O2S/c1-3-2
+  InChI: 'InChI=1S/O2S/c1-3-2'
   InChIKey: RAHZWNYVWXNFOC-UHFFFAOYSA-N
   Is_DryDep: true
   Is_Gas: true
@@ -6914,7 +6914,7 @@ SO2:
 SO3mm:
   Formula: SO3--
   FullName: Sulfite
-  InChI: InChI=1S/H2O3S/c1-4(2)3/h(H2,1,2,3)/p-2
+  InChI: 'InChI=1S/H2O3S/c1-4(2)3/h(H2,1,2,3)/p-2'
   InChIKey: LSNNMFCWUKXFEE-UHFFFAOYSA-L
   Is_Gas: true
   Is_lumpedSpc: false
@@ -6929,7 +6929,7 @@ SO4:
   Density: 1700.0
   Formula: SO4
   FullName: Sulfate
-  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChI: 'InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2'
   InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
   Is_Aerosol: true
   Is_DryAlt: true
@@ -6950,7 +6950,7 @@ SO4Dbin1:
   Density: 2500.0
   Formula: SO4
   FullName: Sulfate on DSTbin1
-  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChI: 'InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2'
   InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -6964,7 +6964,7 @@ SO4Dbin2:
   Density: 2500.0
   Formula: SO4
   FullName: Sulfate on DSTbin2
-  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChI: 'InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2'
   InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -6978,7 +6978,7 @@ SO4Dbin3:
   Density: 2500.0
   Formula: SO4
   FullName: Sulfate on DSTbin3
-  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChI: 'InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2'
   InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -6992,7 +6992,7 @@ SO4Dbin4:
   Density: 2500.0
   Formula: SO4
   FullName: Sulfate on DSTbin4
-  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChI: 'InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2'
   InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -7005,7 +7005,7 @@ SO4Dbin5:
   << : *DSTbinproperties
   Density: 2650.0
   Formula: SO4
-  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChI: 'InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2'
   InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -7020,7 +7020,7 @@ SO4Dbin6:
   Density: 2650.0
   Formula: SO4
   FullName: Sulfate on DSTbin6
-  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChI: 'InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2'
   InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -7034,7 +7034,7 @@ SO4Dbin7:
   Density: 2650.0
   Formula: SO4
   FullName: Sulfate on DSTbin7
-  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChI: 'InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2'
   InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -7067,7 +7067,7 @@ SO4s:
   << : *SALCproperties
   Formula: SO4
   FullName: Sulfate on surface of seasalt aerosol
-  InChI: InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2
+  InChI: 'InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2'
   InChIKey: QAOWNCQODCNURD-UHFFFAOYSA-L
   Is_lumpedSpc: false
   Is_Organic: false
@@ -7160,7 +7160,7 @@ stOX:
 STYR:
   Formula: C8H8
   FullName: Styrene
-  InChI: InChI=1S/C8H8/c1-2-8-6-4-3-5-7-8/h2-7H,1H2
+  InChI: 'InChI=1S/C8H8/c1-2-8-6-4-3-5-7-8/h2-7H,1H2'
   InChIKey: PPBRXRYQALVLMV-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
@@ -7224,7 +7224,7 @@ TMB:
 TOLU:
   Formula: C7H8
   FullName: Toluene
-  InChI: InChI=1S/C7H8/c1-7-5-3-2-4-6-7/h2-6H,1H3
+  InChI: 'InChI=1S/C7H8/c1-7-5-3-2-4-6-7/h2-6H,1H3'
   InChIKey: YXFVVABEGXRONW-UHFFFAOYSA-N
   Is_Gas: true
   Is_lumpedSpc: false
