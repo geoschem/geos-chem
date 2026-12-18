@@ -3360,11 +3360,11 @@ CONTAINS
           ! Use a cloud scavenging ratio of 1 for dust
           ! to be consistent for how it was calculated for
           ! metal catalyzed SO2 oxidation
-          ! Use asumption of dust being 3% soluble Ca2+ and
-          ! 0.6% soluble Mg2+ by mass (Fairlie et al., 2010)
+          ! Assume dust is 7.1% soluble Ca2+ and 1.1% soluble Mg2+ by mass
+          ! (Engelbrecht et al., 2016)
           !
-          ! Dust treated at non-volatile cation and charge applied in
-          ! pH calculation
+          ! Dust is treated as a divalent non-volatile cation; the 2+ charge
+          ! factor is applied separately in GET_HPLUS.
           !
           ! Move dust calculation from SO2 Metal catalzyed oxidation
           ! up here becasue needed for cloud pH
@@ -3391,10 +3391,14 @@ CONTAINS
                / State_Met%AIRVOL(I,J,L)
 #endif
 
-          ! Conversion from dust mass to Ca2+ and Mg2+ mol:
-          !     0.071*(1/40.08)+0.011*(1/24.31) = 2.22e-3
-          !     (Engelbrecht et al., 2016)
-          !     1e-12_fp from m3->L & ng->g
+          ! Convert dust mass [ng/m3] to divalent cation molarity [mol/L]:
+          !   Ca2+: 0.071 [g Ca/g dust] / 40.08 [g/mol] = 1.771e-3 [mol/g]
+          !   Mg2+: 0.011 [g Mg/g dust] / 24.31 [g/mol] = 0.452e-3 [mol/g]
+          !   Sum : 2.224e-3 [mol/g] (rounded to 2.22e-3; Engelbrecht et al., 2016)
+          !   Unit factor: 1e-9 [g/ng] * 1e-3 [m3/L] = 1e-12
+          !   Product: 2.22e-3 * 1e-12 = 2.22e-15 [mol L^-1 / (ng m^-3)]
+          ! Note: TDCA is cation molarity [mol/L]; the 2+ charge factor is
+          ! applied separately in GET_HPLUS.
           TDCA     = DUST * 2.22e-15_fp / LWC
 
           ! Get total nitrate (HNO3 + NIT) concentrations [v/v]
