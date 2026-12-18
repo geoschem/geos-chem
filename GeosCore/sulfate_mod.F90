@@ -60,14 +60,11 @@ MODULE SULFATE_MOD
   ! MODULE PARAMETERS:
   !
   ! XNUMOL_OH  : Molecules OH  per kg OH          [molec/kg]
-  ! XNUMOL_O3  : Molecules O3  per kg O3          [molec/kg]
   ! XNUMOL_NO3 : Molecules NO3 per kg NO3         [molec/kg]
   ! TCVV_S     : Ratio: Molwt air / Molwt S       [unitless]
   !=======================================================================
   REAL(fp),  PARAMETER   :: XNUMOL_OH   = AVO / 17e-3_fp ! hard-coded MW
-  REAL(fp),  PARAMETER   :: XNUMOL_O3   = AVO / 48e-3_fp ! hard-coded MW
   REAL(fp),  PARAMETER   :: XNUMOL_NO3  = AVO / 62e-3_fp ! hard-coded MW
-  REAL(fp),  PARAMETER   :: XNUMOL_H2O2 = AVO / 34e-3_fp ! hard-coded MW
   REAL(fp),  PARAMETER   :: TCVV_S      = AIRMW / 32e+0_fp ! hard-coded MW
   REAL(fp),  PARAMETER   :: TCVV_N      = AIRMW / 14e+0_fp ! hard-coded MW
   REAL(fp),  PARAMETER   :: SMALLNUM    = 1e-20_fp
@@ -1149,9 +1146,6 @@ CONTAINS
     !data ii, jj, ll / 61, 1, 7 /
     INTEGER                :: ii=53, jj=29, ll=1
 
-    ! Ratio of molecular weights: S/SO4
-    REAL*8,  PARAMETER     :: S_SO4 = 32d0 / 96d0
-
     ! debugging
     real*8   dummy
 
@@ -1514,7 +1508,6 @@ CONTAINS
              !if(TC1(id_NK01+K-1)%Conc(I,J,L)-N0(L,K) < 0d0) then
              ! write(*,*) '"Negative NK emis" details:'
              ! write(*,*) 'NTOP       ', NTOP
-             ! write(*,*) 'S_SO4:     ', S_SO4
              ! write(*,*) 'TSO4:      ', TSO4
              ! write(*,*) 'EFRAC(L):  ', EFRAC(L)
              ! DO Bi=1,IBINS
