@@ -198,6 +198,9 @@ CONTAINS
     REAL(fp)                 :: TNIT, TNO3, TSO4, VOL
     REAL(fp)                 :: HNO3_UGM3
     REAL(fp)                 :: MW_NITs, MW_SO4s  ! Molecular weights [g/mol]
+    REAL(fp)                 :: MW_NIT,  MW_SO4,    MW_NH3,    MW_NH4
+    REAL(fp)                 :: MW_HNO3, MW_HCl,    MW_HMS
+    REAL(fp)                 :: MW_SALACL,          MW_SALCCL
     REAL(f8)                 :: AERLIQ(NIONSA+NGASAQA+2)
     REAL(f8)                 :: GAS(NGASAQA)
     REAL(f8)                 :: OTHER(NOTHERA)
@@ -474,8 +477,22 @@ CONTAINS
     Spc => State_Chm%Species
 
     ! Molecular weights from the species database [g/mol]
-    MW_NITs = State_Chm%SpcData(id_NITs)%Info%MW_g
-    MW_SO4s = State_Chm%SpcData(id_SO4s)%Info%MW_g
+    MW_NITs   = State_Chm%SpcData(id_NITs  )%Info%MW_g
+    MW_SO4s   = State_Chm%SpcData(id_SO4s  )%Info%MW_g
+    MW_NIT    = State_Chm%SpcData(id_NIT   )%Info%MW_g
+    MW_SO4    = State_Chm%SpcData(id_SO4   )%Info%MW_g
+    MW_NH3    = State_Chm%SpcData(id_NH3   )%Info%MW_g
+    MW_NH4    = State_Chm%SpcData(id_NH4   )%Info%MW_g
+    MW_SALACL = State_Chm%SpcData(id_SALACL)%Info%MW_g
+    MW_SALCCL = State_Chm%SpcData(id_SALCCL)%Info%MW_g
+
+    ! HNO3, HCl and HMS are not defined in all simulations
+    MW_HNO3   = 63.0_fp
+    MW_HCl    = 36.45_fp
+    MW_HMS    = 111.0_fp
+    IF ( id_HNO3 > 0 ) MW_HNO3 = State_Chm%SpcData(id_HNO3)%Info%MW_g
+    IF ( id_HCl  > 0 ) MW_HCl  = State_Chm%SpcData(id_HCl )%Info%MW_g
+    IF ( id_HMS  > 0 ) MW_HMS  = State_Chm%SpcData(id_HMS )%Info%MW_g
 
     !========================================================================
     ! Loop over grid boxes and call HETP (see comments in the
@@ -620,17 +637,17 @@ CONTAINS
              ! Total SO4 [mole/m3], also consider SO4s in SALA
              IF ( IS_HMS ) THEN
                 TSO4 = (Spc(id_SO4)%Conc(I,J,L)+Spc(id_SALA)%Conc(I,J,L)*0.08_fp*AlkR) * &
-                     1.e+3_fp / ( 96.0_fp * VOL)                             &
-                     + Spc(id_HMS)%Conc(I,J,L) * 0.5e+3_fp / ( 111.0_fp * VOL )
+                     1.e+3_fp / ( MW_SO4 * VOL)                              &
+                     + Spc(id_HMS)%Conc(I,J,L) * 0.5e+3_fp / ( MW_HMS * VOL )
              ELSE
                 TSO4 = (Spc(id_SO4)%Conc(I,J,L)+Spc(id_SALA)%Conc(I,J,L)*0.08_fp*AlkR) * &
-                     1.e+3_fp / ( 96.0_fp * VOL)
+                     1.e+3_fp / ( MW_SO4 * VOL)
              ENDIF
 
 
              ! Total NH3 [mole/m3]
-             TNH3 = Spc(id_NH4)%Conc(I,J,L) * 1.0e+3_fp / (18.0_fp * VOL) + &
-                    Spc(id_NH3)%Conc(I,J,L) * 1.0e+3_fp / (17.0_fp * VOL)
+             TNH3 = Spc(id_NH4)%Conc(I,J,L) * 1.0e+3_fp / (MW_NH4 * VOL) + &
+                    Spc(id_NH3)%Conc(I,J,L) * 1.0e+3_fp / (MW_NH3 * VOL)
 
           ELSE
 
@@ -638,7 +655,7 @@ CONTAINS
              TSO4 = Spc(id_SO4s)%Conc(I,J,L) *                               &
                     1.e+3_fp * AlkR / (MW_SO4s * VOL) +                      &
                     Spc(id_SALC)%Conc(I,J,L) * 0.08_fp *                     &
-                    1.e+3_fp * AlkR / (96.0_fp * VOL)
+                    1.e+3_fp * AlkR / (MW_SO4s * VOL)
 
              ! Total NH3 [mole/m3]
              !TNH3 = Spc(id_NH4s)%Conc(I,J,L)*1.e+3_fp*AlkR/(31.4e+0_fp*VOL)+ &
@@ -666,20 +683,20 @@ CONTAINS
              ! track chloride in sea salt correctly, xnw 10/12/17
              ! Aerosol phase Cl-, [mole/m3]
              ACL = Spc(id_SALACL)%Conc(I,J,L) * 1.0e+3_fp * AlkR /           &
-                   ( 35.45_fp  * VOL  )
+                   ( MW_SALACL * VOL  )
           ELSE
 
              ! Changed 0.378 to 0.3061 (dry mass fraction of seasalt)
              TNA = Spc(id_SALC)%Conc(I,J,L) * 0.3061_fp * 1.0e+3_fp           &
                    * AlkR / ( 23.0_fp  * VOL  )
              ACL = Spc(id_SALCCL)%Conc(I,J,L) * 1.0e+3_fp * AlkR /           &
-                   ( 35.45_fp  * VOL  )
+                   ( MW_SALCCL * VOL  )
 
           ENDIF
 
           ! Gas phase Cl-, [mole/m3]
           IF ( id_HCl > 0 ) THEN
-             GCL = Spc(id_HCL)%Conc(I,J,L) * 1.0e+3_fp /(36.45_fp * VOL)
+             GCL = Spc(id_HCL)%Conc(I,J,L) * 1.0e+3_fp / (MW_HCl * VOL)
           ELSE
              ! HCl is in v/v (from HEMCO)
              GCL = OFFLINE_HCl(I,J,L) / VOL
@@ -727,11 +744,11 @@ CONTAINS
 
              ! Compute gas-phase HNO3 [mole/m3] from HNO3 tracer
              GNO3 = Spc(id_HNO3)%Conc(I,J,L)
-             GNO3 = MAX( GNO3 * 1.e+3_fp / ( 63.0_fp * VOL ), CONMIN )
+             GNO3 = MAX( GNO3 * 1.e+3_fp / ( MW_HNO3 * VOL ), CONMIN )
 
              ! Aerosol-phase NO3 [mole/m3]
              IF (N == 1) THEN
-                ANO3 = Spc(id_NIT)%Conc(I,J,L) * 1.e+3_fp / (62.0_fp * VOL)
+                ANO3 = Spc(id_NIT)%Conc(I,J,L) * 1.e+3_fp / (MW_NIT * VOL)
              ELSE
                 ANO3 = Spc(id_NITs)%Conc(I,J,L) * 1.e+3_fp * AlkR / (MW_NITs * VOL)
              ENDIF
@@ -750,13 +767,13 @@ CONTAINS
              IF ( MOD( GET_ELAPSED_SEC(), 10800 ) == 0 ) THEN
                 ! HNO3 is in v/v (from HEMCO), convert to ug/m3
                 HNO3_UGM3 = OFFLINE_HNO3(I,J,L) * State_Met%AIRDEN(I,J,L) &
-                            * 1.e+9_fp / ( AIRMW / 63.0_fp )
+                            * 1.e+9_fp / ( AIRMW / MW_HNO3 )
              ELSE
                 HNO3_UGM3 = HNO3_sav(I,J,L)
              ENDIF
 
              ! Convert total inorganic NO3 from [ug/m3] to [mole/m3].
-             TNO3  = HNO3_UGM3 * 1.e-6_fp / 63.0_fp
+             TNO3  = HNO3_UGM3 * 1.e-6_fp / MW_HNO3
 
              ANO3 = 0.0_fp
              GNO3 = TNO3
@@ -819,7 +836,7 @@ CONTAINS
              OTHER  = 0.0_f8
 
              IF (N == 1) THEN
-                ANO3 = Spc(id_NIT)%Conc(I,J,L)  * 1.e+3_fp  / (62.0_fp * VOL)
+                ANO3 = Spc(id_NIT)%Conc(I,J,L)  * 1.e+3_fp  / (MW_NIT * VOL)
              ELSE
                 ANO3 = Spc(id_NITs)%Conc(I,J,L) * 1.e+3_fp * AlkR / (MW_NITs * VOL)
              ENDIF
@@ -887,19 +904,19 @@ CONTAINS
           !---------------------------------
           ! Convert HETP output from [mole/m3] to [kg]
           IF ( N == 1 ) THEN
-             TSO4 = MAX( 96.e-3_fp   * VOL * TSO4, CONMIN )
-             TNH4 = MAX( 18.e-3_fp   * VOL * TNH4, CONMIN )
-             TNIT = MAX( 62.e-3_fp   * VOL * ANO3, CONMIN )
-             ACL  = MAX( 35.45e-3_fp * VOL * ACL,  CONMIN )
-             TNH3 = MAX( 17.e-3_fp   * VOL * TNH3, CONMIN )
+             TSO4 = MAX( MW_SO4 * 1.e-3_fp * VOL * TSO4, CONMIN )
+             TNH4 = MAX( MW_NH4 * 1.e-3_fp * VOL * TNH4, CONMIN )
+             TNIT = MAX( MW_NIT * 1.e-3_fp * VOL * ANO3, CONMIN )
+             ACL  = MAX( MW_SALACL * 1.e-3_fp * VOL * ACL, CONMIN )
+             TNH3 = MAX( MW_NH3 * 1.e-3_fp * VOL * TNH3, CONMIN )
           ELSE
              TSO4 = MAX( MW_SO4s * 1.e-3_fp * VOL * TSO4, CONMIN )
             !TNH4 = MAX( 31.4e-3_fp  * VOL * TNH4, CONMIN )
              TNIT = MAX( MW_NITs * 1.e-3_fp * VOL * ANO3, CONMIN )
-             ACL  = MAX( 35.45e-3_fp * VOL * ACL,  CONMIN )
+             ACL  = MAX( MW_SALCCL * 1.e-3_fp * VOL * ACL, CONMIN )
           ENDIF
           !TNH3 = MAX( 17.e-3_fp * VOL * TNH3, CONMIN )
-          GCL  = MAX( 36.45e-3_fp * VOL * GCL, CONMIN )
+          GCL  = MAX( MW_HCl * 1.e-3_fp * VOL * GCL, CONMIN )
 
           ! Save tracers back into Spc array [kg]
           ! no longer save TSO4 back into Spc. SO4 is all aerosol phase
@@ -933,7 +950,7 @@ CONTAINS
              !---------------------
 
              ! HNO3 [mole/m3] is in GAS(2); convert & store in Spc [kg]
-             Spc(id_HNO3)%Conc(I,J,L) = MAX( 63.0e-3_fp * VOL * GNO3, CONMIN )
+             Spc(id_HNO3)%Conc(I,J,L) = MAX( MW_HNO3 * 1.e-3_fp * VOL * GNO3, CONMIN )
 
              ! Save for use in DEN_SAV expression below (sofen, 4/21/10)
              HNO3_DEN = Spc(id_HNO3)%Conc(I,J,L)
@@ -947,14 +964,14 @@ CONTAINS
              ! Convert total inorganic nitrate from [mole/m3] to [ug/m3]
              ! and save for next time
              ! WT(4) is in [mole/m3] -- unit conv is necessary!
-             CALL SET_HNO3( I, J, L, 63.0e+6_f8 * TNO3 )
+             CALL SET_HNO3( I, J, L, MW_HNO3 * 1.0e+6_fp * TNO3 )
 
              ! Save for use in sulfate_mod (SEASALT_CHEM) for offline
              ! aerosol simulations (bec, 4/15/05)
              GAS_HNO3(I,J,L) = GNO3
 
              ! Save for use in DEN_SAV expression below (sofen, 4/21/10)
-             HNO3_DEN        = GNO3 * VOL * 63.0e-3_fp
+             HNO3_DEN        = GNO3 * VOL * MW_HNO3 * 1.e-3_fp
 
           ENDIF
 
@@ -1000,22 +1017,22 @@ CONTAINS
              State_Chm%AteIONIC(I,J,L)    = max(OTHER(5), 1e-30_fp) ! mol/m3
              State_Chm%AteOH(I,J,L)       = max(OTHER(4), 1E-30_fp) ! mol/m3
          
-             NUM_SAV = ( Spc(id_NH3 )%Conc(I,J,L)  / 17.0_fp                 &
-                     +   Spc(id_NH4 )%Conc(I,J,L)  / 18.0_fp                 &
+             NUM_SAV = ( Spc(id_NH3 )%Conc(I,J,L)  / MW_NH3                  &
+                     +   Spc(id_NH4 )%Conc(I,J,L)  / MW_NH4                  &
                      +   Spc(id_SALA)%Conc(I,J,L) * 0.3061_fp / 23.0_fp     )
 
              ! HMS is only defined for fullchem is simulations,
              ! so skip it if it is not a defined species
              IF ( IS_HMS ) THEN
-                DEN_SAV = ( Spc(id_SO4)%Conc(I,J,L)  / 96.0_fp   * 2.0_fp    &
-                        +   Spc(id_HMS)%Conc(I,J,L)  / 111.0_fp              &
-                        +   Spc(id_NIT)%Conc(I,J,L)  / 62.0_fp               &
-                        +   HNO3_DEN           / 63.0_fp                     &
+                DEN_SAV = ( Spc(id_SO4)%Conc(I,J,L)  / MW_SO4    * 2.0_fp    &
+                        +   Spc(id_HMS)%Conc(I,J,L)  / MW_HMS                &
+                        +   Spc(id_NIT)%Conc(I,J,L)  / MW_NIT                &
+                        +   HNO3_DEN           / MW_HNO3                     &
                         +   Spc(id_SALA)%Conc(I,J,L) * 0.55_fp   / 35.45_fp )
              ELSE
-                DEN_SAV = ( Spc(id_SO4)%Conc(I,J,L)  / 96.0_fp   * 2.0_fp    &
-                        +   Spc(id_NIT)%Conc(I,J,L)  / 62.0_fp               &
-                        +   HNO3_DEN           / 63.0_fp                     &
+                DEN_SAV = ( Spc(id_SO4)%Conc(I,J,L)  / MW_SO4    * 2.0_fp    &
+                        +   Spc(id_NIT)%Conc(I,J,L)  / MW_NIT                &
+                        +   HNO3_DEN           / MW_HNO3                     &
                         +   Spc(id_SALA)%Conc(I,J,L) * 0.55_fp   / 35.45_fp )
              ENDIF
 
