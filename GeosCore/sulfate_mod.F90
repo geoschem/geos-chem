@@ -4897,7 +4897,7 @@ CONTAINS
     ! Alkalinity titrated by S(IV) --> S(VI) [eq]
     TITR_SO2     = SO4E + SO4F
 
-    ! Modified SO2 [eq] converted back to [v/v]
+    ! Modified SO2 [equivalents] converted back to [v/v]
     ! Remove species molecular weights from equation (bmy, 2/10/17)
     SO2_ss       = ( SO2_chem * AIRMW / AD(I,J,L) ) / 2000.0_fp
     SO2_ss       = MAX( SO2_ss, MINDAT )
@@ -5136,8 +5136,7 @@ CONTAINS
     REAL(fp)             :: ALK1_vv,     ALK1_kg,    ALK1_eq
     REAL(fp)             :: ALKA_vv,     ALKA_kg,    ALKA_eq
     REAL(fp)             :: END_ALK,     L5A,        L6A,      L7A
-    REAL(fp)             :: EQ_BEG,      MW_SO2,     MW_SO4
-    REAL(fp)             :: MW_NIT,      MW_HNO3
+    REAL(fp)             :: EQ_BEG,      VV_TO_MOL,  MOL_TO_VV
 
     ! Pointers
     TYPE(SpcConc), POINTER :: Spc(:)
@@ -5158,55 +5157,40 @@ CONTAINS
     AD                  => State_Met%AD
     AIRVOL              => State_Met%AIRVOL
 
-    ! Set molecular weights locally
-    MW_SO2  = State_Chm%SpcData(id_SO2)%Info%MW_g
-    MW_SO4  = State_Chm%SpcData(id_SO4)%Info%MW_g
-    MW_NIT  = State_Chm%SpcData(id_NIT)%Info%MW_g
-    MW_HNO3 = State_Chm%SpcData(id_HNO3)%Info%MW_g
+    ! Conversion factors between molar mixing ratio [v/v] and moles/gridbox.
+    ! Species molecular weights cancel identically when converting between
+    ! molar mixing ratio [v/v] and acid/alkalinity equivalents/gridbox.
+    VV_TO_MOL = AD(I,J,L) * 1.0e+3_fp / AIRMW
+    MOL_TO_VV = AIRMW * 1.0e-3_fp / AD(I,J,L)
 
     ! DTCHEM is the chemistry timestep in seconds
     DTCHEM = GET_TS_CHEM()
 
-    ! Convert SO2 [v/v] to  [eq/gridbox]
-
-    !tdf Equivalence defined as moles of a substance * its valence
-    !tdf Note 0.064D0 is Mw of SO2 in kg
-    !    Hence, SO2_eq =  2 * moles(SO2) / gridbox
-    SO2_eq = ( 2.e+0_fp * SO2_cd * AD(I,J,L) ) / &
-             ( ( AIRMW / MW_SO2  ) * 0.064e+0_fp )
+    ! Convert SO2 [v/v] to [equivalents/gridbox] (valence = 2)
+    SO2_eq = 2.0_fp * SO2_cd * VV_TO_MOL
     SO2_eq = MAX( SO2_eq, MINDAT )
 
     !tdf 2/13/2K9
-    ! Convert H2SO4 [v/v] to  [eq/gridbox]
+    ! Convert H2SO4 [v/v] to [equivalents/gridbox] (valence = 2)
     ! Note: H2SO4_cd [v/v] provided by H2SO4 production * DTCHEM
-
-    !tdf Equivalence defined as moles of a substance * its valence
-    !tdf Note 0.098D0 is Mw of H2SO4 in kg
-    !    Hence, H2SO4_eq =  2 * moles(H2SO4) / gridbox
-
-    H2SO4_eq = ( 2.e+0_fp * H2SO4_cd * AD(I,J,L) ) &
-               / ( AIRMW / 98.e+0_fp ) / 98.e-3_fp
+    H2SO4_eq = 2.0_fp * H2SO4_cd * VV_TO_MOL
     H2SO4_eq = MAX( H2SO4_eq, MINDAT )
     !tdf 2/13/2K9
 
     ! HNO3 mixing ratio
     IF ( IT_IS_A_FULLCHEM_SIM ) THEN
 
-       ! Convert HNO3 [v/v] to [equivalents]
-
-       !tdf Note 28.97/63.0 = Mw(air)/Mw(HNO3)
-       !    Hence, HNO3_eq =  1. * moles(HNO3) / gridbox
-
+       ! Convert HNO3 [v/v] to [equivalents/gridbox] (valence = 1)
        HNO3_vv = Spc(id_HNO3)%Conc(I,J,L)
-       HNO3_eq = HNO3_vv * AD(I,J,L) / ( AIRMW / 63.e+0_fp ) / 63.e-3_fp
+       HNO3_eq = HNO3_vv * VV_TO_MOL
 
     ELSE
 
        ! HNO3 is in v/v (from HEMCO)
        HNO3_vv = GLOBAL_HNO3(I,J,L)
 
-       ! Convert HNO3 [v/v] to [equivalents]
-       HNO3_eq = HNO3_vv * AD(I,J,L) / ( AIRMW / 63e+0_fp ) / 63.e-3_fp
+       ! Convert HNO3 [v/v] to [equivalents/gridbox] (valence = 1)
+       HNO3_eq = HNO3_vv * VV_TO_MOL
 
     ENDIF
 
@@ -5232,9 +5216,8 @@ CONTAINS
        F_SO2_A  = SO2_cd * ( 1.e+0_fp - L5A )
        F_SO2_A  = MAX( F_SO2_A, 1.e-32_fp )
 
-       ! Available flux of SO2 converted to [eq/timestep]
-       S_FLUX_A = 2.e+0_fp * F_SO2_A * AD(I,J,L) / &
-                  ( AIRMW / MW_SO2 ) / 0.064e+0_fp
+       ! Available flux of SO2 converted to [equivalents/timestep]
+       S_FLUX_A = 2.0_fp * F_SO2_A * VV_TO_MOL
        S_FLUX (IBIN) = S_FLUX_A
 
        ! Total available flux of SO2 [v/v/timestep]
@@ -5267,9 +5250,8 @@ CONTAINS
 
        F_H2SO4_A  = MAX( F_H2SO4_A, 1.e-32_fp )
 
-       ! Available flux of H2SO4 converted to [eq/timestep]
-       H_FLUX_A = 2.e+0_fp * F_H2SO4_A * AD(I,J,L) &
-                  / ( AIRMW / 98.e+0_fp ) / 0.098e+0_fp
+       ! Available flux of H2SO4 converted to [equivalents/timestep]
+       H_FLUX_A = 2.0_fp * F_H2SO4_A * VV_TO_MOL
        H_FLUX (IBIN) = H_FLUX_A
 
        ! Total available flux of H2SO4 [v/v/timestep]
@@ -5294,8 +5276,8 @@ CONTAINS
        F_HNO3_A = HNO3_vv * ( 1.e+0_fp - L6A )
        F_HNO3_A = MAX( F_HNO3_A, 1.0e-32_fp )
 
-       ! Available flux of HNO3 converted to [eq/timestep]
-       N_FLUX_A = F_HNO3_A * AD(I,J,L) / ( AIRMW / 63.e+0_fp ) / 0.063e+0_fp
+       ! Available flux of HNO3 converted to [equivalents/timestep]
+       N_FLUX_A = F_HNO3_A * VV_TO_MOL
        N_FLUX (IBIN) = N_FLUX_A
 
        !tdf 3/28/2K8
@@ -5330,13 +5312,8 @@ CONTAINS
 
        ALK1_vv = ALK (IBIN)
 
-       !tdf 04/08/08
-       ! Convert dust alkalinity from vv to eq., using Mw(Ca) for
-       ! Mw (alkalinity). Recall, Equvalents = moles * valency
-       ! In this case, we have taken the valency of alkalinity as 2.
-       ! Units of ALK1_eq (below) work out to be moles * 2.
-       ALK1_eq     = 2.e+0_fp * ALK1_vv * AD(I,J,L) &
-                     / ( AIRMW / 40.e+0_fp ) / 40.e-3_fp
+       ! Convert dust alkalinity from [v/v] to [equivalents/gridbox] (valence = 2)
+       ALK1_eq     = 2.0_fp * ALK1_vv * VV_TO_MOL
 
        ! total acid flux available; exclude flux from H2SO4, since it is
        ! not limited by dust alkalinity               ! tdf 3/02/2K9
@@ -5402,9 +5379,8 @@ CONTAINS
        ! Alkalinity titrated by S(IV) --> S(VI) [eq]
        TITR_SO2 (IBIN) =  SO4d
 
-       !SO4d produced converted from [eq/timestep] to [v/v/timestep]
-       PSO4d (IBIN) = SO4d * 0.096e+0_fp * ( AIRMW / MW_SO4 ) / &
-                      AD(I,J,L) / 2.0e+0_fp
+       ! SO4d produced converted from [equivalents/timestep] to [v/v/timestep]
+       PSO4d (IBIN) = SO4d * MOL_TO_VV / 2.0_fp
 
        ! tdf
        !if (I .eq. 1 .and. J .eq. 63 .and. L .eq. 6) then
@@ -5418,9 +5394,8 @@ CONTAINS
 
     END DO
 
-    !Modified SO2 [eq] converted back to [v/v]
-    SO2_gas       = SO2_new * 0.064e+0_fp * ( AIRMW / MW_SO2 ) / &
-                    AD(I,J,L) / 2.0e+0_fp
+    ! Modified SO2 [equivalents] converted back to [v/v]
+    SO2_gas       = SO2_new * MOL_TO_VV / 2.0_fp
     SO2_gas       = MAX( SO2_gas, MINDAT )
 
     !------------------------------------------------
@@ -5446,9 +5421,8 @@ CONTAINS
        ! Alkalinity titrated by H2SO4 uptake [eq]
        TITR_H2SO4 (IBIN) =  SO4d
 
-       !SO4d produced converted from [eq/timestep] to [v/v/timestep]
-       PH2SO4d (IBIN) = SO4d * 0.096e+0_fp * ( AIRMW / MW_SO4 ) / &
-                        AD(I,J,L) / 2.0e+0_fp
+       ! SO4d produced converted from [equivalents/timestep] to [v/v/timestep]
+       PH2SO4d (IBIN) = SO4d * MOL_TO_VV / 2.0_fp
 
        ! tdf
        !if (I .eq. 1 .and. J .eq. 63 .and. L .eq. 6) then
@@ -5462,9 +5436,8 @@ CONTAINS
 
     END DO
 
-    !Modified H2SO4 [eq] converted back to [v/v]
-    H2SO4_gas       = H2SO4_new * 0.098e+0_fp * ( AIRMW &
-                      / 98.e+0_fp ) / AD(I,J,L) / 2.0e+0_fp ! Hard-coded MW
+    ! Modified H2SO4 [equivalents] converted back to [v/v]
+    H2SO4_gas       = H2SO4_new * MOL_TO_VV / 2.0_fp
     H2SO4_gas       = MAX( H2SO4_gas, MINDAT )
 
     !-------------------
@@ -5488,8 +5461,8 @@ CONTAINS
        ! Alkalinity titrated by HNO3 [eq]
        TITR_HNO3 (IBIN) = HNO3d
 
-       ! NIT produced converted from [eq/timestep] to [v/v/timestep]
-       PNITd (IBIN) = HNO3d * 0.063e+0_fp * ( AIRMW / MW_NIT ) / AD(I,J,L)
+       ! NIT produced converted from [equivalents/timestep] to [v/v/timestep]
+       PNITd (IBIN) = HNO3d * MOL_TO_VV
 
        ! tdf
        !if (I .eq. 1 .and. J .eq. 63 .and. L .eq. 6) then
@@ -5503,8 +5476,8 @@ CONTAINS
 
     END DO
 
-    !Modified HNO3 [eq/timestep] converted back to [v/v/timestep]
-    HNO3_gas      = HNO3_new * 0.063e+0_fp * ( AIRMW / MW_HNO3 ) / AD(I,J,L)
+    ! Modified HNO3 [equivalents/timestep] converted back to [v/v/timestep]
+    HNO3_gas      = HNO3_new * MOL_TO_VV
     HNO3_gas      = MAX( HNO3_gas, MINDAT )
 
     ! HNO3 [v/v]
@@ -5515,8 +5488,7 @@ CONTAINS
     DO IBIN = 1, NDSTBIN
 
        ALK1_vv     = ALK (IBIN)
-       ALK1_eq     = 2.e+0_fp * ALK1_vv * AD(I,J,L) &
-                     / ( AIRMW / 40.e+0_fp ) / 40.e-3_fp ! Hard-coded MW
+       ALK1_eq     = 2.0_fp * ALK1_vv * VV_TO_MOL
        T_SO2       = TITR_SO2 (IBIN)
        T_HNO3      = TITR_HNO3 (IBIN)
 
@@ -5540,8 +5512,7 @@ CONTAINS
        ! fully titrated.                            ! tdf 3/02/2K9
 
        ! Return remaining DUST Alkalinity [v/v]
-       ALKA_vv     = ALKA_eq / AD(I,J,L) * ( AIRMW / 40.e+0_fp ) * &
-                     40e-3_fp / 2.e+0_fp ! Hard-coded MW
+       ALKA_vv     = ALKA_eq * MOL_TO_VV / 2.0_fp
        ALKA (IBIN) = ALKA_vv
 
     END DO
