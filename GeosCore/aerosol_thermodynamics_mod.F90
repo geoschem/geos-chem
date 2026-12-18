@@ -487,9 +487,9 @@ CONTAINS
     MW_SALCCL = State_Chm%SpcData(id_SALCCL)%Info%MW_g
 
     ! HNO3, HCl and HMS are not defined in all simulations
-    MW_HNO3   = 63.0_fp
+    MW_HNO3   = 63.01_fp
     MW_HCl    = 36.45_fp
-    MW_HMS    = 111.0_fp
+    MW_HMS    = 111.10_fp
     IF ( id_HNO3 > 0 ) MW_HNO3 = State_Chm%SpcData(id_HNO3)%Info%MW_g
     IF ( id_HCl  > 0 ) MW_HCl  = State_Chm%SpcData(id_HCl )%Info%MW_g
     IF ( id_HMS  > 0 ) MW_HMS  = State_Chm%SpcData(id_HMS )%Info%MW_g
@@ -652,6 +652,8 @@ CONTAINS
           ELSE
 
              ! Total SO4 [mole/m3], also consider SO4s in SALC
+             ! NOTE: SALC * 0.08 is the mass of sulfate emitted with sea salt
+             ! (~8% of sea salt mass), which is not included in SO4s.
              TSO4 = Spc(id_SO4s)%Conc(I,J,L) *                               &
                     1.e+3_fp * AlkR / (MW_SO4s * VOL) +                      &
                     Spc(id_SALC)%Conc(I,J,L) * 0.08_fp *                     &
