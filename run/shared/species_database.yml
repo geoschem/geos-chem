@@ -241,7 +241,7 @@ AROMP4:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 68.08
+  MW_g: 84.07
   Henry_CR: 7500.0
   Henry_K0: 4.1e+5
   WD_RetFactor: 2.0e-2
@@ -513,7 +513,7 @@ BPINO:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 186.28
+  MW_g: 138.21
   WD_RetFactor: 2.0e-2
 BPINO2:
   Formula: C10H17O3
@@ -524,7 +524,7 @@ BPINOO2:
   Formula: C10H17O3
   FullName: 2nd-gen peroxy radical from BPIN
   Is_Gas: true
-  MW_g: 185.27
+  MW_g: 169.20
 BPINON:
   DD_F0: 1.0
   DD_Hstar: 2.0e+6
@@ -535,7 +535,7 @@ BPINON:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 215.28
+  MW_g: 199.21
   WD_RetFactor: 2.0e-2
 BPINOOH:
   DD_F0: 1.0
@@ -548,7 +548,7 @@ BPINOOH:
   Is_Gas: true
   Is_Photolysis: true
   Is_WetDep: true
-  MW_g: 186.28
+  MW_g: 170.21
   WD_RetFactor: 2.0e-2
 BPINP:
   DD_F0: 1.0
@@ -768,13 +768,13 @@ C96N:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 215.28
+  MW_g: 201.22
   WD_RetFactor: 2.0e-2
 C96O2:
   Formula: C10H17O3
   FullName: 2nd-gen peroxy radical from APIN
   Is_Gas: true
-  MW_g: 185.27
+  MW_g: 171.22
 C96O2H:
   DD_F0: 1.0
   DD_Hstar: 3.14e+5
@@ -786,7 +786,7 @@ C96O2H:
   Is_Gas: true
   Is_Photolysis: true
   Is_WetDep: true
-  MW_g: 186.28
+  MW_g: 172.22
   WD_RetFactor: 2.0e-2
 CaF1:
   << : *METALSproperties
@@ -1808,7 +1808,6 @@ HgBrOH:
   FullName: Bromido(hydroxido)mercury(II)
   Formula: BrHgOH
   Is_Photolysis: true
-  MW_g:
 HgBr2:
   << : *HgChemProperties
   FullName: Dibromidomercury(II)
@@ -1856,7 +1855,6 @@ HgClOH:
   FullName: Chlorido(hydroxido)mercury(II)
   Formula: ClHgOH
   Is_Photolysis: true
-  MW_g:
 HgOH:
   FullName: Hydroxidomercury(I)
   Formula: HgOH
@@ -1883,7 +1881,6 @@ HgOHClO:
   FullName: Hydroxido(hypochlorito-O)mercury(II)
   Formula: HOHgOCl
   Is_Photolysis: true
-  MW_g:
 HgOHBrO:
   << : *HgChemProperties
   FullName: Hydroxido(hypobromito-O)mercury(II)
@@ -2253,7 +2250,7 @@ ICNOO:
   Formula: C5H8NO7
   FullName: Peroxy radicals from ICN
   Is_Gas: true
-  MW_g: 194.14
+  MW_g: 176.10
 ICPDH:
   DD_F0: 1.0
   DD_Hstar: 1.0e+8
@@ -2357,7 +2354,7 @@ IEPOXA:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 106.14
+  MW_g: 118.13
   WD_RetFactor: 2.0e-2
 IEPOXAOO:
   Formula: C5H8O5
@@ -2374,7 +2371,7 @@ IEPOXB:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 106.14
+  MW_g: 118.13
   WD_RetFactor: 2.0e-2
 IEPOXBOO:
   Formula: C5H9O5
@@ -2391,7 +2388,7 @@ IEPOXD:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 106.14
+  MW_g: 118.13
   WD_RetFactor: 2.0e-2
 IHN1:
   DD_F0: 1.0
@@ -2740,7 +2737,7 @@ LIMAL:
   Is_Gas: true
   Is_Photolysis: true
   Is_WetDep: true
-  MW_g: 186.28
+  MW_g: 168.24
   WD_RetFactor: 2.0e-2
 LIMKB:
   DD_F0: 1.0
@@ -2752,7 +2749,7 @@ LIMKB:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 186.28
+  MW_g: 184.24
   WD_RetFactor: 2.0e-2
 LIMKET:
   DD_F0: 1.0
@@ -2764,7 +2761,7 @@ LIMKET:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 186.28
+  MW_g: 168.24
   WD_RetFactor: 2.0e-2
 LIMKO2:
   Formula: C10H17O3
@@ -2793,7 +2790,7 @@ LIMNB:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 215.28
+  MW_g: 213.23
   WD_RetFactor: 2.0e-2
 LIMO:
   DD_F0: 0.0
@@ -2841,7 +2838,7 @@ LIMO3H:
   Is_Gas: true
   Is_Photolysis: true
   Is_WetDep: true
-  MW_g: 186.28
+  MW_g: 202.25
   WD_RetFactor: 2.0e-2
 LIMPAN:
   DD_F0: 1.0
@@ -3068,7 +3065,7 @@ MDL:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 64.05
+  MW_g: 48.04
   WD_RetFactor: 2.0e-2
 MEKCO3:
   Formula: C3H5O4
@@ -3341,7 +3338,7 @@ MVKDH:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 105.13
+  MW_g: 104.11
   WD_RetFactor: 2.0e-2
 MVKHC:
   DD_F0: 1.0
@@ -3921,14 +3918,14 @@ PbF1:
   Density: 2500.0
   Formula: Pb
   FullName: Lead on dust. Reff = 0.7 microns
-  MW_g: 210.0
+  MW_g: 207.20
   Radius: 7.3e-7
 PbF2:
   << : *METALSproperties
   Density: 2650.0
   Formula: Pb
   FullName: Lead on dust, Reff = 1.4 microns
-  MW_g: 210.0
+  MW_g: 207.20
   Radius: 1.4e-6
 PCO:
   FullName: Dummy species to track production rate of CO
@@ -4060,13 +4057,13 @@ PINAL:
   Is_Gas: true
   Is_Photolysis: true
   Is_WetDep: true
-  MW_g: 186.28
+  MW_g: 168.24
   WD_RetFactor: 2.0e-2
 PINO3:
   Formula: C10H17O3
   FullName: Acylperoxy radical from APIN
   Is_Gas: true
-  MW_g: 185.27
+  MW_g: 199.23
 PINO3H:
   DD_F0: 1.0
   DD_Hstar: 1.0e+5
@@ -4078,7 +4075,7 @@ PINO3H:
   Is_Gas: true
   Is_Photolysis: true
   Is_WetDep: true
-  MW_g: 186.28
+  MW_g: 200.23
   WD_RetFactor: 2.0e-2
 PINONIC:
   DD_F0: 1.0
@@ -4091,7 +4088,7 @@ PINONIC:
   Is_Gas: true
   Is_Photolysis: true
   Is_WetDep: true
-  MW_g: 186.28
+  MW_g: 184.24
   WD_RetFactor: 2.0e-2
 PINPAN:
   DD_F0: 1.0
@@ -4103,7 +4100,7 @@ PINPAN:
   Is_DryDep: true
   Is_Gas: true
   Is_WetDep: true
-  MW_g: 215.28
+  MW_g: 245.23
   WD_RetFactor: 2.0e-2
 PIO2:
   Formula: C10H17O3
@@ -4512,7 +4509,7 @@ R7N1:
   Formula: C7H15NO5
   FullName: Peroxy radical from R7N2
   Is_Gas: true
-  MW_g: 161.2
+  MW_g: 192.19
 R7N2:
   DD_F0: 1.0
   DD_Hstar: 1.7e+4
@@ -5010,7 +5007,7 @@ TMB:
   Formula: C8H10
   FullName: Trimethylbenzenes
   Is_Gas: true
-  MW_g: 106.167
+  MW_g: 120.20
 TOLU:
   Formula: C7H8
   FullName: Toluene
