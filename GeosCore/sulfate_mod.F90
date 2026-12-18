@@ -3532,8 +3532,8 @@ CONTAINS
           ENDIF
 
           IONIC = 0.5e+0_fp * ( 4.0e+0_fp * SO4nss +  &
-               TNH3*State_Met%AIRDEN(I,J,L)/(28.97e+0_fp*LWC) + &
-               TNO3*State_Met%AIRDEN(I,J,L)/(28.97e+0_fp*LWC) )
+               TNH3*State_Met%AIRDEN(I,J,L)/(AIRMW*LWC) + &
+               TNO3*State_Met%AIRDEN(I,J,L)/(AIRMW*LWC) )
 
           ! Compute aqueous rxn rates for SO2
           CALL AQCHEM_SO2( LWC,     TK,    PATM,    SO2_ss, H2O20, &
