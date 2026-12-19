@@ -36,7 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Removed
 - Removed the EPA NEI2016 (`NEI2016_MONMEAN`) option from the run directory template files; superseded by `NEI2022_MONMEAN`
 - Removed the `OnlyAbovePBL` argument from `Do_Tend` (in `GeosCore/mixing_mod.F90`)
-- Removed unused hardcoded-MW parameters `XNUMOL_O3`, `XNUMOL_H2O2`, and `S_SO4` from `GeosCore/sulfate_mod.F90`
+- Removed unused hardcoded-MW parameters `XNUMOL_OH`, `XNUMOL_O3`, `XNUMOL_NO3`, `XNUMOL_H2O2`, and `S_SO4` (plus unused `LOH`/`LNO3`/`BOXVL` calculations in `CHEM_DMS`) from `GeosCore/sulfate_mod.F90`, and unused `TCVV_N` from `KPP/fullchem/fullchem_SulfurChemFuncs.F90`
 
 ## [14.8.1] - 2026-12-02
 ### Added

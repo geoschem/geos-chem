@@ -59,12 +59,8 @@ MODULE SULFATE_MOD
   !========================================================================
   ! MODULE PARAMETERS:
   !
-  ! XNUMOL_OH  : Molecules OH  per kg OH          [molec/kg]
-  ! XNUMOL_NO3 : Molecules NO3 per kg NO3         [molec/kg]
   ! TCVV_S     : Ratio: Molwt air / Molwt S       [unitless]
   !=======================================================================
-  REAL(fp),  PARAMETER   :: XNUMOL_OH   = AVO / 17e-3_fp ! hard-coded MW
-  REAL(fp),  PARAMETER   :: XNUMOL_NO3  = AVO / 62e-3_fp ! hard-coded MW
   REAL(fp),  PARAMETER   :: TCVV_S      = AIRMW / 32e+0_fp ! hard-coded MW
   REAL(fp),  PARAMETER   :: TCVV_N      = AIRMW / 14e+0_fp ! hard-coded MW
   REAL(fp),  PARAMETER   :: SMALLNUM    = 1e-20_fp
@@ -2048,8 +2044,7 @@ CONTAINS
     INTEGER             :: I,    J,    L
     REAL(fp)            :: TK,   O2,   RK1,    RK2,    RK3,   F
     REAL(fp)            :: DMS,  DMS0, DMS_OH, DTCHEM, XOH,   XN3
-    REAL(fp)            :: XX,   OH,   OH0,    XNO3,   XNO30, LOH
-    REAL(fp)            :: LNO3, BOXVL
+    REAL(fp)            :: XX,   OH,   OH0,    XNO3,   XNO30
 
     ! Strings
     CHARACTER(LEN=255)  :: ErrMsg, ThisLoc
@@ -2096,8 +2091,8 @@ CONTAINS
     !=================================================================
     !$OMP PARALLEL DO                                                        &
     !$OMP DEFAULT( SHARED                                                   )&
-    !$OMP PRIVATE( I, J, L, TK, O2, DMS0,OH, XNO3, RK1, RK2, BOXVL          )&
-    !$OMP PRIVATE( RK3, DMS_OH, DMS, OH0, XNO30, XOH, XN3, XX, LOH, LNO3    )&
+    !$OMP PRIVATE( I, J, L, TK, O2, DMS0, OH, XNO3, RK1, RK2                )&
+    !$OMP PRIVATE( RK3, DMS_OH, DMS, OH0, XNO30, XOH, XN3, XX               )&
     !$OMP COLLAPSE( 3                                                       )&
     !$OMP SCHEDULE( DYNAMIC, 8                                              )
     DO L = 1, State_Grid%NZ
@@ -2225,13 +2220,6 @@ CONTAINS
        XN3  = ( DMS_OH - DMS ) / Fx * State_Met%AD(I,J,L) / TCVV_S
        XX   = ( ( DMS0 - DMS ) * State_Met%AD(I,J,L) / TCVV_S ) &
                 - XOH  - XN3
-
-       ! Grid box volume [cm3]
-       BOXVL = State_Met%AIRVOL(I,J,L) * 1e+6_fp
-
-       ! Convert L(OH) and L(NO3) from [molec/cm3] to [kg/timestep]
-       LOH  = ( OH0   - OH  ) * BOXVL / XNUMOL_OH
-       LNO3 = ( XNO30 - XNO3) * BOXVL / XNUMOL_NO3
 
        ! Store P(SO2) from DMS + OH [kg S/s]
        IF ( State_Diag%Archive_ProdSO2fromDMSandOH ) THEN

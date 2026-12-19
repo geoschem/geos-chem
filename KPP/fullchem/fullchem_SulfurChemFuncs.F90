@@ -45,7 +45,6 @@ MODULE fullchem_SulfurChemFuncs
 ! !DEFINED_PARAMETERS
 !
   REAL(fp),  PARAMETER   :: TCVV_S    = AIRMW / 32e+0_fp ! hard-coded MW
-  REAL(fp),  PARAMETER   :: TCVV_N    = AIRMW / 14e+0_fp ! hard-coded MW
   REAL(fp),  PARAMETER   :: SMALLNUM  = 1e-20_fp
   REAL(fp),  PARAMETER   :: CM3PERM3  = 1.e6_fp
 
