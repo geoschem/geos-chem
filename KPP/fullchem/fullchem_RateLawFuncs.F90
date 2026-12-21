@@ -59,7 +59,8 @@ MODULE fullchem_RateLawFuncs
   INTEGER,  PRIVATE, PARAMETER :: HOBr_plus_HBr  = 11 ! KHETI_SLA(11)= 0
 
   ! Critical RH [%] for uptake of GLYX, MGLYX, and GLYC:
-  REAL(dp), PRIVATE, PARAMETER :: RH_35_PERCENT         = 35.0_dp
+  REAL(dp), PRIVATE, PARAMETER :: RH_35_PERCENT  = 35.0_dp
+
   ! Critical RH [%] for uptake of SO2:
   REAL(dp), PRIVATE, PARAMETER :: RH_50_PERCENT  = 50.0_dp
 
@@ -1178,20 +1179,33 @@ CONTAINS
     TYPE(HetState), INTENT(IN) :: H                 ! HetChem State
     REAL(dp)                   :: k
     !
-    k = H%KaqHMS
+    ! Initialize
+    k = 0.0_dp
+    !
+    ! Reaction occurs only when aerosol is liquid
+    IF ( RELHUM >= RH_50_PERCENT ) THEN
+       k = H%KaqHMS
+    ENDIF
     !
   END FUNCTION HMSDecomp
   !
-  FUNCTION HMSOxidation( H ) RESULT(k)
+  FUNCTION HMSOxidation( H ) RESULT( k )
     !
-    ! Computes the reaction rate [1/s] for HMS oxidation
+    ! Computes the reaction rate [cm3/molec/s] for HMS oxidation
     !
     TYPE(HetState), INTENT(IN) :: H                 ! HetChem State
     REAL(dp)                   :: k
     !
-    k = H%KaqHMS2
+    ! Initialize
+    k = 0.0_dp
+    !
+    ! Reaction occurs only when aerosol is liquid
+    IF ( RELHUM >= RH_50_PERCENT ) THEN
+       k = H%KaqHMS2
+    ENDIF
+    !
   END FUNCTION HMSOxidation
-  
+  !
   FUNCTION SO2uptkbyTMIO2( H ) RESULT( k )
     !
     ! Computes the reaction rate [1/s] for 1st order uptake

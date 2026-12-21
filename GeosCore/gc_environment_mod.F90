@@ -463,6 +463,7 @@ CONTAINS
 !
 ! !LOCAL VARIABLES:
 !
+    LOGICAL            :: doInitVdiff
     CHARACTER(LEN=255) :: ErrMsg, ThisLoc
 
     !=======================================================================
@@ -558,8 +559,16 @@ CONTAINS
     ! Call Init_VDIFF so that we can pass several values from
     ! Input_Opt to the vdiff_mod.F90. This has to be called
     ! after the geoschem_config.yml file has been read from disk.
+    !
+    ! The Luo et al. wet deposition scheme also needs vdiff_mod to be
+    ! initialized with either PBL mixing scheme, because Compute_Luo_Kinc
+    ! uses the non-local PBL diffusivity calculation.
     !-----------------------------------------------------------------
-    IF ( Input_Opt%LTURB .and. Input_Opt%LNLPBL ) THEN
+    doInitVdiff = ( Input_Opt%LTURB .and. Input_Opt%LNLPBL )
+#ifdef LUO_WETDEP
+    doInitVdiff = .TRUE.
+#endif
+    IF ( doInitVdiff ) THEN
        CALL Init_Vdiff( Input_Opt, State_Chm, State_Grid, RC )
        IF ( RC /= GC_SUCCESS ) THEN
           ErrMsg = 'Error encountered in "Init_Vdiff"!'

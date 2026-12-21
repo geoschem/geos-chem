@@ -4,6 +4,43 @@ This file documents all notable changes to the GEOS-Chem repository starting in 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] - TBD
+### Added
+- Added the option to use stratospheric-adjusted radiative forcing with RRTMG in GC-Classic
+- Added the EPA NEI2022 (2022v2 platform) monthly-mean anthropogenic emissions for the CONUS as the `NEI2022_MONMEAN` option (off by default); scaled to 2002-2024 with state-level annual scale factors
+- Added routine `Do_Emis_Above_Sfc` (in `GeosCore/mixing_mod.F90`), which applies emissions in levels 2 and higher before non-local PBL mixing.
+- Added routine `Compute_Luo_Kinc` (in `GeosCore/vdiff_mod.F90`), which computes `State_Met%KINC`, `State_Met%WUP`, and `State_Met%TKICE` for Luo wet deposition from the met fields, without doing the PBL mixing
+
+### Changed
+- Activated `WetLossConv` and `WetLossLS` collections in fullchem benchmark simulations
+- Updated the multiphase SO4 formation via HMS: Use literature values of aerosol-phase OH, remove OH from the LHS of the equation in KPP, and compensate SO2 concentration in KaqHMS2 calculation
+- Replaced product PH2SO4 by PSO4AQ in HOBr + SO2 and HOCl + SO2 reactions (`KPP/fullchem/fullchem.eqn`, `KPP/custom/custom.eqn`)
+- Moved GC-Classic RRTMG FDH code from `main.F90` into new routine `Do_RRTMG_All_Outputs` in `rrtmg_rad_transfer_mod.F90`
+- Updated `run/shared/singleCarbonSpecies.sh` to remove `EPA22_CO_*` instead of `EPA16_CO_*` entries
+- Changed `LuoWd` integration tests to `oldwd`, with `-DLUO_WETDEP=n`, since Luo and Yu 2023 wetdep is now the default option
+- Changed `LUO_WETDEP` CMake cache variable from `OFF` to `ON` in `CMakeLists.txt`, for consistency
+- Updated `Compute_Sflx_for_Vdiff` routine to only include surface emissions in `State_Chm%SurfaceFlux` for passing into the VDIFF non-local PBL mixing routine
+- Moved code shared by `DO_TEND` and `Do_Emis_Above_Sfc` into private helper routines in `GeosCore/mixing_mod.F90`.
+- Updated `GeosCore/mixing_mod.F90` so that `Do_Tend` is only called for full PBL mixing and `Do_Emis_Above_Sfc` is called for non-local PBL mixing
+- Updated the `SatDiagnSurfFlux` diagnostic metadata to state that it contains surface (level 1) emissions minus dry deposition
+- Updated `HMSDecomp` and `HMSOxidation` rate law functions to return `k=0` when aerosol is not liquid (prevents numerical instability)
+- Bumped GitHub Action `actions/stale` to v11
+- Moved the free atmosphere diffusivity calculation in `vdiff` and the met-field setup in `VDIFFDR` into private helper routines `free_atm_kvf` and `Prep_Vdiff_Met` (in `GeosCore/vdiff_mod.F90`)
+- `Init_Vdiff` and `Max_PblHt_For_Vdiff` now also run with full PBL mixing when built with `LUO_WETDEP`
+- GCHP now calls `Max_PblHt_For_Vdiff` on the first timestep before convection, instead of inside the non-local PBL mixing block
+
+### Fixed
+- Fixed the water activity in routine `CALC_SLA_GAMMA` (`GeosCore/ucx_mod.F90`), which was clamped with `MAX` instead of `MIN`
+- Fixed stale aerosol water (`State_Chm%AeroH2O`) in grid boxes where HETP is not called, by resetting it to zero in `GeosCore/aerosol_thermodynamics_mod.F90`
+- Fixed column alignment in bash function `print_submodule_head_commits` (located in `test/shared/commonFunctionsForTests.sh`)
+- Fixed condition for updating mixing ratio to only when dry pressure changes
+- Fixed Luo wet deposition with full PBL mixing (`LNLPBL = F`), where `State_Met%KINC` and `State_Met%TKICE` were never set, which turned off washout and rainout. They are now computed by `Compute_Luo_Kinc` with either PBL mixing scheme
+- Fixed GCHP Luo wet deposition skipping convective washout on the first timestep, by computing `State_Met%KINC` before convection instead of during non-local PBL mixing
+
+### Removed
+- Removed the EPA NEI2016 (`NEI2016_MONMEAN`) option from the run directory template files; superseded by `NEI2022_MONMEAN`
+- Removed the `OnlyAbovePBL` argument from `Do_Tend` (in `GeosCore/mixing_mod.F90`)
+
 ## [14.8.1] - 2026-12-02
 ### Added
 - Added `Is_DryAlt` flag for SO4, NIT, NH4, SOAS in `run/shared/species_database.yml` to enable the `SpeciesConcALT1` diagnostic for these species

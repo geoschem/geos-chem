@@ -659,6 +659,9 @@ CONTAINS
     USE TOMS_Mod,           ONLY : Compute_Overhead_O3
     USE UCX_Mod,            ONLY : Set_H2O_Trac
     USE Vdiff_Mod,          ONLY : Max_PblHt_for_Vdiff
+#ifdef LUO_WETDEP
+    USE Vdiff_Mod,          ONLY : Compute_Luo_Kinc
+#endif
 
     ! Utilities
     USE ErrCode_Mod
@@ -1189,6 +1192,32 @@ CONTAINS
 !%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
     !=======================================================================
+    ! 0. Setup for the non-local PBL scheme and Luo et al. wet deposition
+    !
+    ! Once the initial met fields have been read in, find the maximum PBL
+    ! level for the non-local PBL diffusivities. This only has to be done
+    ! once. (Max_PblHt_For_Vdiff returns early if neither the non-local
+    ! PBL scheme nor LUO_WETDEP is used.)
+    !
+    ! For LUO_WETDEP, compute the air refreshing rate (State_Met%KINC) and
+    ! uptake rate onto cloud ice (State_Met%TKICE) here, before convection
+    ! and wet deposition use them. They were previously computed during
+    ! the non-local PBL mixing, which runs after convection and not at
+    ! all with full PBL mixing.
+    !=======================================================================
+    IF ( FIRST ) THEN
+       CALL Max_PblHt_For_Vdiff( Input_Opt, State_Grid, State_Met, RC )
+       _ASSERT(RC==GC_SUCCESS, 'Error calling MAX_PBLHT_FOR_VDIFF')
+    ENDIF
+
+#ifdef LUO_WETDEP
+    IF ( DoConv .or. DoWetDep ) THEN
+       CALL Compute_Luo_Kinc( Input_Opt, State_Grid, State_Met, RC )
+       _ASSERT(RC==GC_SUCCESS, 'Error calling COMPUTE_LUO_KINC')
+    ENDIF
+#endif
+
+    !=======================================================================
     ! 1. Convection
     !
     ! Call GEOS-Chem internal convection routines if convection is enabled
@@ -1288,8 +1317,14 @@ CONTAINS
        DT = HcoState%TS_EMIS
 
        ! Apply tendencies over entire PBL. Use emission time step.
-       CALL DO_TEND( Input_Opt, State_Chm, State_Diag, &
-                     State_Grid, State_Met, .FALSE., RC, DT=DT )
+       CALL Do_Tend(                                                         &
+            Input_Opt  = Input_Opt,                                          &
+            State_Chm  = State_Chm,                                          &
+            State_Diag = State_Diag,                                         &
+            State_Grid = State_Grid,                                         &
+            State_Met  = State_Met,                                          &
+            DT         = DT,                                                 &
+            RC         = RC                                                 )
        _ASSERT(RC==GC_SUCCESS, 'Error calling DO_TEND')
 
        ! testing only
@@ -1320,17 +1355,12 @@ CONTAINS
        ! Only do the following for the non-local PBL mixing (VDIFF)
        IF ( Input_Opt%LNLPBL ) THEN
 
-          ! Once the initial met fields have been read in, we need to find
-          ! the maximum PBL level for the non-local mixing algorithm.
-          ! This only has to be done once. (bmy, 5/28/20)
-          IF ( FIRST ) THEN
-             CALL Max_PblHt_For_Vdiff( Input_Opt, State_Grid, State_Met, RC )
-             _ASSERT(RC==GC_SUCCESS, 'Error calling MAX_PBLHT_FOR_VDIFF')
-          ENDIF
+          ! NOTE: Max_PblHt_For_Vdiff is now called on the first timestep
+          ! before convection (see section 0 above).
 
-          ! Compute the surface flux for the non-local mixing,
-          ! (which means getting emissions & drydep from HEMCO)
-          ! and store it in State_Chm%Surface_Flux
+          ! Compute the surface flux (emissions at the surface, plus
+          ! deposition fluxes from drydep_mod and HEMCO) and store it
+          ! in the State_Chm%SurfaceFlux array.
           CALL Compute_Sflx_For_Vdiff( Input_Opt,  State_Chm, State_Diag,    &
                                        State_Grid, State_Met, RC            )
           _ASSERT(RC==GC_SUCCESS, 'Error calling COMPUTE_SFLX_FOR_VDIFF')
