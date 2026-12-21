@@ -179,7 +179,7 @@ if(MODEL_GCHP)
   set(CMAKE_Fortran_FLAGS_Debug "")
   set(CMAKE_Fortran_FLAGS_RelWithDebInfo "")
   
-  set(GEOSChem_SUPPORTED_COMPILER_IDS "Intel" "GNU")
+  set(GEOSChem_SUPPORTED_COMPILER_IDS "Intel" "IntelLLVM" "GNU")
   if(NOT CMAKE_Fortran_COMPILER_ID IN_LIST GEOSChem_SUPPORTED_COMPILER_IDS)
      message(FATAL_ERROR "GEOSChem does not support ${CMAKE_Fortran_COMPILER_ID} compilers")
   endif()
@@ -189,7 +189,7 @@ if(MODEL_GCHP)
   #---------------------------------------------------------------------
   target_compile_options(GEOSChemBuildProperties
      INTERFACE
-     $<$<STREQUAL:${CMAKE_Fortran_COMPILER_ID},Intel>:
+     $<$<OR:$<STREQUAL:${CMAKE_Fortran_COMPILER_ID},Intel>,$<STREQUAL:${CMAKE_Fortran_COMPILER_ID},IntelLLVM>>:
         ${GEOSChem_Fortran_FLAGS_Intel}
         $<$<CONFIG:Debug>:${GEOSChem_Fortran_FLAGS_DEBUG_Intel}>
         $<$<CONFIG:RelWithDebInfo>:${GEOSChem_Fortran_FLAGS_RELWITHDEBINFO_Intel}>
@@ -205,7 +205,7 @@ if(MODEL_GCHP)
   
   target_compile_definitions(GEOSChemBuildProperties
       INTERFACE
-      $<$<STREQUAL:${CMAKE_Fortran_COMPILER_ID},Intel>:LINUX_IFORT>
+      $<$<OR:$<STREQUAL:${CMAKE_Fortran_COMPILER_ID},Intel>,$<STREQUAL:${CMAKE_Fortran_COMPILER_ID},IntelLLVM>>:LINUX_IFORT>
       $<$<STREQUAL:${CMAKE_Fortran_COMPILER_ID},GNU>:LINUX_GFORTRAN>
   )
   
