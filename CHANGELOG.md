@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Fixed stale aerosol water (`State_Chm%AeroH2O`) in grid boxes where HETP is not called, by resetting it to zero in `GeosCore/aerosol_thermodynamics_mod.F90`
 - Fixed column alignment in bash function `print_submodule_head_commits` (located in `test/shared/commonFunctionsForTests.sh`)
 - Fixed condition for updating mixing ratio to only when dry pressure changes
+- Fixed incorrect `MW_g` values for 28 species and removed stray blank `MW_g:` overrides on `HgBrOH`, `HgClOH`, and `HgOHClO` in `run/shared/species_database.yml`
 
 ### Removed
 - Removed the EPA NEI2016 (`NEI2016_MONMEAN`) option from the run directory template files; superseded by `NEI2022_MONMEAN`
