@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Added the option to use stratospheric-adjusted radiative forcing with RRTMG in GC-Classic
 - Added the EPA NEI2022 (2022v2 platform) monthly-mean anthropogenic emissions for the CONUS as the `NEI2022_MONMEAN` option (off by default); scaled to 2002-2024 with state-level annual scale factors
 - Added routine `Do_Emis_Above_Sfc` (in `GeosCore/mixing_mod.F90`), which applies emissions in levels 2 and higher before non-local PBL mixing.
+- Added routine `Compute_Luo_Kinc` (in `GeosCore/vdiff_mod.F90`), which computes `State_Met%KINC`, `State_Met%WUP`, and `State_Met%TKICE` for Luo wet deposition from the met fields, without doing the PBL mixing
 
 ### Changed
 - Activated `WetLossConv` and `WetLossLS` collections in fullchem benchmark simulations
@@ -24,12 +25,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Updated the `SatDiagnSurfFlux` diagnostic metadata to state that it contains surface (level 1) emissions minus dry deposition
 - Updated `HMSDecomp` and `HMSOxidation` rate law functions to return `k=0` when aerosol is not liquid (prevents numerical instability)
 - Bumped GitHub Action `actions/stale` to v11
+- Moved the free atmosphere diffusivity calculation in `vdiff` and the met-field setup in `VDIFFDR` into private helper routines `free_atm_kvf` and `Prep_Vdiff_Met` (in `GeosCore/vdiff_mod.F90`)
+- `Init_Vdiff` and `Max_PblHt_For_Vdiff` now also run with full PBL mixing when built with `LUO_WETDEP`
+- GCHP now calls `Max_PblHt_For_Vdiff` on the first timestep before convection, instead of inside the non-local PBL mixing block
 
 ### Fixed
 - Fixed the water activity in routine `CALC_SLA_GAMMA` (`GeosCore/ucx_mod.F90`), which was clamped with `MAX` instead of `MIN`
 - Fixed stale aerosol water (`State_Chm%AeroH2O`) in grid boxes where HETP is not called, by resetting it to zero in `GeosCore/aerosol_thermodynamics_mod.F90`
 - Fixed column alignment in bash function `print_submodule_head_commits` (located in `test/shared/commonFunctionsForTests.sh`)
 - Fixed condition for updating mixing ratio to only when dry pressure changes
+- Fixed Luo wet deposition with full PBL mixing (`LNLPBL = F`), where `State_Met%KINC` and `State_Met%TKICE` were never set, which turned off washout and rainout. They are now computed by `Compute_Luo_Kinc` with either PBL mixing scheme
+- Fixed GCHP Luo wet deposition skipping convective washout on the first timestep, by computing `State_Met%KINC` before convection instead of during non-local PBL mixing
 
 ### Removed
 - Removed the EPA NEI2016 (`NEI2016_MONMEAN`) option from the run directory template files; superseded by `NEI2022_MONMEAN`

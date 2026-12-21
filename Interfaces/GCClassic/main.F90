@@ -1363,6 +1363,29 @@ PROGRAM GEOS_Chem
        !---------------------------------------------------------------------
        IF ( ITS_TIME_FOR_CONV() .and. notDryRun ) THEN
 
+#ifdef LUO_WETDEP
+          !==================================================================
+          ! For the Luo et al. wet deposition scheme, compute the air
+          ! refreshing rate (State_Met%KINC) and uptake rate onto cloud ice
+          ! (State_Met%TKICE) before PBL mixing, convection, and wet
+          ! deposition. They were previously computed during the non-local
+          ! PBL mixing only, so they were never set with full PBL mixing.
+          !==================================================================
+          IF ( Input_Opt%LCONV .or. Input_Opt%LWETD ) THEN
+             CALL Compute_Luo_Kinc( Input_Opt, State_Grid, State_Met, RC )
+
+             ! Trap potential errors
+             IF ( RC /= GC_SUCCESS ) THEN
+                ErrMsg = 'Error encountered in "Compute_Luo_Kinc"!'
+                CALL Error_Stop( ErrMsg, ThisLoc )
+             ENDIF
+
+             IF ( VerboseAndRoot ) THEN
+                CALL Debug_Msg( '### MAIN: a Compute_Luo_Kinc' )
+             ENDIF
+          ENDIF
+#endif
+
           !==================================================================
           !         ***** M I X E D   L A Y E R   M I X I N G *****
           !==================================================================

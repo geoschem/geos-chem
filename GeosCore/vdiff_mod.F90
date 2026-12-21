@@ -28,6 +28,9 @@ MODULE Vdiff_Mod
   PUBLIC :: Do_Vdiff
   PUBLIC :: Init_Vdiff
   PUBLIC :: Max_PblHt_For_Vdiff
+#ifdef LUO_WETDEP
+  PUBLIC :: Compute_Luo_Kinc
+#endif
 !
 ! !REMARKS:
 !  The non-local PBL mixing routine VDIFF modifies the specific humidity,
@@ -206,14 +209,6 @@ CONTAINS
          nval, &                ! num of values which meet criteria
          ii                     ! longitude index of found points
     real(fp) :: &
-         dvdz2 , &                 ! (du/dz)**2 + (dv/dz)**2
-         dz , &                    ! delta z between midpoints
-         fstab , &                 ! stable f(ri)
-         funst , &                 ! unstable f(ri)
-         rinub, &                  ! richardson no=(g/theta)(dtheta/dz)/
-                                   !               (du/dz**2+dv/dz**2)
-         sstab, &                  ! static stability = g/th  * dth/dz
-         kvn, &                    ! neutral kv
          tmp2, &                   ! temporary storage
          rcpair, &                 ! 1./cpair
          ztodtgor, &               ! ztodt*gravit/rair
@@ -236,7 +231,6 @@ CONTAINS
          dqbot(plonl,nspcmix), &   ! lowest layer q change from const flx
          dshbot(plonl), &          ! lowest layer sh change from wvflx
          thx(plonl,plev), &        ! temperature input + counter gradient
-         thv(plonl,plev), &        ! virtual potential temperature
          qmx(plonl,plev,nspcmix), &! constituents input + counter grad
          shmx(plonl,plev), &       ! sh input + counter grad
          zeh(plonl,plev), &        ! term in tri-diag. matrix system (t & q)
@@ -311,7 +305,6 @@ CONTAINS
     dqbot    = 0.0_fp
     dshbot   = 0.0_fp
     thx      = 0.0_fp
-    thv      = 0.0_fp
     qmx      = 0.0_fp
     shmx     = 0.0_fp
     zeh      = 0.0_fp
@@ -410,17 +403,6 @@ CONTAINS
        kvf(:plonl,k) = 0.0_fp
     end do
 
-!-----------------------------------------------------------------------
-! 	... compute virtual potential temperature for use in static stability
-!           calculation.  0.61 is 1. - r(water vapor)/r(dry air).  use 0.61 instead
-!           of a computed variable in order to obtain an identical simulation to
-!           case 414.
-!-----------------------------------------------------------------------
-!      call virtem( thp, shp1, thv, plonl )
-    do k = 1,plev
-       thv(:,k) = thp(:,k)*(1. + zvir*shp1(:,k))
-    end do
-
 !      !### Debug
     IF ( Input_Opt%Verbose .and. ip < 5 .and. lat < 5 ) &
          CALL DEBUG_MSG( '### VDIFF: compute free atmos. diffusion' )
@@ -429,46 +411,7 @@ CONTAINS
 ! 	... compute the free atmosphere vertical diffusion coefficients
 !           kvh = kvq = kvm.
 !-----------------------------------------------------------------------
-    do k = ntopfl,plev-1
-       do i = 1,plonl
-!-----------------------------------------------------------------------
-! 	... vertical shear squared, min value of (delta v)**2 prevents zero shear.
-!-----------------------------------------------------------------------
-          dvdz2 = (um1(i,k) - um1(i,k+1))**2 + &
-                 (vm1(i,k) - vm1(i,k+1))**2
-          dvdz2 = max( dvdz2,1.e-36_fp )
-          dz    = zm(i,k) - zm(i,k+1)
-          dvdz2 = dvdz2/(dz**2)
-!-----------------------------------------------------------------------
-! 	... static stability (use virtual potential temperature)
-!-----------------------------------------------------------------------
-          sstab = gravit*2.0_fp*(thv(i,k) - thv(i,k+1))/((thv(i,k) &
-                 + thv(i,k+1))*dz)
-!-----------------------------------------------------------------------
-! 	... richardson number, stable and unstable modifying functions
-!-----------------------------------------------------------------------
-          rinub = sstab/dvdz2
-          fstab = 1.0_fp/(1.0_fp + 10.0_fp*rinub*(1.0_fp &
-                                 + 8.0_fp*rinub))
-          funst = max( 1.0_fp - 18.0_fp*rinub,0.0_fp )
-!-----------------------------------------------------------------------
-! 	... select the appropriate function of the richardson number
-!-----------------------------------------------------------------------
-          if( rinub < 0.0_fp ) then
-             fstab = sqrt( funst )
-          end if
-!-----------------------------------------------------------------------
-! 	... neutral diffusion coefficient
-!           compute mixing length (z), where z is the interface height estimated
-!           with an 8 km scale height.
-!-----------------------------------------------------------------------
-          kvn = ml2(k)*sqrt( dvdz2 )
-!-----------------------------------------------------------------------
-! 	... full diffusion coefficient (modified by f(ri)),
-!-----------------------------------------------------------------------
-          kvf(i,k+1) = max( zkmin,kvn*fstab )
-       end do
-    end do
+    call free_atm_kvf( um1, vm1, zm, thp, shp1, kvf, plonl )
 
     !### Debug
     IF ( Input_Opt%Verbose .and. ip < 5 .and. lat < 5 ) &
@@ -763,6 +706,120 @@ CONTAINS
     ENDDO
 
   end subroutine vdiff
+!EOC
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
+! !IROUTINE: free_atm_kvf
+!
+! !DESCRIPTION: Subroutine free\_atm\_kvf computes the free atmosphere
+!  vertical diffusion coefficients (kvh = kvq = kvm) for one latitude, from
+!  the vertical wind shear and the Richardson number. Split out of vdiff so
+!  that Compute\_Luo\_Kinc can compute the same diffusivities without
+!  doing the PBL mixing.
+!\\
+!\\
+! !INTERFACE:
+!
+  subroutine free_atm_kvf( um1, vm1, zm, thp, shp1, kvf, plonl )
+!
+! !INPUT PARAMETERS:
+!
+    integer,  intent(in)    :: plonl            ! number of local longitudes
+    real(fp), intent(in)    :: um1 (plonl,plev) ! u wind [m/s]
+    real(fp), intent(in)    :: vm1 (plonl,plev) ! v wind [m/s]
+    real(fp), intent(in)    :: zm  (plonl,plev) ! midpoint height above sfc [m]
+    real(fp), intent(in)    :: thp (plonl,plev) ! potential temperature [K]
+    real(fp), intent(in)    :: shp1(plonl,plev) ! specific humidity [kg/kg]
+!
+! !INPUT/OUTPUT PARAMETERS:
+!
+    real(fp), intent(inout) :: kvf(plonl,plevp) ! free atmosphere kv at
+                                                !  interfaces [m2/s]
+!
+! !REMARKS:
+!  Only interfaces ntopfl+1 to plev are set here. The caller must set the
+!  other interfaces (they are zero).
+!
+! !REVISION HISTORY:
+!  See https://github.com/geoschem/geos-chem for complete history
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    integer  :: i, k
+    real(fp) :: &
+         dvdz2 , &                 ! (du/dz)**2 + (dv/dz)**2
+         dz , &                    ! delta z between midpoints
+         fstab , &                 ! stable f(ri)
+         funst , &                 ! unstable f(ri)
+         rinub, &                  ! richardson no=(g/theta)(dtheta/dz)/
+                                   !               (du/dz**2+dv/dz**2)
+         sstab, &                  ! static stability = g/th  * dth/dz
+         kvn                       ! neutral kv
+    real(fp) :: thv(plonl,plev)    ! virtual potential temperature
+
+!-----------------------------------------------------------------------
+! 	... compute virtual potential temperature for use in static stability
+!           calculation.  0.61 is 1. - r(water vapor)/r(dry air).  use 0.61 instead
+!           of a computed variable in order to obtain an identical simulation to
+!           case 414.
+!-----------------------------------------------------------------------
+!      call virtem( thp, shp1, thv, plonl )
+    do k = 1,plev
+       thv(:,k) = thp(:,k)*(1. + zvir*shp1(:,k))
+    end do
+
+!-----------------------------------------------------------------------
+! 	... compute the free atmosphere vertical diffusion coefficients
+!           kvh = kvq = kvm.
+!-----------------------------------------------------------------------
+    do k = ntopfl,plev-1
+       do i = 1,plonl
+!-----------------------------------------------------------------------
+! 	... vertical shear squared, min value of (delta v)**2 prevents zero shear.
+!-----------------------------------------------------------------------
+          dvdz2 = (um1(i,k) - um1(i,k+1))**2 + &
+                 (vm1(i,k) - vm1(i,k+1))**2
+          dvdz2 = max( dvdz2,1.e-36_fp )
+          dz    = zm(i,k) - zm(i,k+1)
+          dvdz2 = dvdz2/(dz**2)
+!-----------------------------------------------------------------------
+! 	... static stability (use virtual potential temperature)
+!-----------------------------------------------------------------------
+          sstab = gravit*2.0_fp*(thv(i,k) - thv(i,k+1))/((thv(i,k) &
+                 + thv(i,k+1))*dz)
+!-----------------------------------------------------------------------
+! 	... richardson number, stable and unstable modifying functions
+!-----------------------------------------------------------------------
+          rinub = sstab/dvdz2
+          fstab = 1.0_fp/(1.0_fp + 10.0_fp*rinub*(1.0_fp &
+                                 + 8.0_fp*rinub))
+          funst = max( 1.0_fp - 18.0_fp*rinub,0.0_fp )
+!-----------------------------------------------------------------------
+! 	... select the appropriate function of the richardson number
+!-----------------------------------------------------------------------
+          if( rinub < 0.0_fp ) then
+             fstab = sqrt( funst )
+          end if
+!-----------------------------------------------------------------------
+! 	... neutral diffusion coefficient
+!           compute mixing length (z), where z is the interface height estimated
+!           with an 8 km scale height.
+!-----------------------------------------------------------------------
+          kvn = ml2(k)*sqrt( dvdz2 )
+!-----------------------------------------------------------------------
+! 	... full diffusion coefficient (modified by f(ri)),
+!-----------------------------------------------------------------------
+          kvf(i,k+1) = max( zkmin,kvn*fstab )
+       end do
+    end do
+
+  end subroutine free_atm_kvf
 !EOC
 !------------------------------------------------------------------------------
 !                  GEOS-Chem Global Chemical Transport Model                  !
@@ -1617,8 +1674,15 @@ CONTAINS
     ! Assume success
     RC              = GC_SUCCESS
 
-    ! Exit if the non-local PBL mixing is not being used
+#ifndef LUO_WETDEP
+    ! Exit if the non-local PBL mixing is not being used.
+    ! (For LUO_WETDEP, always continue: Compute_Luo_Kinc needs npbl and
+    ! ntopfl with either PBL mixing scheme.)
     IF ( .not. ( Input_Opt%LTURB .and. Input_Opt%LNLPBL ) ) RETURN
+#endif
+
+    ! Exit if this is a dry-run simulation (Init_Vdiff is skipped then)
+    IF ( Input_Opt%DryRun ) RETURN
 
     ! Initialize
     ref_pmid        = 0.0_fp
@@ -1738,14 +1802,8 @@ CONTAINS
 !
     ! Scalars
     LOGICAL             :: error
-    INTEGER             :: I, J, L, N, NA, nAdvect, EC
+    INTEGER             :: J, N, NA, nAdvect, EC
     REAL(fp)            :: dtime
-#ifdef LUO_WETDEP
-    REAL(fp)            :: F_CLD
-    REAL(fp)            :: YCLDICE, FICE, YB, volx34pi_cd, rrate, SQM, STK
-    REAL(fp)            :: log2R, DFKG, uptkrate
-    REAL(fp), PARAMETER :: ROOT_TWO_THIRDS = SQRT(2.D0/3.D0)
-#endif
 
     ! Arrays
     REAL(fp), TARGET    :: tpert (State_Grid%NX,State_Grid%NY)
@@ -1784,10 +1842,6 @@ CONTAINS
 
     ! For error trapping
     CHARACTER(LEN=255)  :: ErrMsg, ThisLoc
-!
-! !DEFINED PARAMETERS:
-!
-    REAL(fp), PARAMETER :: p0 = 1.e+5_fp
 
     !=================================================================
     ! Vdiffdr begins here!
@@ -1820,49 +1874,9 @@ CONTAINS
     shflx    =  State_Met%EFLUX / latvap ! latent heat -> water vapor flux
     error    =  .FALSE.
 
-    !$OMP PARALLEL DO                                                        &
-    !$OMP DEFAULT( SHARED                                                   )&
-    !$OMP PRIVATE( I, J, L                                                  )&
-    !$OMP COLLAPSE( 2                                                       )&
-    !$OMP SCHEDULE( STATIC                                                  )
-    DO J = 1, State_Grid%NY
-    DO I = 1, State_Grid%NX
-
-       DO L = 1, State_Grid%NZ
-
-          ! Convert PMID and PEDGE from hPa to Pa
-          pmid(I,J,L) = State_Met%PMID(I,J,L)  * 100.0_fp
-          pint(I,J,L) = State_Met%PEDGE(I,J,L) * 100.0_fp
-
-          ! Potential temperature [K]
-          thp(I,J,L) = State_Met%T(I,J,L)*(p0/pmid(I,J,L))**cappa
-       ENDDO
-
-       ! PEDGE at the top of the atmosphere
-       pint(I,J,State_Grid%NZ+1) = State_Met%PEDGE(I,J,State_Grid%NZ+1)      &
-                                 * 100.0_fp
-
-       ! Corrected calculation of zm.
-       ! Box height calculation now uses virtual temperature.
-       ! Therefore, use virtual temperature in hypsometric equation.
-       ! (ewl, 3/3/15)
-       do L = 1, State_Grid%NZ
-          zm(I,J,L) = SUM( State_Met%BXHEIGHT(I,J,1:L))                      &
-                    - log( pmid(I,J,L)/pint(I,J,L+1) )                       &
-                    * r_g * State_Met%TV(I,J,L)
-
-          rpdel(I,J,L) = 1.0_fp / (pint(I,J,L) - pint(I,J,L+1))
-       enddo
-
-       !rpdeli(I,J,1) = 1.e+0_fp / (PS(I,J) - pmid(I,J,1))
-       rpdeli(I,J,1) = 0.0_fp ! follow mozart setup (shown in mo_physlic.F90)
-       do L = 2, State_Grid%NZ
-          rpdeli(I,J,L) = 1.0_fp / (pmid(I,J,L-1) - pmid(I,J,L))
-       enddo
-
-    enddo
-    enddo
-    !$OMP END PARALLEL DO
+    ! Compute pressures, potential temperature, and heights from met fields
+    CALL Prep_Vdiff_Met( State_Grid, State_Met, pmid,  pint,                 &
+                         thp,        zm,        rpdel, rpdeli               )
 
     !### Debug
     IF ( Input_Opt%Verbose ) THEN
@@ -1943,8 +1957,404 @@ CONTAINS
     ! Convert kg/kg -> g/kg
     p_shp    = p_shp * 1.0e+3_fp
 
-#ifdef LUO_WETDEP
+    ! Nullify pointers
+    p_sflx   => NULL()
+    p_um1    => NULL()
+    p_vm1    => NULL()
+    p_tadv   => NULL()
+    p_hflux  => NULL()
+    p_ustar  => NULL()
+    p_pmid   => NULL()
+    p_rpdel  => NULL()
+    p_rpdeli => NULL()
+    p_zm     => NULL()
+    p_thp    => NULL()
+    p_shp    => NULL()
+    p_pint   => NULL()
+    p_kvh    => NULL()
+    p_kvm    => NULL()
+    p_cgs    => NULL()
 
+    !### Debug
+    IF ( Input_Opt%Verbose ) THEN
+       CALL DEBUG_MSG( '### VDIFFDR: VDIFFDR finished' )
+    ENDIF
+
+  END SUBROUTINE VDIFFDR
+!EOC
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
+! !IROUTINE: Prep_Vdiff_Met
+!
+! !DESCRIPTION: Subroutine Prep\_Vdiff\_Met computes the pressures [Pa],
+!  potential temperature, midpoint heights, and inverse pressure thicknesses
+!  used by the non-local PBL scheme from the met fields. Shared by VDIFFDR
+!  and Compute\_Luo\_Kinc.
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE Prep_Vdiff_Met( State_Grid, State_Met, pmid,  pint,             &
+                             thp,        zm,        rpdel, rpdeli           )
+!
+! !USES:
+!
+    USE State_Grid_Mod, ONLY : GrdState
+    USE State_Met_Mod,  ONLY : MetState
+!
+! !INPUT PARAMETERS:
+!
+    TYPE(GrdState), INTENT(IN)  :: State_Grid   ! Grid State object
+    TYPE(MetState), INTENT(IN)  :: State_Met    ! Meteorology State object
+!
+! !OUTPUT PARAMETERS:
+!
+    REAL(fp),       INTENT(OUT) :: pmid  (:,:,:) ! Midpoint pressure [Pa]
+    REAL(fp),       INTENT(OUT) :: pint  (:,:,:) ! Edge pressure [Pa]
+    REAL(fp),       INTENT(OUT) :: thp   (:,:,:) ! Potential temperature [K]
+    REAL(fp),       INTENT(OUT) :: zm    (:,:,:) ! Midpoint height above sfc [m]
+    REAL(fp),       INTENT(OUT) :: rpdel (:,:,:) ! 1 / thickness b/w edges
+    REAL(fp),       INTENT(OUT) :: rpdeli(:,:,:) ! 1 / thickness b/w midpoints
+!
+! !REMARKS:
+!  All arrays are in GEOS-Chem level order (level 1 = surface).
+!  pint has State_Grid%NZ+1 levels; the others have State_Grid%NZ.
+!
+! !REVISION HISTORY:
+!  See https://github.com/geoschem/geos-chem for complete history
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    INTEGER             :: I, J, L
+!
+! !DEFINED PARAMETERS:
+!
+    REAL(fp), PARAMETER :: p0 = 1.e+5_fp
+
+    pmid   = 0.0_fp
+    pint   = 0.0_fp
+    thp    = 0.0_fp
+    zm     = 0.0_fp
+    rpdel  = 0.0_fp
+    rpdeli = 0.0_fp
+
+    !$OMP PARALLEL DO                                                        &
+    !$OMP DEFAULT( SHARED                                                   )&
+    !$OMP PRIVATE( I, J, L                                                  )&
+    !$OMP COLLAPSE( 2                                                       )&
+    !$OMP SCHEDULE( STATIC                                                  )
+    DO J = 1, State_Grid%NY
+    DO I = 1, State_Grid%NX
+
+       DO L = 1, State_Grid%NZ
+
+          ! Convert PMID and PEDGE from hPa to Pa
+          pmid(I,J,L) = State_Met%PMID(I,J,L)  * 100.0_fp
+          pint(I,J,L) = State_Met%PEDGE(I,J,L) * 100.0_fp
+
+          ! Potential temperature [K]
+          thp(I,J,L) = State_Met%T(I,J,L)*(p0/pmid(I,J,L))**cappa
+       ENDDO
+
+       ! PEDGE at the top of the atmosphere
+       pint(I,J,State_Grid%NZ+1) = State_Met%PEDGE(I,J,State_Grid%NZ+1)      &
+                                 * 100.0_fp
+
+       ! Corrected calculation of zm.
+       ! Box height calculation now uses virtual temperature.
+       ! Therefore, use virtual temperature in hypsometric equation.
+       ! (ewl, 3/3/15)
+       do L = 1, State_Grid%NZ
+          zm(I,J,L) = SUM( State_Met%BXHEIGHT(I,J,1:L))                      &
+                    - log( pmid(I,J,L)/pint(I,J,L+1) )                       &
+                    * r_g * State_Met%TV(I,J,L)
+
+          rpdel(I,J,L) = 1.0_fp / (pint(I,J,L) - pint(I,J,L+1))
+       enddo
+
+       !rpdeli(I,J,1) = 1.e+0_fp / (PS(I,J) - pmid(I,J,1))
+       rpdeli(I,J,1) = 0.0_fp ! follow mozart setup (shown in mo_physlic.F90)
+       do L = 2, State_Grid%NZ
+          rpdeli(I,J,L) = 1.0_fp / (pmid(I,J,L-1) - pmid(I,J,L))
+       enddo
+
+    enddo
+    enddo
+    !$OMP END PARALLEL DO
+
+  END SUBROUTINE Prep_Vdiff_Met
+!EOC
+#ifdef LUO_WETDEP
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
+! !IROUTINE: Compute_Kvh_Lat
+!
+! !DESCRIPTION: Subroutine Compute\_Kvh\_Lat computes the eddy diffusivity
+!  for heat and tracers (kvh) for one latitude, exactly as vdiff does
+!  before it applies the PBL mixing: free atmosphere diffusivities from
+!  free\_atm\_kvf, then the boundary layer diffusivities from pbldif.
+!  Nothing is mixed and no met field is changed.
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE Compute_Kvh_Lat( lat,       plonl,     uwnd,      vwnd,         &
+                              tadv,      pmid,      zm_arg,    thp_arg,      &
+                              shp,       shflx_arg, wvflx_arg, ustar_arg,    &
+                              pblh_arg,  kvh_arg                            )
+!
+! !INPUT PARAMETERS:
+!
+    INTEGER,  INTENT(IN)  :: lat              ! Latitude index
+    INTEGER,  INTENT(IN)  :: plonl            ! Number of local longitudes
+    REAL(fp), INTENT(IN)  :: uwnd     (:,:,:) ! u wind [m/s]
+    REAL(fp), INTENT(IN)  :: vwnd     (:,:,:) ! v wind [m/s]
+    REAL(fp), INTENT(IN)  :: tadv     (:,:,:) ! Temperature [K]
+    REAL(fp), INTENT(IN)  :: pmid     (:,:,:) ! Midpoint pressures [Pa]
+    REAL(fp), INTENT(IN)  :: zm_arg   (:,:,:) ! Midpoint height above sfc [m]
+    REAL(fp), INTENT(IN)  :: thp_arg  (:,:,:) ! Potential temperature [K]
+    REAL(fp), INTENT(IN)  :: shp      (:,:,:) ! Specific humidity [kg/kg]
+    REAL(fp), INTENT(IN)  :: shflx_arg(:,:  ) ! Sfc sensible heat flux [W/m2]
+    REAL(fp), INTENT(IN)  :: wvflx_arg(:,:  ) ! Water vapor flux [kg/m2/s]
+    REAL(fp), INTENT(IN)  :: ustar_arg(:,:  ) ! Friction velocity [m/s]
+    REAL(fp), INTENT(IN)  :: pblh_arg (:,:  ) ! PBL height [m]
+!
+! !OUTPUT PARAMETERS:
+!
+    REAL(fp), INTENT(OUT) :: kvh_arg  (:,:,:) ! Eddy diffusivity for heat
+                                              !  and tracers [m2/s]
+!
+! !REMARKS:
+!  Like vdiff, the 3-D arguments are in vdiff level order (level 1 = top).
+!  The surface constituent flux passed to pbldif is set to zero; it only
+!  affects the tracer counter-gradient terms, not kvh.
+!
+! !REVISION HISTORY:
+!  See https://github.com/geoschem/geos-chem for complete history
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    REAL(fp)              :: um1   (plonl,plev ), vm1  (plonl,plev )
+    REAL(fp)              :: tm1   (plonl,plev ), pmidm1(plonl,plev)
+    REAL(fp)              :: zm    (plonl,plev ), thp  (plonl,plev )
+    REAL(fp)              :: shp1  (plonl,plev )
+    REAL(fp)              :: kvf   (plonl,plevp), kvm  (plonl,plevp)
+    REAL(fp)              :: kvh   (plonl,plevp), cgh  (plonl,plevp)
+    REAL(fp)              :: cgs   (plonl,plevp), cgsh (plonl,plevp)
+    REAL(fp)              :: shflx (plonl      ), wvflx(plonl      )
+    REAL(fp)              :: ustar (plonl      ), pblh (plonl      )
+    REAL(fp)              :: tpert (plonl      ), qpert(plonl      )
+    REAL(fp), ALLOCATABLE :: cflx  (:,:  )
+    REAL(fp), ALLOCATABLE :: cgq   (:,:,:)
+
+    ! Copy this latitude's met fields into local arrays
+    um1    = uwnd(:,lat,:)
+    vm1    = vwnd(:,lat,:)
+    tm1    = tadv(:,lat,:)
+    pmidm1 = pmid(:,lat,:)
+    zm     = zm_arg(:,lat,:)
+    thp    = thp_arg(:,lat,:)
+    shp1   = shp(:,lat,:)
+    shflx  = shflx_arg(:,lat)
+    wvflx  = wvflx_arg(:,lat)
+    ustar  = ustar_arg(:,lat)
+    pblh   = pblh_arg(:,lat)
+
+    ! Tracer fluxes and counter-gradient terms are not needed for kvh
+    ALLOCATE( cflx(plonl,nspcmix) )
+    ALLOCATE( cgq(plonl,plevp,nspcmix) )
+    cflx = 0.0_fp
+
+    ! Free atmosphere diffusivities (as in vdiff). Interfaces 1 to
+    ! ntopfl and plevp stay zero, as vdiff sets them.
+    kvf = 0.0_fp
+    call free_atm_kvf( um1, vm1, zm, thp, shp1, kvf, plonl )
+
+    ! Boundary layer diffusivities (as in vdiff, without taux/tauy).
+    ! pblh and ustar are local copies, so the met fields are not changed.
+    call pbldif( thp, shp1, zm, um1, vm1, &
+                 tm1, pmidm1, kvf, cflx, shflx, &
+                 kvm, kvh, &
+                 cgh, cgq, cgs, pblh, tpert, qpert, &
+                 wvflx, cgsh, plonl, ustar=ustar )
+
+    kvh_arg(:,lat,:) = kvh
+
+    DEALLOCATE( cflx, cgq )
+
+  END SUBROUTINE Compute_Kvh_Lat
+!EOC
+!------------------------------------------------------------------------------
+!                  GEOS-Chem Global Chemical Transport Model                  !
+!------------------------------------------------------------------------------
+!BOP
+!
+! !IROUTINE: Compute_Luo_Kinc
+!
+! !DESCRIPTION: Subroutine Compute\_Luo\_Kinc computes the quantities used
+!  by the Luo et al. wet deposition scheme to limit rainout and washout:
+!  the TKE wind speed (State\_Met%WUP), the air refreshing rate
+!  (State\_Met%KINC), and the uptake rate onto cloud ice (State\_Met%TKICE,
+!  with State\_Met%NUMCD, ICESF, and RADCD).
+!\\
+!\\
+!  These were previously computed at the end of VDIFFDR, so they were only
+!  set when the non-local PBL scheme was used, and in GCHP only after
+!  convection. This routine computes the eddy diffusivity from the met
+!  fields without doing any PBL mixing, so it can be called before
+!  convection and wet deposition with either PBL mixing scheme.
+!\\
+!\\
+! !INTERFACE:
+!
+  SUBROUTINE Compute_Luo_Kinc( Input_Opt, State_Grid, State_Met, RC )
+!
+! !USES:
+!
+    USE ErrCode_Mod
+    USE Input_Opt_Mod,  ONLY : OptInput
+    USE State_Grid_Mod, ONLY : GrdState
+    USE State_Met_Mod,  ONLY : MetState
+!
+! !INPUT PARAMETERS:
+!
+    TYPE(OptInput), INTENT(IN)    :: Input_Opt    ! Input Options object
+    TYPE(GrdState), INTENT(IN)    :: State_Grid   ! Grid State object
+!
+! !INPUT/OUTPUT PARAMETERS:
+!
+    TYPE(MetState), INTENT(INOUT) :: State_Met    ! Meteorology State object
+!
+! !OUTPUT PARAMETERS:
+!
+    INTEGER,        INTENT(OUT)   :: RC           ! Success or failure?
+!
+! !REMARKS:
+!  Requires Init_Vdiff and Max_PblHt_For_Vdiff to have been called, and
+!  the PBL height (Compute_PBL_Height) to have been computed for this
+!  timestep. Call it before DO_CONVECTION and DO_WETDEP.
+!
+! !REVISION HISTORY:
+!  See https://github.com/geoschem/geos-chem for complete history
+!EOP
+!------------------------------------------------------------------------------
+!BOC
+!
+! !LOCAL VARIABLES:
+!
+    ! Scalars
+    INTEGER             :: I, J, L
+    REAL(fp)            :: F_CLD
+    REAL(fp)            :: YCLDICE, FICE, YB, volx34pi_cd, rrate, SQM, STK
+    REAL(fp)            :: log2R, DFKG, uptkrate
+
+    ! Arrays (GEOS-Chem level order)
+    REAL(fp), TARGET    :: pmid  (State_Grid%NX,State_Grid%NY,State_Grid%NZ  )
+    REAL(fp), TARGET    :: rpdel (State_Grid%NX,State_Grid%NY,State_Grid%NZ  )
+    REAL(fp), TARGET    :: rpdeli(State_Grid%NX,State_Grid%NY,State_Grid%NZ  )
+    REAL(fp), TARGET    :: thp   (State_Grid%NX,State_Grid%NY,State_Grid%NZ  )
+    REAL(fp), TARGET    :: zm    (State_Grid%NX,State_Grid%NY,State_Grid%NZ  )
+    REAL(fp), TARGET    :: shp   (State_Grid%NX,State_Grid%NY,State_Grid%NZ  )
+    REAL(fp), TARGET    :: pint  (State_Grid%NX,State_Grid%NY,State_Grid%NZ+1)
+    REAL(fp), TARGET    :: kvh   (State_Grid%NX,State_Grid%NY,State_Grid%NZ+1)
+    REAL(fp)            :: wvflx (State_Grid%NX,State_Grid%NY                )
+
+    ! Pointers (vdiff level order)
+    REAL(fp), POINTER   :: p_um1 (:,:,:)
+    REAL(fp), POINTER   :: p_vm1 (:,:,:)
+    REAL(fp), POINTER   :: p_tadv(:,:,:)
+    REAL(fp), POINTER   :: p_pmid(:,:,:)
+    REAL(fp), POINTER   :: p_zm  (:,:,:)
+    REAL(fp), POINTER   :: p_thp (:,:,:)
+    REAL(fp), POINTER   :: p_shp (:,:,:)
+    REAL(fp), POINTER   :: p_kvh (:,:,:)
+!
+! !DEFINED PARAMETERS:
+!
+    REAL(fp), PARAMETER :: ROOT_TWO_THIRDS = SQRT(2.D0/3.D0)
+
+    !=================================================================
+    ! Compute_Luo_Kinc begins here!
+    !=================================================================
+
+    ! Assume success
+    RC = GC_SUCCESS
+
+    ! Init_Vdiff is skipped for dry-run simulations
+    IF ( Input_Opt%DryRun ) RETURN
+
+    IF ( Input_Opt%Verbose ) THEN
+       CALL DEBUG_MSG( '### Compute_Luo_Kinc: begins' )
+    ENDIF
+
+    !-----------------------------------------------------------------
+    ! Eddy diffusivity for heat and tracers (kvh), computed from the
+    ! met fields as in VDIFFDR and vdiff, without doing the mixing
+    !-----------------------------------------------------------------
+    CALL Prep_Vdiff_Met( State_Grid, State_Met, pmid,  pint,                 &
+                         thp,        zm,        rpdel, rpdeli               )
+
+    ! Local copy of specific humidity, g/kg -> kg/kg
+    ! (VDIFFDR converts State_Met%SPHU in place; don't change it here)
+    shp   = State_Met%SPHU * 1.e-3_fp
+
+    ! Latent heat flux -> water vapor flux
+    wvflx = State_Met%EFLUX / latvap
+
+    kvh   = 0.0_fp
+
+    ! Flip arrays in the vertical, as in VDIFFDR
+    p_um1  => State_Met%U(:,:,State_Grid%NZ:1:-1)
+    p_vm1  => State_Met%V(:,:,State_Grid%NZ:1:-1)
+    p_tadv => State_Met%T(:,:,State_Grid%NZ:1:-1)
+    p_pmid => pmid       (:,:,State_Grid%NZ:1:-1)
+    p_zm   => zm         (:,:,State_Grid%NZ:1:-1)
+    p_thp  => thp        (:,:,State_Grid%NZ:1:-1)
+    p_shp  => shp        (:,:,State_Grid%NZ:1:-1)
+    p_kvh  => kvh        (:,:,State_Grid%NZ+1:1:-1)
+
+    !$OMP PARALLEL DO                                                        &
+    !$OMP DEFAULT( SHARED                                                   )&
+    !$OMP PRIVATE( J                                                        )&
+    !$OMP SCHEDULE( STATIC                                                  )
+    DO J = 1, State_Grid%NY
+       CALL Compute_Kvh_Lat( J,              State_Grid%NX,                  &
+                             p_um1,          p_vm1,                          &
+                             p_tadv,         p_pmid,                         &
+                             p_zm,           p_thp,                          &
+                             p_shp,          State_Met%HFLUX,                &
+                             wvflx,          State_Met%USTAR,                &
+                             State_Met%PBL_TOP_m,                            &
+                             p_kvh                                          )
+    ENDDO
+    !$OMP END PARALLEL DO
+
+    p_um1  => NULL()
+    p_vm1  => NULL()
+    p_tadv => NULL()
+    p_pmid => NULL()
+    p_zm   => NULL()
+    p_thp  => NULL()
+    p_shp  => NULL()
+    p_kvh  => NULL()
+
+    !-----------------------------------------------------------------
+    ! TKE wind speed (WUP), air refreshing rate (KINC), and uptake
+    ! rate onto cloud ice (TKICE). Moved unchanged from VDIFFDR;
+    ! kvh is in GEOS-Chem level order here.
+    !-----------------------------------------------------------------
     !$OMP PARALLEL DO                                                        &
     !$OMP DEFAULT( SHARED                                                   )&
     !$OMP PRIVATE( I, J, L, F_CLD                                           )&
@@ -2045,33 +2455,14 @@ CONTAINS
     ENDDO
     ENDDO
     !$OMP END PARALLEL DO
-#endif
 
-    ! Nullify pointers
-    p_sflx   => NULL()
-    p_um1    => NULL()
-    p_vm1    => NULL()
-    p_tadv   => NULL()
-    p_hflux  => NULL()
-    p_ustar  => NULL()
-    p_pmid   => NULL()
-    p_rpdel  => NULL()
-    p_rpdeli => NULL()
-    p_zm     => NULL()
-    p_thp    => NULL()
-    p_shp    => NULL()
-    p_pint   => NULL()
-    p_kvh    => NULL()
-    p_kvm    => NULL()
-    p_cgs    => NULL()
-
-    !### Debug
     IF ( Input_Opt%Verbose ) THEN
-       CALL DEBUG_MSG( '### VDIFFDR: VDIFFDR finished' )
+       CALL DEBUG_MSG( '### Compute_Luo_Kinc: finished' )
     ENDIF
 
-  END SUBROUTINE VDIFFDR
+  END SUBROUTINE Compute_Luo_Kinc
 !EOC
+#endif
 !------------------------------------------------------------------------------
 !                  GEOS-Chem Global Chemical Transport Model                  !
 !------------------------------------------------------------------------------
