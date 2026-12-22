@@ -3325,17 +3325,21 @@ CONTAINS
           ! seas salt. Note that we should not consider SO4ss here.
           ! Use a cloud scavenging ratio of 0.7 for fine aerosols
 #ifdef LUO_WETDEP
-          TNA = ( Spc(id_SALA)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L)   *           &
-                  TNA_CONV_SALA      * one_m_KRATE               /           &
-                  ( AIRMW * LWC )                                  )         &
-              + ( Spc(id_SALC)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L)   *           &
-                  TNA_CONV_SALC      / ( AIRMW * LWC )             )
+          TNA = 0.0_fp
+          IF ( id_SALA > 0 .and. id_SALC > 0 ) THEN
+             TNA = ( Spc(id_SALA)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L) *    &
+                     TNA_CONV_SALA * one_m_KRATE / ( AIRMW * LWC ) )         &
+                 + ( Spc(id_SALC)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L) *    &
+                     TNA_CONV_SALC / ( AIRMW * LWC ) )
+          ENDIF
 #else
-          TNA = ( Spc(id_SALA)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L)   *           &
-                  TNA_CONV_SALA      * 0.7_fp                    /           &
-                  ( AIRMW * LWC )                                  )         &
-              + ( Spc(id_SALC)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L)   *           &
-                  TNA_CONV_SALC      / ( AIRMW * LWC )             )
+          TNA = 0.0_fp
+          IF ( id_SALA > 0 .and. id_SALC > 0 ) THEN
+             TNA = ( Spc(id_SALA)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L) *    &
+                     TNA_CONV_SALA * 0.7_fp / ( AIRMW * LWC ) )              &
+                 + ( Spc(id_SALC)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L) *    &
+                     TNA_CONV_SALC / ( AIRMW * LWC ) )
+          ENDIF
 #endif
           ! Get total dust cation concentration [mol/L]
           ! Use a cloud scavenging ratio of 1 for dust
