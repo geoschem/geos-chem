@@ -1,7 +1,5 @@
 #ifdef MAPL_ESMF
-#ifdef MAPL3
-#include "MAPL.h"
-#else
+#ifndef MAPL3
 #include "MAPL_Generic.h"
 #endif
 #endif
@@ -25,9 +23,7 @@ MODULE ERROR_MOD
   USE Input_Opt_Mod, ONLY : OptInput
   USE Precision_Mod
 #ifdef MAPL_ESMF
-#ifdef MAPL3
-  USE MAPL, ONLY : MAPL_Assert, MAPL_GridCompGet
-#else
+#ifndef MAPL3
   USE pFlogger
 #endif
 #endif
@@ -481,7 +477,9 @@ CONTAINS
     USE Timers_Mod
 
 #ifdef MAPL_ESMF
-#ifndef MAPL3
+#ifdef MAPL3
+    USE MAPL, ONLY : MAPL_Abort
+#else
     USE MAPL_Mod
 #endif
 #endif
@@ -511,7 +509,7 @@ CONTAINS
     !-----------------------------------------------------------------
 #ifndef MAPL3
     __Iam__('GEOSCHEMSTOP')
-#endif()
+#endif
 
     ! Only write to stdout if we are on the root CPU
     am_I_Root = .TRUE.
@@ -521,8 +519,14 @@ CONTAINS
        CALL Timer_PrintAll( SHADOW_Input_Opt, RC )
     ENDIF
 
+#ifdef MAPL3
+    WRITE( 6, '(a)' ) 'GEOS-Chem failure! Aborting run.'
+    CALL FLUSH( 6 )
+    CALL MAPL_abort()
+#else
     ! Use MAPL macro
     _FAIL('Failure in GEOS-Chem!')
+#endif
 
 #elif defined( MODEL_CESM )
       CALL ENDRUN('GEOS-Chem failure!')
@@ -684,9 +688,6 @@ CONTAINS
 ! !USES:
 !
     USE CharPak_Mod, ONLY : To_Uppercase
-#ifdef MAPL3
-    USE pflogger,    ONLY : logger_t => logger
-#endif
 !
 ! !INPUT PARAMETERS:
 !
@@ -705,12 +706,6 @@ CONTAINS
 !
     CHARACTER(LEN=10)     :: LEVEL_SAFE
     CHARACTER(LEN=255)    :: Iam
-
-#ifdef MAPL_ESMF
-#ifdef MAPL3
-     class(logger_t), pointer :: logger
-#endif
-#endif
     
     If (PRESENT(LEVEL)) Then
         LEVEL_SAFE = To_Uppercase(LEVEL)
@@ -724,18 +719,7 @@ CONTAINS
     End If
 
 #ifdef MAPL_ESMF
-#ifdef MAPL3
-    ! Comment this out for now since need to figure out how to get gc (ESMF_GridComp object)
-    !call MAPL_GridCompGet(gc, logger=logger, _RC)
-    !If (Level_Safe == 'INFO') Then
-    !    call logger%info('%a', Trim(Message))
-    !Else if (Level_Safe == 'DEBUG') Then
-    !    call logger%debug('%a', Trim(Message))
-    !Else
-    !    call logger%warning('%a', Trim(Message))
-    !End if
-#else
-    ! Preceded by the component name already
+#ifndef MAPL3
     If (Level_Safe == 'INFO') Then
         call lgr%info(   '%a~: %a', Trim(Iam), Trim(Message))
     Else if (Level_Safe == 'DEBUG') Then
