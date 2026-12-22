@@ -10,7 +10,7 @@ mapl:
   field_dictionary:
     path: field_dictionary.yaml
     validation_mode: permissive
-    suppress_standard_name_warnings: true
+    suppress_field_name_warnings: true
 
 pflogger: pflogger.yaml
 

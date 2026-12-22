@@ -67,7 +67,7 @@ Collections:
   #===================================================================
 
   Condensed_Yuan_proc_MODIS_XLAI.025x025:
-    valid_range: "2018-01-01/2019-12-31T00:00"
+    valid_range: "2019-01-01/2020-12-31T00:00"
     template: ./HcoDir/Yuan_XLAI/v2026-11-mapl3/Condensed_Yuan_proc_MODIS_XLAI.025x025.%y4.nc
 
   #===================================================================
@@ -192,6 +192,10 @@ Samplings:
     update_offset: PT10M
     time_interpolation: True
 
+  offset_10min_nointerp_noextrap:
+    update_offset: PT10M
+    time_interpolation: False
+
   daily_interp_noextrap:
     update_frequency: PT24H
     update_reference_time: '0'
@@ -299,7 +303,7 @@ Exports:
   SPHU2:
     collection: MERRA2.I3.05x0625
     regrid: CONSERVE
-    sample: offset_10min_interp_noextrap
+    sample: offset_10min_nointerp_noextrap
     variable: QV
   TMPU1:
     collection: MERRA2.I3.05x0625
@@ -400,6 +404,11 @@ Exports:
     regrid: CONSERVE
     sample: offset_30min_nointerp_noextrap
     variable: PRECLSC
+  PRECSNO:
+    collection: MERRA2.A1.05x0625
+    regrid: CONSERVE
+    sample: offset_30min_nointerp_noextrap
+    variable: PRECSNO
   PRECTOT:
     collection: MERRA2.A1.05x0625
     regrid: CONSERVE

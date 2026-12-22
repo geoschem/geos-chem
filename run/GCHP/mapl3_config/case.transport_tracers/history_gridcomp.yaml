@@ -2,9 +2,23 @@ mapl:
   setServices:
     sharedObj: libMAPL.history
 
+# Collections converted from HISTORY.rc.TransportTracers (MAPL2).
+# GEOS-Chem collections are written as R4 to match MAPL2 output.
+# Emissions (HEMCO diagnostics) and Budget are defined but not active.
 active_collections:
-  - GCHPctmEnv
+  - GCHPctmEnv_r4
+  - GCHPctmEnv_r8
+  - InternalState_r8
   - SpeciesConc
+  - StateMet
+  - StateMetLevEdge
+  - CloudConvFlux
+  - DryDep
+  - WetLossConv
+  - WetLossLS
+  - RadioNuclide
+  - Emissions
+#  - Budget
 
 time_specs:
   tavg_10m: &tavg_10m
@@ -60,12 +74,35 @@ geoms:
     lat_range: [-30.0, 10.0]
 
 collections:
-  GCHPctmEnv:
-    template: "OutputDir/%c.%y4%m2%d2_%h2%n2z.nc4"
+
+  GCHPctmEnv_r4:
+    template: "OutputDir/GEOSChem.%c.%y4%m2%d2_%h2%n2z.nc4"
     time_spec: *inst_dt
+    typekind: R4
+    var_list:
+      SPHU0_R4:           {source: GCHPctmEnv.SPHU0}
+      SPHU1_R4:           {source: GCHPctmEnv.SPHU1}
+      PLE0_R4:            {source: GCHPctmEnv.PLE0}
+      PLE1_R4:            {source: GCHPctmEnv.PLE1}
+      DryPLE0_R4:         {source: GCHPctmEnv.DryPLE0}
+      DryPLE1_R4:         {source: GCHPctmEnv.DryPLE1}
+      MFX_R4:             {source: GCHPctmEnv.MFX}
+      MFY_R4:             {source: GCHPctmEnv.MFY}
+      CX_R4:              {source: GCHPctmEnv.CX}
+      CY_R4:              {source: GCHPctmEnv.CY}
+      UA_R4:              {source: GCHPctmEnv.UA}
+      VA_R4:              {source: GCHPctmEnv.VA}
+      UC_R4:              {source: GCHPctmEnv.UC}
+      VC_R4:              {source: GCHPctmEnv.VC}
+#      UpwardsMassFlux: {source: GCHPctmEnv.UpwardsMassFlux}
+#      AREA:            {source: AdvCore.AREA}
+
+  GCHPctmEnv_r8:
+    template: "OutputDir/GEOSChem.%c.%y4%m2%d2_%h2%n2z.nc4"
+    time_spec: *inst_dt
+    typekind: R8
     var_list:
       SPHU0:           {source: GCHPctmEnv.SPHU0}
-      SPHU0_r4:        {source: GCHPctmEnv.SPHU0_r4}
       SPHU1:           {source: GCHPctmEnv.SPHU1}
       PLE0:            {source: GCHPctmEnv.PLE0}
       PLE1:            {source: GCHPctmEnv.PLE1}
@@ -81,16 +118,273 @@ collections:
       VC:              {source: GCHPctmEnv.VC}
 #      UpwardsMassFlux: {source: GCHPctmEnv.UpwardsMassFlux}
 #      AREA:            {source: AdvCore.AREA}
-  SpeciesConc:
-    template: "OutputDir/%c.%y4%m2%d2_%h2%n2z.nc4"
+
+  # Internal state species and other ACG exports (not State_Diag)
+  InternalState_r8:
+    template: "OutputDir/GEOSChem.%c.%y4%m2%d2_%h2%n2z.nc4"
     time_spec: *inst_dt
+    typekind: R8
     var_list:
       SPC_Rn222:         {source: GEOSChem.SPC_Rn222}
       SPC_Pb210:         {source: GEOSChem.SPC_Pb210}
+      SPC_Pb210s:        {source: GEOSChem.SPC_Pb210s}
+      SPC_Be7:           {source: GEOSChem.SPC_Be7}
+      SPC_Be7s:          {source: GEOSChem.SPC_Be7s}
+      SPC_Be10:          {source: GEOSChem.SPC_Be10}
+      SPC_Be10s:         {source: GEOSChem.SPC_Be10s}
+      SPC_aoa:           {source: GEOSChem.SPC_aoa}
+      SPC_aoa_bl:        {source: GEOSChem.SPC_aoa_bl}
+      SPC_aoa_nh:        {source: GEOSChem.SPC_aoa_nh}
+      SPC_CH3I:          {source: GEOSChem.SPC_CH3I}
+      SPC_CO_25:         {source: GEOSChem.SPC_CO_25}
+      SPC_CO_50:         {source: GEOSChem.SPC_CO_50}
       SPC_e90:           {source: GEOSChem.SPC_e90}
+      SPC_e90_n:         {source: GEOSChem.SPC_e90_n}
+      SPC_e90_s:         {source: GEOSChem.SPC_e90_s}
+      SPC_nh_5:          {source: GEOSChem.SPC_nh_5}
+      SPC_nh_50:         {source: GEOSChem.SPC_nh_50}
       SPC_PassiveTracer: {source: GEOSChem.SPC_PassiveTracer}
+      SPC_SF6:           {source: GEOSChem.SPC_SF6}
+      SPC_st80_25:       {source: GEOSChem.SPC_st80_25}
       T_DAVG:            {source: GEOSChem.T_DAVG}
       PFACTOR:           {source: GEOSChem.PFACTOR}
       BXHEIGHT:          {source: GEOSChem.BXHEIGHT}
       DELP_DRY:          {source: GEOSChem.DELP_DRY}
       TropLev:           {source: GEOSChem.TropLev}
+
+  SpeciesConc:
+    template: "OutputDir/GEOSChem.%c.%y4%m2%d2_%h2%n2z.nc4"
+    time_spec: *inst_dt
+    typekind: R4
+    var_list:
+      SpeciesConcVV_Rn222:         {source: GEOSChem.SpeciesConcVV_Rn222}
+      SpeciesConcVV_Pb210:         {source: GEOSChem.SpeciesConcVV_Pb210}
+      SpeciesConcVV_Pb210s:        {source: GEOSChem.SpeciesConcVV_Pb210s}
+      SpeciesConcVV_Be7:           {source: GEOSChem.SpeciesConcVV_Be7}
+      SpeciesConcVV_Be7s:          {source: GEOSChem.SpeciesConcVV_Be7s}
+      SpeciesConcVV_Be10:          {source: GEOSChem.SpeciesConcVV_Be10}
+      SpeciesConcVV_Be10s:         {source: GEOSChem.SpeciesConcVV_Be10s}
+      SpeciesConcVV_aoa:           {source: GEOSChem.SpeciesConcVV_aoa}
+      SpeciesConcVV_aoa_bl:        {source: GEOSChem.SpeciesConcVV_aoa_bl}
+      SpeciesConcVV_aoa_nh:        {source: GEOSChem.SpeciesConcVV_aoa_nh}
+      SpeciesConcVV_CH3I:          {source: GEOSChem.SpeciesConcVV_CH3I}
+      SpeciesConcVV_CO_25:         {source: GEOSChem.SpeciesConcVV_CO_25}
+      SpeciesConcVV_CO_50:         {source: GEOSChem.SpeciesConcVV_CO_50}
+      SpeciesConcVV_e90:           {source: GEOSChem.SpeciesConcVV_e90}
+      SpeciesConcVV_e90_n:         {source: GEOSChem.SpeciesConcVV_e90_n}
+      SpeciesConcVV_e90_s:         {source: GEOSChem.SpeciesConcVV_e90_s}
+      SpeciesConcVV_nh_5:          {source: GEOSChem.SpeciesConcVV_nh_5}
+      SpeciesConcVV_nh_50:         {source: GEOSChem.SpeciesConcVV_nh_50}
+      SpeciesConcVV_PassiveTracer: {source: GEOSChem.SpeciesConcVV_PassiveTracer}
+      SpeciesConcVV_SF6:           {source: GEOSChem.SpeciesConcVV_SF6}
+      SpeciesConcVV_st80_25:       {source: GEOSChem.SpeciesConcVV_st80_25}
+
+  # Met_MODISLAI is not in the MAPL2 template; added for the XLAI check
+  StateMet:
+    template: "OutputDir/GEOSChem.%c.%y4%m2%d2_%h2%n2z.nc4"
+    time_spec: *inst_dt
+    typekind: R4
+    var_list:
+      Met_AD:          {source: GEOSChem.Met_AD}
+      Met_AIRDEN:      {source: GEOSChem.Met_AIRDEN}
+      Met_AIRVOL:      {source: GEOSChem.Met_AIRVOL}
+      Met_ALBD:        {source: GEOSChem.Met_ALBD}
+      Met_AREAM2:      {source: GEOSChem.Met_AREAM2}
+      Met_AVGW:        {source: GEOSChem.Met_AVGW}
+      Met_BXHEIGHT:    {source: GEOSChem.Met_BXHEIGHT}
+      Met_ChemGridLev: {source: GEOSChem.Met_ChemGridLev}
+      Met_CLDF:        {source: GEOSChem.Met_CLDF}
+      Met_CLDFRC:      {source: GEOSChem.Met_CLDFRC}
+      Met_CLDTOPS:     {source: GEOSChem.Met_CLDTOPS}
+      Met_DELP:        {source: GEOSChem.Met_DELP}
+      Met_DQRCU:       {source: GEOSChem.Met_DQRCU}
+      Met_DQRLSAN:     {source: GEOSChem.Met_DQRLSAN}
+      Met_DTRAIN:      {source: GEOSChem.Met_DTRAIN}
+      Met_EFLUX:       {source: GEOSChem.Met_EFLUX}
+      Met_FRCLND:      {source: GEOSChem.Met_FRCLND}
+      Met_FRLAKE:      {source: GEOSChem.Met_FRLAKE}
+      Met_FRLAND:      {source: GEOSChem.Met_FRLAND}
+      Met_FRLANDICE:   {source: GEOSChem.Met_FRLANDICE}
+      Met_FROCEAN:     {source: GEOSChem.Met_FROCEAN}
+      Met_FRSEAICE:    {source: GEOSChem.Met_FRSEAICE}
+      Met_FRSNOW:      {source: GEOSChem.Met_FRSNOW}
+      Met_GWETROOT:    {source: GEOSChem.Met_GWETROOT}
+      Met_GWETTOP:     {source: GEOSChem.Met_GWETTOP}
+      Met_HFLUX:       {source: GEOSChem.Met_HFLUX}
+      Met_LAI:         {source: GEOSChem.Met_LAI}
+      Met_MODISLAI:    {source: GEOSChem.Met_MODISLAI}
+      Met_PARDR:       {source: GEOSChem.Met_PARDR}
+      Met_PARDF:       {source: GEOSChem.Met_PARDF}
+      Met_PBLTOPL:     {source: GEOSChem.Met_PBLTOPL}
+      Met_PBLH:        {source: GEOSChem.Met_PBLH}
+      Met_PHIS:        {source: GEOSChem.Met_PHIS}
+      Met_PMID:        {source: GEOSChem.Met_PMID}
+      Met_PMIDDRY:     {source: GEOSChem.Met_PMIDDRY}
+      Met_PRECANV:     {source: GEOSChem.Met_PRECANV}
+      Met_PRECCON:     {source: GEOSChem.Met_PRECCON}
+      Met_PRECLSC:     {source: GEOSChem.Met_PRECLSC}
+      Met_PRECTOT:     {source: GEOSChem.Met_PRECTOT}
+      Met_PS1DRY:      {source: GEOSChem.Met_PS1DRY}
+      Met_PS1WET:      {source: GEOSChem.Met_PS1WET}
+      Met_PS2DRY:      {source: GEOSChem.Met_PS2DRY}
+      Met_PS2WET:      {source: GEOSChem.Met_PS2WET}
+      Met_PSC2WET:     {source: GEOSChem.Met_PSC2WET}
+      Met_PSC2DRY:     {source: GEOSChem.Met_PSC2DRY}
+      Met_QI:          {source: GEOSChem.Met_QI}
+      Met_QL:          {source: GEOSChem.Met_QL}
+      Met_OMEGA:       {source: GEOSChem.Met_OMEGA}
+      Met_OPTD:        {source: GEOSChem.Met_OPTD}
+      Met_REEVAPCN:    {source: GEOSChem.Met_REEVAPCN}
+      Met_REEVAPLS:    {source: GEOSChem.Met_REEVAPLS}
+      Met_SLP:         {source: GEOSChem.Met_SLP}
+      Met_SNODP:       {source: GEOSChem.Met_SNODP}
+      Met_SNOMAS:      {source: GEOSChem.Met_SNOMAS}
+      Met_SPHU:        {source: GEOSChem.Met_SPHU}
+      Met_SPHU1:       {source: GEOSChem.Met_SPHU1}
+      Met_SPHU2:       {source: GEOSChem.Met_SPHU2}
+      Met_SUNCOS:      {source: GEOSChem.Met_SUNCOS}
+      Met_SUNCOSmid:   {source: GEOSChem.Met_SUNCOSmid}
+      Met_SWGDN:       {source: GEOSChem.Met_SWGDN}
+      Met_T:           {source: GEOSChem.Met_T}
+      Met_TAUCLI:      {source: GEOSChem.Met_TAUCLI}
+      Met_TAUCLW:      {source: GEOSChem.Met_TAUCLW}
+      Met_THETA:       {source: GEOSChem.Met_THETA}
+      Met_TMPU1:       {source: GEOSChem.Met_TMPU1}
+      Met_TMPU2:       {source: GEOSChem.Met_TMPU2}
+      Met_TO3:         {source: GEOSChem.Met_TO3}
+      Met_TropHt:      {source: GEOSChem.Met_TropHt}
+      Met_TropLev:     {source: GEOSChem.Met_TropLev}
+      Met_TropP:       {source: GEOSChem.Met_TropP}
+      Met_TS:          {source: GEOSChem.Met_TS}
+      Met_TSKIN:       {source: GEOSChem.Met_TSKIN}
+      Met_TV:          {source: GEOSChem.Met_TV}
+      Met_U:           {source: GEOSChem.Met_U}
+      Met_U10M:        {source: GEOSChem.Met_U10M}
+      Met_USTAR:       {source: GEOSChem.Met_USTAR}
+      Met_UVALBEDO:    {source: GEOSChem.Met_UVALBEDO}
+      Met_V:           {source: GEOSChem.Met_V}
+      Met_V10M:        {source: GEOSChem.Met_V10M}
+      Met_Z0:          {source: GEOSChem.Met_Z0}
+
+  StateMetLevEdge:
+    template: "OutputDir/GEOSChem.%c.%y4%m2%d2_%h2%n2z.nc4"
+    time_spec: *inst_dt
+    typekind: R4
+    var_list:
+      Met_CMFMC:    {source: GEOSChem.Met_CMFMC}
+      Met_PEDGE:    {source: GEOSChem.Met_PEDGE}
+      Met_PEDGEDRY: {source: GEOSChem.Met_PEDGEDRY}
+      Met_PFICU:    {source: GEOSChem.Met_PFICU}
+      Met_PFILSAN:  {source: GEOSChem.Met_PFILSAN}
+      Met_PFLCU:    {source: GEOSChem.Met_PFLCU}
+      Met_PFLLSAN:  {source: GEOSChem.Met_PFLLSAN}
+
+  CloudConvFlux:
+    template: "OutputDir/GEOSChem.%c.%y4%m2%d2_%h2%n2z.nc4"
+    time_spec: *inst_dt
+    typekind: R4
+    var_list:
+      CloudConvFlux_Rn222:         {source: GEOSChem.CloudConvFlux_Rn222}
+      CloudConvFlux_Pb210:         {source: GEOSChem.CloudConvFlux_Pb210}
+      CloudConvFlux_Pb210s:        {source: GEOSChem.CloudConvFlux_Pb210s}
+      CloudConvFlux_Be7:           {source: GEOSChem.CloudConvFlux_Be7}
+      CloudConvFlux_Be7s:          {source: GEOSChem.CloudConvFlux_Be7s}
+      CloudConvFlux_Be10:          {source: GEOSChem.CloudConvFlux_Be10}
+      CloudConvFlux_Be10s:         {source: GEOSChem.CloudConvFlux_Be10s}
+      CloudConvFlux_aoa:           {source: GEOSChem.CloudConvFlux_aoa}
+      CloudConvFlux_aoa_bl:        {source: GEOSChem.CloudConvFlux_aoa_bl}
+      CloudConvFlux_aoa_nh:        {source: GEOSChem.CloudConvFlux_aoa_nh}
+      CloudConvFlux_CH3I:          {source: GEOSChem.CloudConvFlux_CH3I}
+      CloudConvFlux_CO_25:         {source: GEOSChem.CloudConvFlux_CO_25}
+      CloudConvFlux_CO_50:         {source: GEOSChem.CloudConvFlux_CO_50}
+      CloudConvFlux_e90:           {source: GEOSChem.CloudConvFlux_e90}
+      CloudConvFlux_e90_n:         {source: GEOSChem.CloudConvFlux_e90_n}
+      CloudConvFlux_e90_s:         {source: GEOSChem.CloudConvFlux_e90_s}
+      CloudConvFlux_nh_5:          {source: GEOSChem.CloudConvFlux_nh_5}
+      CloudConvFlux_nh_50:         {source: GEOSChem.CloudConvFlux_nh_50}
+      CloudConvFlux_PassiveTracer: {source: GEOSChem.CloudConvFlux_PassiveTracer}
+      CloudConvFlux_SF6:           {source: GEOSChem.CloudConvFlux_SF6}
+      CloudConvFlux_st80_25:       {source: GEOSChem.CloudConvFlux_st80_25}
+
+  DryDep:
+    template: "OutputDir/GEOSChem.%c.%y4%m2%d2_%h2%n2z.nc4"
+    time_spec: *inst_dt
+    typekind: R4
+    var_list:
+      DryDep_Pb210:     {source: GEOSChem.DryDep_Pb210}
+      DryDep_Pb210s:    {source: GEOSChem.DryDep_Pb210s}
+      DryDep_Be7:       {source: GEOSChem.DryDep_Be7}
+      DryDep_Be7s:      {source: GEOSChem.DryDep_Be7s}
+      DryDep_Be10:      {source: GEOSChem.DryDep_Be10}
+      DryDep_Be10s:     {source: GEOSChem.DryDep_Be10s}
+      DryDepVel_Pb210:  {source: GEOSChem.DryDepVel_Pb210}
+      DryDepVel_Pb210s: {source: GEOSChem.DryDepVel_Pb210s}
+      DryDepVel_Be7:    {source: GEOSChem.DryDepVel_Be7}
+      DryDepVel_Be7s:   {source: GEOSChem.DryDepVel_Be7s}
+      DryDepVel_Be10:   {source: GEOSChem.DryDepVel_Be10}
+      DryDepVel_Be10s:  {source: GEOSChem.DryDepVel_Be10s}
+
+  WetLossConv:
+    template: "OutputDir/GEOSChem.%c.%y4%m2%d2_%h2%n2z.nc4"
+    time_spec: *inst_dt
+    typekind: R4
+    var_list:
+      WetLossConv_Pb210:      {source: GEOSChem.WetLossConv_Pb210}
+      WetLossConv_Pb210s:     {source: GEOSChem.WetLossConv_Pb210s}
+      WetLossConv_Be7:        {source: GEOSChem.WetLossConv_Be7}
+      WetLossConv_Be7s:       {source: GEOSChem.WetLossConv_Be7s}
+      WetLossConv_Be10:       {source: GEOSChem.WetLossConv_Be10}
+      WetLossConv_Be10s:      {source: GEOSChem.WetLossConv_Be10s}
+      WetLossConvFrac_Pb210:  {source: GEOSChem.WetLossConvFrac_Pb210}
+      WetLossConvFrac_Pb210s: {source: GEOSChem.WetLossConvFrac_Pb210s}
+      WetLossConvFrac_Be7:    {source: GEOSChem.WetLossConvFrac_Be7}
+      WetLossConvFrac_Be7s:   {source: GEOSChem.WetLossConvFrac_Be7s}
+      WetLossConvFrac_Be10:   {source: GEOSChem.WetLossConvFrac_Be10}
+      WetLossConvFrac_Be10s:  {source: GEOSChem.WetLossConvFrac_Be10s}
+
+  WetLossLS:
+    template: "OutputDir/GEOSChem.%c.%y4%m2%d2_%h2%n2z.nc4"
+    time_spec: *inst_dt
+    typekind: R4
+    var_list:
+      WetLossLS_Pb210:  {source: GEOSChem.WetLossLS_Pb210}
+      WetLossLS_Pb210s: {source: GEOSChem.WetLossLS_Pb210s}
+      WetLossLS_Be7:    {source: GEOSChem.WetLossLS_Be7}
+      WetLossLS_Be7s:   {source: GEOSChem.WetLossLS_Be7s}
+      WetLossLS_Be10:   {source: GEOSChem.WetLossLS_Be10}
+      WetLossLS_Be10s:  {source: GEOSChem.WetLossLS_Be10s}
+
+  RadioNuclide:
+    template: "OutputDir/GEOSChem.%c.%y4%m2%d2_%h2%n2z.nc4"
+    time_spec: *inst_dt
+    typekind: R4
+    var_list:
+      PbFromRnDecay:   {source: GEOSChem.PbFromRnDecay}
+      RadDecay_Rn222:  {source: GEOSChem.RadDecay_Rn222}
+      RadDecay_Pb210:  {source: GEOSChem.RadDecay_Pb210}
+      RadDecay_Pb210s: {source: GEOSChem.RadDecay_Pb210s}
+      RadDecay_Be7:    {source: GEOSChem.RadDecay_Be7}
+      RadDecay_Be7s:   {source: GEOSChem.RadDecay_Be7s}
+      RadDecay_Be10:   {source: GEOSChem.RadDecay_Be10}
+      RadDecay_Be10s:  {source: GEOSChem.RadDecay_Be10s}
+
+  # HEMCO diagnostics (Emis prefix -> HEMCO diagnostic state). Not yet tested
+  # under MAPL3; activate once the HEMCO export path is checked.
+  Emissions:
+    template: "OutputDir/GEOSChem.%c.%y4%m2%d2_%h2%n2z.nc4"
+    time_spec: *inst_dt
+    typekind: R4
+    var_list:
+      EmisRn_Soil:      {source: GEOSChem.EmisRn_Soil}
+      EmisBe7_Cosmic:   {source: GEOSChem.EmisBe7_Cosmic}
+      EmisBe7s_Cosmic:  {source: GEOSChem.EmisBe7s_Cosmic}
+      EmisBe10_Cosmic:  {source: GEOSChem.EmisBe10_Cosmic}
+      EmisBe10s_Cosmic: {source: GEOSChem.EmisBe10s_Cosmic}
+      EmisSF6:          {source: GEOSChem.EmisSF6}
+      EmisCH3I:         {source: GEOSChem.EmisCH3I}
+      EmisCO_25:        {source: GEOSChem.EmisCO_25}
+      EmisCO_50:        {source: GEOSChem.EmisCO_50}
+
+  # MAPL2 FV3Dynamics (PLE_R4, DryPLE_R4, PLEadv_R4 from DYNAMICS) and the
+  # GCHPctmEnvLevEdge/LevCenter collections are covered by GCHPctmEnv_r4/_r8
+  # above. Add AdvCore exports here once their MAPL3 names are confirmed.
