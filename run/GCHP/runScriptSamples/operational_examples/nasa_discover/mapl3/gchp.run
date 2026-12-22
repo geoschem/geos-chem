@@ -39,15 +39,14 @@ log=gchp.${start_str}z.log
 #log=gchp.${start_str}z.${SLURM_JOB_ID}.log
 
 # Get grid resolution
-N=$(awk '/^[[:space:]]*im_world:/ {print $2}' gchp_gridcomp.yaml)
+N=$(grep "^CS_RES=" setCommonRunSettings.sh | cut -d= -f2)
 
 # Skip restarts for now
 ## Clean up restarts if last run crashed
 #rm -f ./Restarts/gcchem*
 
 # Update config files, set restart symlink, and do sanity checks
-# ewl: comment this out for mapl3
-#source setCommonRunSettings.sh > ${log}
+source setCommonRunSettings.sh > ${log}
 
 # Comment these out for ctmEnv run
 #source setRestartLink.sh >> ${log}

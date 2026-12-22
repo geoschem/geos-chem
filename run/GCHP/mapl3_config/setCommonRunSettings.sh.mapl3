@@ -1,0 +1,913 @@
+#!/bin/bash
+
+# setCommonRunSettings.sh (MAPL3 version): Set run-time settings for GCHP
+# built with MAPL3 and update the MAPL3 YAML config files to use them.
+# Pass optional argument --verbose to print all settings configured.
+#
+# Usage: ./setCommonRunSettings.sh [--verbose]
+#
+# MAPL3 DEVELOPMENT ONLY. This is the MAPL3 counterpart of
+# run/GCHP/setCommonRunSettings.sh.template. The settings section has the
+# same variables as the MAPL2 script, but values are written to the MAPL3
+# files instead of GCHP.rc, CAP.rc, HISTORY.rc and ExtData.rc:
+#
+#   MAPL2 file / key                  MAPL3 file / key
+#   --------------------------------  ----------------------------------------
+#   GCHP.rc  NX, NY                   <geom file> esmf_geom: nx_face, ny_face
+#   GCHP.rc  IM, JM, GRIDNAME         <geom file> esmf_geom: im_world
+#   GCHP.rc  STRETCH_FACTOR, ...      <geom file> esmf_geom: stretch_factor, ...
+#   (total cores)                     mapl.yaml app_petcount
+#   CAP.rc   JOB_SGMT                 cap_driver.yaml clock: segment_duration
+#   CAP.rc   HEARTBEAT_DT             cap_driver.yaml clock: dt
+#   GCHP.rc  *_DT                     *_gridcomp.yaml RUN_DT, GCHPchem_DT, RRTMG_DT
+#   GCHP.rc  AdvCore_Advection        advcore_gridcomp.yaml AdvCore_Advection
+#   GCHP.rc  RECORD_*                 cap_driver.yaml checkpointing: alarms
+#   GCHP.rc  INITIAL_RESTART_SPECIES_REQUIRED
+#                                     geoschem_gridcomp.yaml (same key)
+#   HISTORY.rc <coll>.frequency       history_gridcomp.yaml collections: time_spec
+#   ExtData.rc PS2/SPHU2/TMPU2 freq   extdata_gridcomp.yaml sampling update_offset
+#
+# <geom file> is advcore_gridcomp.yaml if it holds the esmf_geom block
+# (cases with AdvCore), otherwise gchp_gridcomp.yaml.
+#
+# Each file is updated only if it exists in the run directory, so the same
+# script works for every case in mapl3_config.
+#
+# Not ported from MAPL2 (no MAPL3 equivalent yet): Model_Phase (adjoint),
+# Use_ExtData2G, HISTORY.rc CoresPerNode, mass flux / Courant number scaling
+# in ExtData, and lightning climatology switching in ExtData.
+
+#------------------------------------------------
+#   COMPUTE RESOURCES
+#------------------------------------------------
+# Total cores must be divisible by 6
+
+TOTAL_CORES=6
+NUM_NODES=1
+NUM_CORES_PER_NODE=6
+
+#------------------------------------------------
+#   GRID RESOLUTION
+#------------------------------------------------
+# Even integer representing number of grid cells per cubed-sphere face side.
+# See notes in the MAPL2 setCommonRunSettings.sh about choosing a resolution.
+
+CS_RES=24
+
+#------------------------------------------------
+#   STRETCHED GRID
+#------------------------------------------------
+# Turn stretched grid ON/OFF. Follow these rules if ON:
+#    (1) Minimum STRETCH_FACTOR value is 1.0001
+#    (2) TARGET_LAT and TARGET_LON are floats containing decimal
+#    (3) TARGET_LON in range [0,360) or [-180,180)
+#    (4) STRETCH_FACTOR, TARGET_LAT, and TARGET_LON exactly match
+#        the global attribute values of these parameters in the
+#        initial restart file
+#
+# NOTE: Running with stretched grid requires using winds in advection.
+
+STRETCH_GRID=OFF
+STRETCH_FACTOR=2.0
+TARGET_LAT=-45.0
+TARGET_LON=170.0
+
+#------------------------------------------------
+#    SIMULATION DURATION
+#------------------------------------------------
+# Format is "YYYYMMDD HHmmSS", e.g. "00000100 000000" for 1 month, as in
+# MAPL2. An ISO 8601 duration (e.g. "P1M", "PT1H") is also accepted.
+
+Run_Duration="00000000 010000"
+
+#------------------------------------------------------------
+#    GEOS-CHEM COMPONENTS
+#------------------------------------------------------------
+# Sets values in geoschem_config.yml (if present in the run directory)
+
+Do_Chemistry=true
+Do_Advection=true
+Do_Cloud_Conv=true
+Do_PBL_Mixing=true
+Do_Non_Local_Mixing=true
+Do_DryDep=true
+Do_WetDep=true
+
+#---------------------------------------------------------------------
+#    DIAGNOSTICS
+#---------------------------------------------------------------------
+# Auto-update time_spec in history_gridcomp.yaml for specific collections
+# (enable with ON). NOTE: you must add new collections to the list below to
+# auto-update them.
+
+AutoUpdate_Diagnostics=OFF
+
+# Instructions to auto-update diagnostics
+#   1. Set AutoUpdate_Diagnostics=ON
+#   2. Set Diag_Frequency to an ISO 8601 duration (e.g. PT1H, P1D, P1M),
+#      to "monthly", or to MAPL2-style "HHmmSS" (hours may exceed 2 digits)
+#   3. Set Diag_Mode to average or instantaneous
+#   4. Edit Diag_Collections list to specify which collections to update
+#
+# Each listed collection's time_spec is replaced with
+#   time_spec: {frequency: <Diag_Frequency>, mode: <Diag_Mode>}
+# MAPL3 has no separate file duration; output files follow each collection's
+# filename template.
+
+Diag_Frequency="PT1H"
+Diag_Mode="average"
+Diag_Collections=(SpeciesConc \
+                  GCHPctmEnv  \
+)
+
+#------------------------------------------------------------
+#    MID-RUN CHECKPOINT FILES
+#------------------------------------------------------------
+# Instructions for configuring restart output before end of run:
+#  1. Set Midrun_Checkpoint=ON
+#  2. Set Checkpoint_Freq to monthly, to an ISO 8601 duration (e.g. P7D),
+#     or to a MAPL2-style string HHmmss. More than 2 digits for hours is
+#     permitted, e.g. "1680000" for 7 days.
+#  NOTE: Frequency of output will be measured from start time set in
+#        cap_restart.yaml.
+
+Midrun_Checkpoint=OFF
+Checkpoint_Freq=monthly
+
+#------------------------------------------------
+#   REQUIRE ALL SPECIES IN INITIAL RESTART FILE
+#------------------------------------------------
+# Set to 1 to require all species in restart; set to 0 to enable missing species.
+# Written to geoschem_gridcomp.yaml (if present).
+
+Require_Species_in_Restart=0
+
+###################################################################
+#    INFREQUENTLY CHANGED SETTINGS
+###################################################################
+
+#------------------------------------------------
+#   DOMAIN DECOMPOSITION
+#------------------------------------------------
+# Enable auto-update of NX and NY based on core count by setting to ON. This
+# will make NX by NY/6 as square as possible to reduce communication overhead
+# in GCHP. Only disable this feature if using mass fluxes.
+#
+# In MAPL3 the decomposition is set per cubed-sphere face in the esmf_geom
+# block as nx_face (= NX) and ny_face (= NY/6).
+
+AutoUpdate_NXNY=ON
+
+# Specify NX and NY below if not auto-updating. Otherwise leave blank.
+# Rules are the same as for MAPL2:
+#   1. NY must be an integer and a multiple of 6
+#   2. NX*NY must equal total number of cores (NUM_NODES*NUM_CORES_PER_NODE)
+#   3. NX and NY/6 should be as close to equal as possible
+#   4. CS_RES/NX >= 4 and CS_RES*6/NY >= 4
+#   5. If using mass flux inputs then both native mass flux resolution and
+#      model run resolution must be evenly divisible by both NX and NY/6.
+
+NX=
+NY=
+
+#------------------------------------------------
+#    TIMESTEPS
+#------------------------------------------------
+# Non-RRTMG timesteps in GCHP are resolution-dependent.
+# Stretched grid timesteps are set based on the high-resolution region.
+
+CS_RES_EFFECTIVE=${CS_RES}
+if [[ ${STRETCH_GRID} == 'ON' ]]; then
+    CS_RES_EFFECTIVE=$( echo $CS_RES $STRETCH_FACTOR | awk '{printf "%.0f",$1*$2}' )
+fi
+if [[ $CS_RES_EFFECTIVE -lt 180 ]]; then
+    ChemEmiss_Timestep_sec=1200
+    TransConv_Timestep_sec=600
+else
+    ChemEmiss_Timestep_sec=600
+    TransConv_Timestep_sec=300
+fi
+RRTMG_Timestep_sec=10800
+
+###################################################################
+#    END OF USER SETTINGS
+###################################################################
+
+#### Determine whether to print info about updates
+verbose=0
+for arg in "$@"; do
+    if [[ "${arg}" == "--verbose" ]]; then
+        verbose=1
+    fi
+done
+
+#### Print a message if verbose
+print_msg() {
+    if [[ ${verbose} == "1" ]]; then
+        echo "$1"
+    fi
+}
+
+#### Print a setting that was applied, if verbose
+print_setting() {
+    if [[ ${verbose} == "1" ]]; then
+        printf '%-40s : %-25s %-20s\n' "$1" "$2" "$3"
+    fi
+}
+
+#### Print error and exit
+error_exit() {
+    echo "ERROR: $1"
+    exit 1
+}
+
+###############################
+####   ERROR CHECKS
+###############################
+
+#### Check that this is a MAPL3 run directory
+for f in mapl.yaml cap_driver.yaml cap_restart.yaml gchp_gridcomp.yaml; do
+    if [[ ! -f ${f} ]]; then
+        error_exit "${f} not found. Run setCommonRunSettings.sh from a MAPL3 run directory."
+    fi
+done
+
+#### Check that resource allocation makes sense
+if (( TOTAL_CORES % 6 != 0 )); then
+    error_exit "TOTAL_CORES must be divisible by 6. Update value in setCommonRunSettings.sh."
+fi
+if (( TOTAL_CORES != NUM_NODES * NUM_CORES_PER_NODE )); then
+    error_exit "TOTAL_CORES must equal NUM_NODES times NUM_CORES_PER_NODE. Update values in setCommonRunSettings.sh."
+fi
+
+#### If on, auto-calculate NX and NY to maximize squareness of core regions
+if [[ ${AutoUpdate_NXNY} == 'ON' ]]; then
+    Z=$(( TOTAL_CORES / 6 ))
+    # Start at ceil(sqrt(Z)) and step down to the first divisor of Z
+    N=$( awk -v z=${Z} 'BEGIN { n = int(sqrt(z)); if (n*n < z) n++; print n }' )
+    while (( N > 0 )); do
+        if (( Z % N == 0 )); then
+            NX=${N}
+            NY=$(( Z / N * 6 ))
+            break
+        fi
+        N=$(( N - 1 ))
+    done
+fi
+
+#### Check that NX and NY make sense
+if [[ -z "${NX}" || -z "${NY}" ]]; then
+    error_exit "NX and NY must be set if AutoUpdate_NXNY is not ON."
+fi
+if (( NX * NY != TOTAL_CORES )); then
+    error_exit "NX*NY must equal TOTAL_CORES. Check values in setCommonRunSettings.sh."
+fi
+if (( NY % 6 != 0 )); then
+    error_exit "NY must be an integer divisible by 6. Check values in setCommonRunSettings.sh."
+fi
+
+#### Check grid resolution
+if (( CS_RES % 2 != 0 )); then
+    error_exit "Cubed-sphere face does not have even number of grid cells per side. Update grid resolution in setCommonRunSettings.sh to be an even number."
+fi
+
+#### Check that domain decomposition will not trigger a FV3 domain error
+if (( CS_RES / NX < 4 || CS_RES * 6 / NY < 4 )); then
+    error_exit "NX and NY are set such that face side length divided by NX or NY/6 is less than 4. The cubed sphere compute domain has a minimum requirement of 4 points in NX and NY/6. Edit setCommonRunSettings.sh to lower total number of cores or increase your grid resolution."
+fi
+
+#### Check if domains are square enough (NOTE: approx using integer division)
+if (( NX * 6 / NY * 2 >= 5 || NY / NX / 6 * 2 >= 5 )); then
+    echo "WARNING: NX and NY are set such that NX x NY/6 has side ratio >= 2.5. Consider adjusting resources in setCommonRunSettings.sh to be more square. This will avoid negative effects due to excessive communication between cores."
+fi
+
+#### Give error if chem timestep is < dynamic timestep
+if (( ChemEmiss_Timestep_sec < TransConv_Timestep_sec )); then
+    error_exit "chemistry timestep must be >= dynamic timestep. Update values in setCommonRunSettings.sh."
+fi
+
+#### Check transport setting. If okay, set binary indicator
+if [[ ${Do_Advection} == 'true' ]]; then
+    ADVCORE_ADVECTION=1
+elif [[ ${Do_Advection} == 'false' ]]; then
+    ADVCORE_ADVECTION=0
+else
+    error_exit "Incorrect advection setting"
+fi
+
+#### If using stretched grid, check that target lat and lon have decimal
+if [[ ${STRETCH_GRID} == 'ON' ]]; then
+    if [[ ${TARGET_LAT} != *"."* ]]; then
+        error_exit "Stretched grid target latitude must be float. Edit entry in setCommonRunSettings.sh."
+    elif [[ ${TARGET_LON} != *"."* ]]; then
+        error_exit "Stretched grid target longitude must be float. Edit entry in setCommonRunSettings.sh."
+    fi
+elif [[ ${STRETCH_GRID} != 'OFF' ]]; then
+    error_exit "STRETCH_GRID must be ON or OFF."
+fi
+
+#### Mass flux checks for grid resolution and domain decomposition
+Use_Mass_Flux=false
+if grep -qE '^IMPORT_MASS_FLUX_FROM_EXTDATA:[[:space:]]*true' gchp_gridcomp.yaml; then
+    Use_Mass_Flux=true
+fi
+if [[ -f extdata_gridcomp.yaml ]] && grep -qE '^[[:space:]]*MFXC:' extdata_gridcomp.yaml; then
+    Use_Mass_Flux=true
+fi
+if [[ ${Use_Mass_Flux} == "true" ]]; then
+
+    #### Get met grid res (assume GEOS-IT and GEOS-FP are the only options)
+    if grep -qi 'c180' extdata_gridcomp.yaml; then
+        input_res=180
+    else
+        input_res=720
+    fi
+    if (( CS_RES < input_res )); then
+        lowest_res=${CS_RES}
+        highest_res=${input_res}
+    else
+        lowest_res=${input_res}
+        highest_res=${CS_RES}
+    fi
+
+    if [[ ${STRETCH_GRID} == 'ON' ]]; then
+        error_exit "Do not use stretched grid when using mass flux inputs. Create a winds run directory for stretched grid simulations."
+    fi
+    if (( highest_res % lowest_res != 0 )); then
+        error_exit "Mass flux input resolution and run grid resolution must be evenly divisible. Input resolution is ${input_res} but grid resolution is ${CS_RES}."
+    fi
+    if (( lowest_res % NX != 0 || lowest_res % (NY/6) != 0 )); then
+        error_exit "Input and run resolutions must divide evenly by NX and NY/6 when using mass flux inputs. Manually set NX and NY in setCommonRunSettings.sh for your simulation. Current settings are input resolution ${input_res}, grid resolution ${CS_RES}, NX ${NX} and NY ${NY}."
+    fi
+fi
+
+##########################################
+####   DEFINE FUNCTIONS TO UPDATE FILES
+##########################################
+
+#### Convert "YYYYMMDD HHmmSS" to an ISO 8601 duration.
+#### Values that already start with P are passed through.
+to_iso_duration() {
+    local s="$1"
+    if [[ "${s}" == P* ]]; then
+        echo "${s}"
+        return 0
+    fi
+    local d=${s%% *}
+    local t=${s##* }
+    if [[ ! "${d}" =~ ^[0-9]{8}$ || ! "${t}" =~ ^[0-9]{6}$ ]]; then
+        return 1
+    fi
+    local y=$((10#${d:0:4})) mo=$((10#${d:4:2})) dd=$((10#${d:6:2}))
+    local h=$((10#${t:0:2})) mi=$((10#${t:2:2})) se=$((10#${t:4:2}))
+    local out="P"
+    if (( y  > 0 )); then out+="${y}Y";  fi
+    if (( mo > 0 )); then out+="${mo}M"; fi
+    if (( dd > 0 )); then out+="${dd}D"; fi
+    if (( h > 0 || mi > 0 || se > 0 )); then
+        out+="T"
+        if (( h  > 0 )); then out+="${h}H";  fi
+        if (( mi > 0 )); then out+="${mi}M"; fi
+        if (( se > 0 )); then out+="${se}S"; fi
+    fi
+    if [[ "${out}" == "P" ]]; then
+        return 1
+    fi
+    echo "${out}"
+}
+
+#### Convert a frequency to an ISO 8601 duration. Accepts "monthly",
+#### an ISO 8601 duration, or MAPL2-style HHmmSS (hours may exceed 2 digits).
+to_iso_frequency() {
+    local s="$1"
+    if [[ "${s}" == "monthly" ]]; then
+        echo "P1M"
+    elif [[ "${s}" == P* ]]; then
+        echo "${s}"
+    elif [[ "${s}" =~ ^[0-9]{6,}$ ]]; then
+        local n=${#s}
+        local h=$((10#${s:0:n-4})) mi=$((10#${s:n-4:2})) se=$((10#${s:n-2:2}))
+        local out="PT"
+        if (( h  > 0 )); then out+="${h}H";  fi
+        if (( mi > 0 )); then out+="${mi}M"; fi
+        if (( se > 0 )); then out+="${se}S"; fi
+        if [[ "${out}" == "PT" ]]; then
+            return 1
+        fi
+        echo "${out}"
+    else
+        return 1
+    fi
+}
+
+#### Overwrite a file with new contents while keeping its permissions
+replace_file() {
+    cat "$1" > "$2"
+    rm -f "$1"
+}
+
+#### awk program used by yaml_set (see below)
+YAML_SET_AWK='
+function ind(s) { match(s, /^ */); return RLENGTH }
+function spaces(n,   s) { s = ""; while (n-- > 0) s = s " "; return s }
+function insert() {
+    if (val != "__DELETE__") print spaces(cind < 0 ? bind + 2 : cind) key ": " val
+    done = 1
+}
+function setline(line,   p, pre, rest, cmt) {
+    p = index(line, ":")
+    pre = substr(line, 1, p)
+    rest = substr(line, p + 1)
+    cmt = ""
+    if (match(rest, /[ \t]+#.*$/)) cmt = substr(rest, RSTART)
+    return pre " " val cmt
+}
+BEGIN {
+    found = (blk == ""); inblk = (blk == "")
+    bind = -1; cind = (blk == "" ? 0 : -1); done = 0
+}
+{
+    line = $0
+    if (!found) {
+        if (line ~ ("^[ ]*" blk ":[ ]*(#.*)?$")) { found = 1; inblk = 1; bind = ind(line) }
+        print line; next
+    }
+    if (inblk && !done) {
+        if (line ~ /^[ \t]*(#.*)?$/) { print line; next }
+        i = ind(line)
+        if (blk != "" && i <= bind) { insert(); inblk = 0; print line; next }
+        if (cind < 0) cind = i
+        if (i == cind && line ~ ("^[ ]*" key ":([ \t]|$)")) {
+            done = 1
+            if (val == "__DELETE__") next
+            print setline(line); next
+        }
+    }
+    print line
+}
+END {
+    if (!found) exit 2
+    if (inblk && !done) insert()
+}'
+
+#### Set a key in a YAML file, keeping any trailing comment on its line.
+####   yaml_set FILE BLOCK KEY VALUE
+#### BLOCK is the name of the (first) mapping that holds KEY, e.g. "clock";
+#### use "" for a top-level key. The key is added if missing. Use VALUE
+#### __DELETE__ to remove the key.
+yaml_set() {
+    local file=$1 blk=$2 key=$3 val=$4
+    local tmp status=0
+    tmp=$(mktemp "${file}.XXXXXX")
+    awk -v blk="${blk}" -v key="${key}" -v val="${val}" "${YAML_SET_AWK}" "${file}" > "${tmp}" || status=$?
+    if [[ ${status} -ne 0 ]]; then
+        rm -f "${tmp}"
+        error_exit "Could not find '${blk}:' in ${file}"
+    fi
+    replace_file "${tmp}" "${file}"
+    if [[ "${val}" == "__DELETE__" ]]; then
+        print_setting "${blk:+${blk}:}${key}" "(removed)" "${file}"
+    else
+        print_setting "${blk:+${blk}:}${key}" "${val}" "${file}"
+    fi
+}
+
+#### Set a key in a top-level YAML key only if it is already present
+yaml_set_if_present() {
+    local file=$1 key=$2 val=$3
+    if [[ -f ${file} ]] && grep -qE "^${key}:" "${file}"; then
+        yaml_set "${file}" "" "${key}" "${val}"
+    fi
+}
+
+#### Set or remove a variable in the &fv_core_nml namelist of input.nml
+####   nml_set KEY VALUE   (VALUE __DELETE__ removes the line)
+nml_set() {
+    local key=$1 val=$2
+    local tmp
+    tmp=$(mktemp input.nml.XXXXXX)
+    awk -v key="${key}" -v val="${val}" '
+        /^[ \t]*&fv_core_nml/ { innml = 1; print; next }
+        innml && $0 ~ ("^[ \t]*" key "[ \t]*=") { if (val != "__DELETE__") print "  " key " = " val; done = 1; next }
+        innml && /^[ \t]*\/[ \t]*$/ { if (!done && val != "__DELETE__") print "  " key " = " val; innml = 0 }
+        { print }
+    ' input.nml > "${tmp}"
+    replace_file "${tmp}" input.nml
+    print_setting "fv_core_nml:${key}" "${val}" "input.nml"
+}
+
+#### Replace values in geoschem_config.yml and other key: value files (as MAPL2)
+replace_val() {
+    local KEY=$1 VAL=$2 FILE=$3
+    print_setting "${KEY//\\}" "${VAL}" "${FILE}"
+    sed -i "s|^\([\t ]*${KEY}[\t ]*:[\t ]*\).*|\1${VAL}|" "${FILE}"
+}
+
+#### Replace a value in a 2-level category of geoschem_config.yml (as MAPL2)
+replace_val_yaml() {
+    local CAT=$1 KEY=$2 VALUE=$3 FILE=$4
+    print_setting "${CAT}:${KEY}" "${VALUE}" "${FILE}"
+    sed -i -e "/${CAT}:/{n;s/${KEY}:.*/${KEY}: ${VALUE}/;}" "${FILE}"
+    if [[ "x${CAT}" == "xpbl_mixing" ]]; then
+        sed -i -e "/${CAT}:/{n;n;s/${KEY}:.*/${KEY}: ${VALUE}/;}" "${FILE}"
+    fi
+}
+
+###############################
+####   UPDATE FILES
+###############################
+
+print_msg " "
+print_msg "============================================================"
+print_msg "Auto-updating MAPL3 config files based on settings in setCommonRunSettings.sh"
+print_msg "============================================================"
+
+#### Find the file that defines the model grid (esmf_geom block)
+geom_file=""
+for f in advcore_gridcomp.yaml gchp_gridcomp.yaml; do
+    if [[ -f ${f} ]] && grep -qE '^[[:space:]]*esmf_geom:' "${f}"; then
+        geom_file=${f}
+        break
+    fi
+done
+if [[ -z "${geom_file}" ]]; then
+    error_exit "Could not find an esmf_geom block in advcore_gridcomp.yaml or gchp_gridcomp.yaml"
+fi
+
+#### Compute resources
+print_msg " "
+print_msg "Compute resources:"
+print_msg "------------------"
+yaml_set mapl.yaml   ""        app_petcount ${TOTAL_CORES}
+yaml_set ${geom_file} esmf_geom nx_face      ${NX}
+yaml_set ${geom_file} esmf_geom ny_face      $(( NY / 6 ))
+
+#### Cubed-sphere resolution and stretched grid
+print_msg " "
+print_msg "Cubed-sphere resolution:"
+print_msg "------------------------"
+CS_RES_x_6=$(( CS_RES * 6 ))
+yaml_set ${geom_file} esmf_geom im_world ${CS_RES}
+
+# Cubed-sphere output geom in history_gridcomp.yaml (e.g. PE24x144-CF).
+# Renamed and resized only if there is exactly one such geom.
+if [[ -f history_gridcomp.yaml ]]; then
+    n_cs_geoms=$(grep -cE '^[[:space:]]*PE[0-9]+x[0-9]+-CF:' history_gridcomp.yaml || true)
+    if [[ ${n_cs_geoms} == "1" ]]; then
+        sed -i -E "s/PE[0-9]+x[0-9]+-CF/PE${CS_RES}x${CS_RES_x_6}-CF/g" history_gridcomp.yaml
+        yaml_set history_gridcomp.yaml "PE${CS_RES}x${CS_RES_x_6}-CF" im_world ${CS_RES}
+    elif [[ ${n_cs_geoms} != "0" ]]; then
+        echo "WARNING: More than one cubed-sphere geom in history_gridcomp.yaml. Update their resolution manually."
+    fi
+fi
+
+if [[ ${STRETCH_GRID} == "ON" ]]; then
+    print_msg " "
+    print_msg "WARNING: stretched grid is enabled"
+    yaml_set ${geom_file} esmf_geom stretch_factor ${STRETCH_FACTOR}
+    yaml_set ${geom_file} esmf_geom target_lat     ${TARGET_LAT}
+    yaml_set ${geom_file} esmf_geom target_lon     ${TARGET_LON}
+    if [[ -f input.nml ]]; then
+        nml_set do_schmidt  .true.
+        nml_set stretch_fac ${STRETCH_FACTOR}
+        nml_set target_lat  ${TARGET_LAT}
+        nml_set target_lon  ${TARGET_LON}
+    fi
+else
+    yaml_set ${geom_file} esmf_geom stretch_factor __DELETE__
+    yaml_set ${geom_file} esmf_geom target_lat     __DELETE__
+    yaml_set ${geom_file} esmf_geom target_lon     __DELETE__
+    if [[ -f input.nml ]]; then
+        nml_set do_schmidt  __DELETE__
+        nml_set stretch_fac __DELETE__
+        nml_set target_lat  __DELETE__
+        nml_set target_lon  __DELETE__
+    fi
+fi
+
+#### Time settings
+print_msg " "
+print_msg "Time settings:"
+print_msg "--------------------------------"
+Run_Duration_ISO=$(to_iso_duration "${Run_Duration}") || \
+    error_exit "Run_Duration must be \"YYYYMMDD HHmmSS\" or an ISO 8601 duration, and not zero. Current value: ${Run_Duration}"
+yaml_set cap_driver.yaml clock segment_duration ${Run_Duration_ISO}
+yaml_set cap_driver.yaml clock dt               PT${TransConv_Timestep_sec}S
+
+# RUN_DT: always in gchp_gridcomp.yaml (children inherit it); also update it
+# in child configs that set their own value
+yaml_set gchp_gridcomp.yaml "" RUN_DT ${TransConv_Timestep_sec}
+for f in gchpctmenv_gridcomp.yaml advcore_gridcomp.yaml geoschem_gridcomp.yaml; do
+    yaml_set_if_present ${f} RUN_DT ${TransConv_Timestep_sec}
+done
+if [[ -f geoschem_gridcomp.yaml ]]; then
+    yaml_set geoschem_gridcomp.yaml "" GCHPchem_DT ${ChemEmiss_Timestep_sec}
+    yaml_set geoschem_gridcomp.yaml "" RRTMG_DT    ${RRTMG_Timestep_sec}
+fi
+if [[ -f geoschem_config.yml ]]; then
+    replace_val "transport_timestep_in_s" ${TransConv_Timestep_sec} geoschem_config.yml
+    replace_val "chemistry_timestep_in_s" ${ChemEmiss_Timestep_sec} geoschem_config.yml
+    replace_val "radiation_timestep_in_s" ${RRTMG_Timestep_sec}     geoschem_config.yml
+fi
+
+#### Import settings: the read offset of PS2, SPHU2 and TMPU2 must match the
+#### dynamic timestep. In MAPL3 this is update_offset of the sampling rule
+#### that PS2 uses in extdata_gridcomp.yaml.
+if [[ -f extdata_gridcomp.yaml ]] && grep -qE '^[[:space:]]+PS2:' extdata_gridcomp.yaml; then
+    print_msg " "
+    print_msg "Import settings:"
+    print_msg "--------------------------------"
+    ps2_sample=$(awk '
+        /^[ ]+PS2:[ ]*$/ { f = 1; n = match($0, /[^ ]/); next }
+        f && match($0, /[^ ]/) && RSTART <= n && $0 !~ /^[ ]*#/ { exit }
+        f && /^[ ]+sample:/ { print $2; exit }
+    ' extdata_gridcomp.yaml)
+    if [[ -z "${ps2_sample}" ]]; then
+        echo "WARNING: No sample rule found for PS2 in extdata_gridcomp.yaml. Read offset not updated."
+    else
+        for v in SPHU2 TMPU2; do
+            v_sample=$(awk -v v="${v}" '
+                $0 ~ ("^[ ]+" v ":[ ]*$") { f = 1; n = match($0, /[^ ]/); next }
+                f && match($0, /[^ ]/) && RSTART <= n && $0 !~ /^[ ]*#/ { exit }
+                f && /^[ ]+sample:/ { print $2; exit }
+            ' extdata_gridcomp.yaml)
+            if [[ -n "${v_sample}" && "${v_sample}" != "${ps2_sample}" ]]; then
+                echo "WARNING: ${v} uses sample rule ${v_sample}, not ${ps2_sample} like PS2. Only ${ps2_sample} is updated."
+            fi
+        done
+        n_users=$(grep -cE "^[[:space:]]+sample:[[:space:]]*${ps2_sample}[[:space:]]*$" extdata_gridcomp.yaml || true)
+        if (( n_users > 3 )); then
+            echo "WARNING: Sample rule ${ps2_sample} is used by ${n_users} entries in extdata_gridcomp.yaml, not only PS2/SPHU2/TMPU2. All of them get the new update_offset."
+        fi
+        yaml_set extdata_gridcomp.yaml "${ps2_sample}" update_offset PT${TransConv_Timestep_sec}S
+    fi
+fi
+if [[ ${Use_Mass_Flux} == "true" ]]; then
+    echo "WARNING: Mass flux and Courant number scaling in extdata_gridcomp.yaml is not auto-updated for MAPL3. Check linear_transformation for MFXC, MFYC, CX and CY."
+fi
+
+#### Components on/off
+print_msg " "
+print_msg "Components on/off:"
+print_msg "------------------"
+if [[ -f geoschem_config.yml ]]; then
+    replace_val_yaml "chemistry"      "activate"          "${Do_Chemistry}"        geoschem_config.yml
+    replace_val_yaml "transport"      "activate"          "${Do_Advection}"        geoschem_config.yml
+    replace_val_yaml "convection"     "activate"          "${Do_Cloud_Conv}"       geoschem_config.yml
+    replace_val_yaml "pbl_mixing"     "activate"          "${Do_PBL_Mixing}"       geoschem_config.yml
+    replace_val_yaml "pbl_mixing"     "use_non_local_pbl" "${Do_Non_Local_Mixing}" geoschem_config.yml
+    replace_val_yaml "dry_deposition" "activate"          "${Do_DryDep}"           geoschem_config.yml
+    replace_val_yaml "wet_deposition" "activate"          "${Do_WetDep}"           geoschem_config.yml
+fi
+yaml_set_if_present advcore_gridcomp.yaml AdvCore_Advection ${ADVCORE_ADVECTION}
+
+#### Initial restart file options
+if [[ -f geoschem_gridcomp.yaml ]]; then
+    print_msg ""
+    print_msg "Initial restart settings:"
+    print_msg "-------------------------"
+    yaml_set geoschem_gridcomp.yaml "" INITIAL_RESTART_SPECIES_REQUIRED ${Require_Species_in_Restart}
+fi
+
+#### Mid-run checkpoints (checkpointing: alarms in cap_driver.yaml)
+print_msg " "
+print_msg "Mid-run checkpoints:"
+print_msg "---------------------"
+if [[ ${Midrun_Checkpoint} == "ON" ]]; then
+    Checkpoint_Freq_ISO=$(to_iso_frequency "${Checkpoint_Freq}") || \
+        error_exit "Checkpoint_Freq must be monthly, an ISO 8601 duration, or HHmmss. Current value: ${Checkpoint_Freq}"
+    Checkpoint_Ref_Time=$(awk '/^currTime:/ { print $2; exit }' cap_restart.yaml | tr -d "'\"")
+    if [[ -z "${Checkpoint_Ref_Time}" ]]; then
+        error_exit "Could not read currTime from cap_restart.yaml"
+    fi
+    alarm="{frequency: ${Checkpoint_Freq_ISO}, refTime: '${Checkpoint_Ref_Time}'}"
+elif [[ ${Midrun_Checkpoint} == "OFF" ]]; then
+    print_msg "WARNING: Midrun checkpoints are turned off"
+    alarm=""
+else
+    error_exit "Unknown setting for Midrun_Checkpoint. Must be ON or OFF."
+fi
+tmp=$(mktemp cap_driver.yaml.XXXXXX)
+status=0
+awk -v val="${alarm}" '
+    function ind(s) { match(s, /^ */); return RLENGTH }
+    function spaces(n,   s) { s = ""; while (n-- > 0) s = s " "; return s }
+    /^checkpointing:/ { inck = 1; print; next }
+    inck && /^[^ #]/ { inck = 0 }
+    inck && /^[ ]+alarms:/ {
+        aind = ind($0)
+        if (val == "") print spaces(aind) "alarms: {}"
+        else { print spaces(aind) "alarms:"; print spaces(aind + 2) "- " val }
+        ina = 1; done = 1; next
+    }
+    ina {
+        if ($0 ~ /^[ \t]*(#.*)?$/) { print; next }
+        if (ind($0) > aind || (ind($0) == aind && $0 ~ /^[ ]*- /)) next
+        ina = 0
+    }
+    { print }
+    END { if (!done) exit 2 }
+' cap_driver.yaml > "${tmp}" || status=$?
+if [[ ${status} -ne 0 ]]; then
+    rm -f "${tmp}"
+    error_exit "Could not find checkpointing: alarms in cap_driver.yaml"
+fi
+replace_file "${tmp}" cap_driver.yaml
+print_setting "checkpointing:alarms" "${alarm:-{\}}" "cap_driver.yaml"
+
+#### Diagnostics (collections: <name>: time_spec in history_gridcomp.yaml)
+if [[ ${AutoUpdate_Diagnostics} == "ON" ]]; then
+    print_msg " "
+    print_msg "Diagnostics:"
+    print_msg "------------"
+    if [[ ! -f history_gridcomp.yaml ]]; then
+        error_exit "AutoUpdate_Diagnostics is ON but history_gridcomp.yaml is missing."
+    fi
+    Diag_Frequency_ISO=$(to_iso_frequency "${Diag_Frequency}") || \
+        error_exit "Diag_Frequency must be monthly, an ISO 8601 duration, or HHmmSS. Current value: ${Diag_Frequency}"
+    if [[ -z "${Diag_Mode}" ]]; then
+        error_exit "Diag_Mode must be set (average or instantaneous)."
+    fi
+    time_spec="{frequency: ${Diag_Frequency_ISO}, mode: ${Diag_Mode}}"
+    to_update=""
+    for c in "${Diag_Collections[@]}"; do
+        if grep -qE "^[[:space:]]+${c}:[[:space:]]*$" history_gridcomp.yaml; then
+            to_update+="${c} "
+            print_setting "${c}:time_spec" "${time_spec}" "history_gridcomp.yaml"
+        else
+            print_msg "Collection ${c} not in history_gridcomp.yaml; skipped"
+        fi
+    done
+    tmp=$(mktemp history_gridcomp.yaml.XXXXXX)
+    awk -v names="${to_update}" -v spec="${time_spec}" '
+        function ind(s) { match(s, /^ */); return RLENGTH }
+        BEGIN { n = split(names, a, " "); for (i = 1; i <= n; i++) want[a[i]] = 1; cind = -1 }
+        /^collections:/ { inc = 1; print; next }
+        inc && /^[^ #]/ { inc = 0 }
+        inc && skip {
+            if ($0 ~ /^[ \t]*(#.*)?$/) { print; next }
+            if (ind($0) > tind) next
+            skip = 0
+        }
+        inc && $0 !~ /^[ \t]*(#.*)?$/ {
+            if (cind < 0) cind = ind($0)
+            if (ind($0) == cind) {
+                name = $0; sub(/^ */, "", name); sub(/:.*/, "", name)
+                cur = (name in want); print; next
+            }
+            if (cur && $0 ~ /^[ ]+time_spec:/) {
+                tind = ind($0)
+                rest = $0; sub(/^[ ]+time_spec:[ ]*/, "", rest)
+                if (rest == "" || rest ~ /^#/) skip = 1
+                printf "%" tind "s%s\n", "", "time_spec: " spec
+                next
+            }
+        }
+        { print }
+    ' history_gridcomp.yaml > "${tmp}"
+    replace_file "${tmp}" history_gridcomp.yaml
+else
+    print_msg " "
+    print_msg "Auto-update of diagnostic settings in history_gridcomp.yaml is turned off"
+fi
+
+#### HEMCO settings (only if HEMCO_Config.rc is in the run directory).
+#### Same logic as MAPL2; these files are not MAPL-specific.
+if [[ -f HEMCO_Config.rc ]]; then
+
+    # Online dust mass tuning factor (DustL23M or TOMAS_DustDead)
+    dustL23M=""
+    tomasDustDead=""
+    Dust_SF=""
+    result=$(grep "125.*DustL23M" HEMCO_Config.rc || echo "missing")
+    if [[ "x${result}" != "xmissing" ]]; then
+        array=(${result// / })
+        dustL23M=${array[3]}
+    fi
+    result=$(grep "131.*TOMAS_DustDead" HEMCO_Config.rc || echo "missing")
+    if [[ "x${result}" != "xmissing" ]]; then
+        array=(${result// / })
+        tomasDustDead=${array[3]}
+    fi
+    if [[ "x${dustL23M}" == "xon" && "x${tomasDustDead}" == "xon" ]]; then
+        error_exit "DustL23M and TOMAS_DustDead extensions cannot both be switched on at the same time! Please check HEMCO_Config.rc."
+    fi
+    if [[ "x${dustL23M}" == "xon" || "x${tomasDustDead}" == "xon" ]]; then
+        metField=$(grep "met_field:" geoschem_config.yml)
+        metField=${metField/met_field\:/}
+        metField=${metField// /}
+        if [[ "x${STRETCH_GRID}" == "xON" ]]; then
+            echo "WARNING: Online dust is not recommended for stretched-grid simulations. Consider using OFFLINE_DUST instead."
+        fi
+        if [[ "x${dustL23M}" == "xon" ]]; then
+            # Tuning factors from Dandan Zhang (@1Dandan), see
+            # https://github.com/geoschem/geos-chem/pull/2946#issuecomment-3465876899
+            case "${metField}:${CS_RES}" in
+                GEOSFP:24)  Dust_SF=6.794E-03 ;;
+                GEOSFP:48)  Dust_SF=4.402E-03 ;;
+                GEOSFP:90)  Dust_SF=3.533E-03 ;;
+                GEOSFP:180) Dust_SF=3.081E-03 ;;
+                GEOSFP:360) Dust_SF=2.924E-03 ;;
+                GEOSIT:30)  Dust_SF=4.231E-03 ;;
+                GEOSIT:48)  Dust_SF=3.308E-03 ;;
+                GEOSIT:90)  Dust_SF=2.614E-03 ;;
+                GEOSIT:180) Dust_SF=2.314E-03 ;;
+                MERRA2:24)  Dust_SF=7.944E-03 ;;
+                MERRA2:48)  Dust_SF=4.253E-03 ;;
+                MERRA2:90)  Dust_SF=4.341E-03 ;;
+                MERRA2:180) Dust_SF=3.932E-03 ;;
+                *) error_exit "Dust mass tuning factors for c${CS_RES} are not available for ${metField} meteorology. Please add the tuning factor you wish to use for this resolution." ;;
+            esac
+        else
+            case "${CS_RES}" in
+                24)
+                    case "${metField}" in
+                        MERRA2) Dust_SF=5.4856e-5 ;;
+                        GEOSFP) Dust_SF=4.6495e-5 ;;
+                        GEOSIT) Dust_SF=3.7410e-5 ;;
+                        *) error_exit "TOMAS DustDead scale factors are currently only available for C24 with MERRA-2, GEOSFP, or GEOSIT." ;;
+                    esac ;;
+                30)  Dust_SF=5.76e-4  ;;
+                48)  Dust_SF=5.0416e-4 ;;
+                90)  Dust_SF=4.0e-4   ;;
+                180) Dust_SF=3.23e-4  ;;
+                360) Dust_SF=2.35e-4  ;;
+                720) Dust_SF=2.3e-4   ;;
+                *) error_exit "Dust mass tuning factor not defined for c${CS_RES}! Please add the tuning factor you wish to use above." ;;
+            esac
+            if (( CS_RES != 24 )); then
+                echo "WARNING: Mass tuning factor for TOMAS_DustDead at c${CS_RES} resolution needs updating!"
+            fi
+        fi
+    fi
+
+    print_msg ""
+    print_msg "HEMCO settings:"
+    print_msg "---------------"
+    if [[ "x${dustL23M}" == "xon" || "x${tomasDustDead}" == "xon" ]]; then
+        replace_val "--> Mass tuning factor" "${Dust_SF}" HEMCO_Config.rc
+    else
+        replace_val "--> Mass tuning factor" "-999.0"     HEMCO_Config.rc
+    fi
+
+    # Deactivate PARANOx for C360 or C720 grids but activate it otherwise
+    paranoxExt=$(grep "102.*ParaNOx" HEMCO_Config.rc || echo "missing")
+    if [[ "x${paranoxExt}" != "xmissing" ]]; then
+        if [[ "x${CS_RES}" == "x360" || "x${CS_RES}" == "x720" ]]; then
+            sed -i -E '/ParaNOx/s/: (on |off)/: off/' HEMCO_Config.rc
+        else
+            sed -i -E '/ParaNOx/s/: (on |off)/: on /' HEMCO_Config.rc
+        fi
+    fi
+
+    # Offline/online emissions diagnostics in HEMCO_Diagn.rc
+    if [[ -f HEMCO_Diagn.rc ]]; then
+        dustExt=$(grep "105.*DustDead" HEMCO_Config.rc || echo "missing")
+        if [[ ${dustExt} != "missing" ]]; then
+            dustSetting=(${dustExt// / })
+            if [[ ${dustSetting[3]} = "on" ]]; then
+                sed -i -e 's|0      3 |105    -1|' HEMCO_Diagn.rc
+            else
+                sed -i -e 's|105    -1|0      3 |' HEMCO_Diagn.rc
+            fi
+        fi
+        seasExt=$(grep "107.*SeaSalt" HEMCO_Config.rc || echo "missing")
+        if [[ ${seasExt} != "missing" ]]; then
+            seasSetting=(${seasExt// / })
+            if [[ ${seasSetting[3]} = "on" ]]; then
+                sed -i -e 's|SALA  0      3 |SALA  107    -1|' HEMCO_Diagn.rc
+                sed -i -e 's|SALC  0      3 |SALC  107    -1|' HEMCO_Diagn.rc
+                sed -i -e 's|AL  0      3 |AL  107    -1|'     HEMCO_Diagn.rc
+                sed -i -e 's|CL  0      3 |CL  107    -1|'     HEMCO_Diagn.rc
+            else
+                sed -i -e 's|SALA  107    -1|SALA  0      3 |' HEMCO_Diagn.rc
+                sed -i -e 's|SALC  107    -1|SALC  0      3 |' HEMCO_Diagn.rc
+                sed -i -e 's|AL  107    -1|AL  0      3 |'     HEMCO_Diagn.rc
+                sed -i -e 's|CL  107    -1|CL  0      3 |'     HEMCO_Diagn.rc
+            fi
+        fi
+        biogExt=$(grep "108.*MEGAN" HEMCO_Config.rc || echo "missing")
+        if [[ ${biogExt} != "missing" ]]; then
+            biogSetting=(${biogExt// / })
+            if [[ ${biogSetting[3]} = "on" ]]; then
+                sed -i -e 's|0      4 |108    -1|' HEMCO_Diagn.rc
+            else
+                sed -i -e 's|108    -1|0      4 |' HEMCO_Diagn.rc
+            fi
+        fi
+        soilExt=$(grep "104.*SoilNOx" HEMCO_Config.rc || echo "missing")
+        if [[ ${soilExt} != "missing" ]]; then
+            soilSetting=(${soilExt// / })
+            if [[ ${soilSetting[3]} = "on" ]]; then
+                sed -i -e 's|NO     0      3 |NO     104    -1|' HEMCO_Diagn.rc
+            else
+                sed -i -e 's|NO     104    -1|NO     0      3 |' HEMCO_Diagn.rc
+            fi
+        fi
+    fi
+fi
+
+#### Done
+print_msg " "
+print_msg "setCommonRunSettings.sh done"
+print_msg " "

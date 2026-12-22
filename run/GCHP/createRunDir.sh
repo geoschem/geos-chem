@@ -925,13 +925,18 @@ if [[ "x${sim_name}" == "xmapl3" ]]; then
     # Move run directory files/symlinks not used to local archive for reference
     refdir=${rundir}/unused_config_for_reference
     mkdir ${refdir}
+
+    # Special handling for setCommonRunSettings.sh
+    mv ${rundir}/setCommonRunSettings.sh ${refdir}
+    cp ${srcrundir}/mapl3_config/setCommonRunSettings.sh.mapl3 ${rundir}/setCommonRunSettings.sh
+    chmod 744 ${rundir}/setCommonRunSettings.sh
+
     mv ${rundir}/CAP.rc                  ${refdir}
     mv ${rundir}/cap_restart             ${refdir}
     mv ${rundir}/ESMF.rc                 ${refdir}
     mv ${rundir}/ExtData.rc              ${refdir}
     mv ${rundir}/GCHP.rc                 ${refdir}
     mv ${rundir}/logging.yml             ${refdir}
-    mv ${rundir}/setCommonRunSettings.sh ${refdir}
     mv ${rundir}/checkRunSettings.sh     ${refdir}
     mv ${rundir}/extractPerformance.sh   ${refdir}
     if [[ "${mapl3_scenario}" != "transport_tracers" ]]; then
