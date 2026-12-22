@@ -831,7 +831,7 @@ CONTAINS
           Spc(NA)%Conc(I,J,L) =Spc(NA)%Conc(I,J,L) / &
                          ( 1.e+0_fp + DT_SETTL * VTS(L) / DELZ )
 
-          DO L = State_Met%MaxChemLev-1, 1, -1
+          DO L = State_Met%MaxChemLev-1, 2, -1
              DELZ         = State_Met%BXHEIGHT(I,J,L)
              DELZ1        = State_Met%BXHEIGHT(I,J,L+1)
              Spc(NA)%Conc(I,J,L) = 1.e+0_fp / &
@@ -840,6 +840,12 @@ CONTAINS
                             + DT_SETTL * VTS(L+1) / DELZ1 &
                             * Spc(NA)%Conc(I,J,L+1) )
           ENDDO
+
+          ! Level 1 only receives from level 2: the flux to the ground is in the
+          ! dry deposition velocity (includes settling since PR #1983), see #3437
+          DELZ1               = State_Met%BXHEIGHT(I,J,2)
+          Spc(NA)%Conc(I,J,1) = Spc(NA)%Conc(I,J,1) &
+                              + DT_SETTL * VTS(2) / DELZ1 * Spc(NA)%Conc(I,J,2)
 
           !========================================================
           ! Dry deposition diagnostic [molec/cm2/s]

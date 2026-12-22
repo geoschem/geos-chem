@@ -32,6 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Fixed column alignment in bash function `print_submodule_head_commits` (located in `test/shared/commonFunctionsForTests.sh`)
 - Fixed condition for updating mixing ratio to only when dry pressure changes
 - Fixed molecular weights of NITs and SO4s in `GeosCore/aerosol_thermodynamics_mod.F90`, which were hard-coded to 31.4 g/mol; the molecular weights of all species are now taken from the species database
+- Fixed double counting of the aerosol gravitational settling flux to the ground: routines `Wet_Settling` (`GeosCore/seasalt_mod.F90`), `GRAV_SETTLING` (`GeosCore/sulfate_mod.F90`) and `DRY_SETTLING` (`GeosCore/dust_mod.F90`) no longer remove mass from level 1, since the drydep velocity already includes the settling velocity (issue #3437)
 
 ### Removed
 - Removed the EPA NEI2016 (`NEI2016_MONMEAN`) option from the run directory template files; superseded by `NEI2022_MONMEAN`
