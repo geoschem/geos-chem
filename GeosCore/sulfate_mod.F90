@@ -9040,9 +9040,9 @@ CONTAINS
        ! matching Ars_L1k in KPP/fullchem/rateLawUtilFuncs.F90):
        !   DG = (9.45e17 / AIRNUMDEN) * SQRT(T) * SQRT(1/M_air + 1/M_species)
        ! where 3.472E-2 ~ 1/28.8 [mol/g] and M_species is in [g/mol]
-       ! (SO2 = 64.04, HNO3 = 63.01, HCl = 36.45 g/mol).
+       ! (SO2 = 64.0, HNO3 = 63.0, HCl = 36.45 g/mol).
        DG = 9.45E+17_fp/State_Met%AIRNUMDEN(I,J,L) * &
-            SQRT(State_Met%T(I,J,L)) * SQRT(3.472E-2_fp + 1.E+0_fp/64.04_fp)
+            SQRT(State_Met%T(I,J,L)) * SQRT(3.472E-2_fp + 1.E+0_fp/64.e+0_fp)
 
        ! calculate gas-to-particle rate constant for uptake of
        ! SO2 onto fine sea-salt aerosols [Jacob, 2000] analytical solution
@@ -9076,7 +9076,7 @@ CONTAINS
        ! HNO3 uptake onto fine particles
        !----------------------------------
        DG = 9.45E+17_fp/State_Met%AIRNUMDEN(I,J,L) * &
-            SQRT(State_Met%T(I,J,L)) * SQRT(3.472E-2_fp + 1.E+0_fp/63.01_fp)
+            SQRT(State_Met%T(I,J,L)) * SQRT(3.472E-2_fp + 1.E+0_fp/63.e+0_fp)
 
        ! calculate gas-to-particle rate constant for uptake of
        ! HNO3 onto fine sea-salt aerosols [Jacob, 2000] analytical solution
