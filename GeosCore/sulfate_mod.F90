@@ -59,15 +59,8 @@ MODULE SULFATE_MOD
   !========================================================================
   ! MODULE PARAMETERS:
   !
-  ! XNUMOL_OH  : Molecules OH  per kg OH          [molec/kg]
-  ! XNUMOL_O3  : Molecules O3  per kg O3          [molec/kg]
-  ! XNUMOL_NO3 : Molecules NO3 per kg NO3         [molec/kg]
   ! TCVV_S     : Ratio: Molwt air / Molwt S       [unitless]
   !=======================================================================
-  REAL(fp),  PARAMETER   :: XNUMOL_OH   = AVO / 17e-3_fp ! hard-coded MW
-  REAL(fp),  PARAMETER   :: XNUMOL_O3   = AVO / 48e-3_fp ! hard-coded MW
-  REAL(fp),  PARAMETER   :: XNUMOL_NO3  = AVO / 62e-3_fp ! hard-coded MW
-  REAL(fp),  PARAMETER   :: XNUMOL_H2O2 = AVO / 34e-3_fp ! hard-coded MW
   REAL(fp),  PARAMETER   :: TCVV_S      = AIRMW / 32e+0_fp ! hard-coded MW
   REAL(fp),  PARAMETER   :: TCVV_N      = AIRMW / 14e+0_fp ! hard-coded MW
   REAL(fp),  PARAMETER   :: SMALLNUM    = 1e-20_fp
@@ -1149,9 +1142,6 @@ CONTAINS
     !data ii, jj, ll / 61, 1, 7 /
     INTEGER                :: ii=53, jj=29, ll=1
 
-    ! Ratio of molecular weights: S/SO4
-    REAL*8,  PARAMETER     :: S_SO4 = 32d0 / 96d0
-
     ! debugging
     real*8   dummy
 
@@ -1514,7 +1504,6 @@ CONTAINS
              !if(TC1(id_NK01+K-1)%Conc(I,J,L)-N0(L,K) < 0d0) then
              ! write(*,*) '"Negative NK emis" details:'
              ! write(*,*) 'NTOP       ', NTOP
-             ! write(*,*) 'S_SO4:     ', S_SO4
              ! write(*,*) 'TSO4:      ', TSO4
              ! write(*,*) 'EFRAC(L):  ', EFRAC(L)
              ! DO Bi=1,IBINS
@@ -2055,8 +2044,7 @@ CONTAINS
     INTEGER             :: I,    J,    L
     REAL(fp)            :: TK,   O2,   RK1,    RK2,    RK3,   F
     REAL(fp)            :: DMS,  DMS0, DMS_OH, DTCHEM, XOH,   XN3
-    REAL(fp)            :: XX,   OH,   OH0,    XNO3,   XNO30, LOH
-    REAL(fp)            :: LNO3, BOXVL
+    REAL(fp)            :: XX,   OH,   OH0,    XNO3,   XNO30
 
     ! Strings
     CHARACTER(LEN=255)  :: ErrMsg, ThisLoc
@@ -2103,8 +2091,8 @@ CONTAINS
     !=================================================================
     !$OMP PARALLEL DO                                                        &
     !$OMP DEFAULT( SHARED                                                   )&
-    !$OMP PRIVATE( I, J, L, TK, O2, DMS0,OH, XNO3, RK1, RK2, BOXVL          )&
-    !$OMP PRIVATE( RK3, DMS_OH, DMS, OH0, XNO30, XOH, XN3, XX, LOH, LNO3    )&
+    !$OMP PRIVATE( I, J, L, TK, O2, DMS0, OH, XNO3, RK1, RK2                )&
+    !$OMP PRIVATE( RK3, DMS_OH, DMS, OH0, XNO30, XOH, XN3, XX               )&
     !$OMP COLLAPSE( 3                                                       )&
     !$OMP SCHEDULE( DYNAMIC, 8                                              )
     DO L = 1, State_Grid%NZ
@@ -2232,13 +2220,6 @@ CONTAINS
        XN3  = ( DMS_OH - DMS ) / Fx * State_Met%AD(I,J,L) / TCVV_S
        XX   = ( ( DMS0 - DMS ) * State_Met%AD(I,J,L) / TCVV_S ) &
                 - XOH  - XN3
-
-       ! Grid box volume [cm3]
-       BOXVL = State_Met%AIRVOL(I,J,L) * 1e+6_fp
-
-       ! Convert L(OH) and L(NO3) from [molec/cm3] to [kg/timestep]
-       LOH  = ( OH0   - OH  ) * BOXVL / XNUMOL_OH
-       LNO3 = ( XNO30 - XNO3) * BOXVL / XNUMOL_NO3
 
        ! Store P(SO2) from DMS + OH [kg S/s]
        IF ( State_Diag%Archive_ProdSO2fromDMSandOH ) THEN
@@ -2545,7 +2526,15 @@ CONTAINS
     REAL(fp),  PARAMETER  :: HPLUS_45  = 3.16227766016837953e-5_fp  !pH = 4.5
     REAL(fp),  PARAMETER  :: HPLUS_50  = 1.0e-5_fp  !pH = 5.0
     REAL(fp),  PARAMETER  :: MINDAT    = 1.e-20_fp
-    REAL(fp),  PARAMETER  :: TNA_CONV  = 31.6_fp * 0.359_fp / 23.0_fp
+    ! Effective sea-salt non-volatile cations (NVC) per g dry sea salt
+    ! [eq/g dry SS], expressed as Na+ equivalents (seawater cations
+    ! minus the portion balanced by sea-salt SO4):
+    !   Cations (Na+, Mg2+, Ca2+, K+) : ~17.21 [eq/kg dry SS]
+    !   Minus SO4ss (0.0768*2/96.06)  :  -1.60 [eq/kg dry SS]
+    !   Net NVC                       :  15.61 [eq/kg dry SS]
+    !   0.359 [g Na+-eq / g dry SS]   = 15.61e-3 * 23.0
+    !   23.0  [g Na+ / mol Na+]       = rounded atomic mass of Na
+    REAL(fp),  PARAMETER  :: NVC_PER_G_SS = 0.359_fp / 23.0_fp
 !
 ! !LOCAL VARIABLES:
 !
@@ -2604,6 +2593,7 @@ CONTAINS
     REAL(fp)              :: fupdateHOCl_0  !XW
     REAL(fp)              :: HCHOCl, KHOCl, f_srhocl, HOCl0 !XW
     REAL(fp)              :: one_m_KRATE
+    REAL(fp)              :: TNA_CONV_SALA, TNA_CONV_SALC
 
     ! Arrays
     ! tdf 04/07/08
@@ -2686,6 +2676,16 @@ CONTAINS
 
     ! Factor to convert AIRDEN from [kg air/m3] to [molec air/cm3]
     F        = 1000.e+0_fp / AIRMW * AVO * 1.e-6_fp
+
+    ! Conversion from sea-salt mixing ratio to Na+ equivalents [mol Na+ eq / mol SS]
+    TNA_CONV_SALA = 0.0_fp
+    TNA_CONV_SALC = 0.0_fp
+    IF ( id_SALA > 0 ) THEN
+       TNA_CONV_SALA = State_Chm%SpcData(id_SALA)%Info%MW_g * NVC_PER_G_SS
+    ENDIF
+    IF ( id_SALC > 0 ) THEN
+       TNA_CONV_SALC = State_Chm%SpcData(id_SALC)%Info%MW_g * NVC_PER_G_SS
+    ENDIF
 
     ! On first call, get pointers to HEMCO diagnostics arrays.
     ! These are the sea salt aerosol number densities for the fine
@@ -3325,27 +3325,31 @@ CONTAINS
           ! seas salt. Note that we should not consider SO4ss here.
           ! Use a cloud scavenging ratio of 0.7 for fine aerosols
 #ifdef LUO_WETDEP
-          TNA = ( Spc(id_SALA)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L)   *           &
-                  TNA_CONV           * one_m_KRATE               /           &
-                  ( AIRMW * LWC )                                  )         &
-              + ( Spc(id_SALC)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L)   *           &
-                  TNA_CONV           / ( AIRMW * LWC )             )
+          TNA = 0.0_fp
+          IF ( id_SALA > 0 .and. id_SALC > 0 ) THEN
+             TNA = ( Spc(id_SALA)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L) *    &
+                     TNA_CONV_SALA * one_m_KRATE / ( AIRMW * LWC ) )         &
+                 + ( Spc(id_SALC)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L) *    &
+                     TNA_CONV_SALC / ( AIRMW * LWC ) )
+          ENDIF
 #else
-          TNA = ( Spc(id_SALA)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L)   *           &
-                  TNA_CONV           * 0.7_fp                    /           &
-                  ( AIRMW * LWC )                                  )         &
-              + ( Spc(id_SALC)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L)   *           &
-                  TNA_CONV           / ( AIRMW * LWC )             )
+          TNA = 0.0_fp
+          IF ( id_SALA > 0 .and. id_SALC > 0 ) THEN
+             TNA = ( Spc(id_SALA)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L) *    &
+                     TNA_CONV_SALA * 0.7_fp / ( AIRMW * LWC ) )              &
+                 + ( Spc(id_SALC)%Conc(I,J,L) * State_Met%AIRDEN(I,J,L) *    &
+                     TNA_CONV_SALC / ( AIRMW * LWC ) )
+          ENDIF
 #endif
           ! Get total dust cation concentration [mol/L]
           ! Use a cloud scavenging ratio of 1 for dust
           ! to be consistent for how it was calculated for
           ! metal catalyzed SO2 oxidation
-          ! Use asumption of dust being 3% soluble Ca2+ and
-          ! 0.6% soluble Mg2+ by mass (Fairlie et al., 2010)
+          ! Assume dust is 7.1% soluble Ca2+ and 1.1% soluble Mg2+ by mass
+          ! (Engelbrecht et al., 2016)
           !
-          ! Dust treated at non-volatile cation and charge applied in
-          ! pH calculation
+          ! Dust is treated as a divalent non-volatile cation; the 2+ charge
+          ! factor is applied separately in GET_HPLUS.
           !
           ! Move dust calculation from SO2 Metal catalzyed oxidation
           ! up here becasue needed for cloud pH
@@ -3372,10 +3376,14 @@ CONTAINS
                / State_Met%AIRVOL(I,J,L)
 #endif
 
-          ! Conversion from dust mass to Ca2+ and Mg2+ mol:
-          !     0.071*(1/40.08)+0.011*(1/24.31) = 2.22e-3
-          !     (Engelbrecht et al., 2016)
-          !     1e-12_fp from m3->L & ng->g
+          ! Convert dust mass [ng/m3] to divalent cation molarity [mol/L]:
+          !   Ca2+: 0.071 [g Ca/g dust] / 40.08 [g/mol] = 1.771e-3 [mol/g]
+          !   Mg2+: 0.011 [g Mg/g dust] / 24.31 [g/mol] = 0.452e-3 [mol/g]
+          !   Sum : 2.224e-3 [mol/g] (rounded to 2.22e-3; Engelbrecht et al., 2016)
+          !   Unit factor: 1e-9 [g/ng] * 1e-3 [m3/L] = 1e-12
+          !   Product: 2.22e-3 * 1e-12 = 2.22e-15 [mol L^-1 / (ng m^-3)]
+          ! Note: TDCA is cation molarity [mol/L]; the 2+ charge factor is
+          ! applied separately in GET_HPLUS.
           TDCA     = DUST * 2.22e-15_fp / LWC
 
           ! Get total nitrate (HNO3 + NIT) concentrations [v/v]
@@ -3509,8 +3517,8 @@ CONTAINS
           ENDIF
 
           IONIC = 0.5e+0_fp * ( 4.0e+0_fp * SO4nss +  &
-               TNH3*State_Met%AIRDEN(I,J,L)/(28.97e+0_fp*LWC) + &
-               TNO3*State_Met%AIRDEN(I,J,L)/(28.97e+0_fp*LWC) )
+               TNH3*State_Met%AIRDEN(I,J,L)/(AIRMW*LWC) + &
+               TNO3*State_Met%AIRDEN(I,J,L)/(AIRMW*LWC) )
 
           ! Compute aqueous rxn rates for SO2
           CALL AQCHEM_SO2( LWC,     TK,    PATM,    SO2_ss, H2O20, &
@@ -4874,7 +4882,7 @@ CONTAINS
     ! Alkalinity titrated by S(IV) --> S(VI) [eq]
     TITR_SO2     = SO4E + SO4F
 
-    ! Modified SO2 [eq] converted back to [v/v]
+    ! Modified SO2 [equivalents] converted back to [v/v]
     ! Remove species molecular weights from equation (bmy, 2/10/17)
     SO2_ss       = ( SO2_chem * AIRMW / AD(I,J,L) ) / 2000.0_fp
     SO2_ss       = MAX( SO2_ss, MINDAT )
@@ -5113,8 +5121,7 @@ CONTAINS
     REAL(fp)             :: ALK1_vv,     ALK1_kg,    ALK1_eq
     REAL(fp)             :: ALKA_vv,     ALKA_kg,    ALKA_eq
     REAL(fp)             :: END_ALK,     L5A,        L6A,      L7A
-    REAL(fp)             :: EQ_BEG,      MW_SO2,     MW_SO4
-    REAL(fp)             :: MW_NIT,      MW_HNO3
+    REAL(fp)             :: EQ_BEG,      VV_TO_MOL,  MOL_TO_VV
 
     ! Pointers
     TYPE(SpcConc), POINTER :: Spc(:)
@@ -5135,55 +5142,40 @@ CONTAINS
     AD                  => State_Met%AD
     AIRVOL              => State_Met%AIRVOL
 
-    ! Set molecular weights locally
-    MW_SO2  = State_Chm%SpcData(id_SO2)%Info%MW_g
-    MW_SO4  = State_Chm%SpcData(id_SO4)%Info%MW_g
-    MW_NIT  = State_Chm%SpcData(id_NIT)%Info%MW_g
-    MW_HNO3 = State_Chm%SpcData(id_HNO3)%Info%MW_g
+    ! Conversion factors between molar mixing ratio [v/v] and moles/gridbox.
+    ! Species molecular weights cancel identically when converting between
+    ! molar mixing ratio [v/v] and acid/alkalinity equivalents/gridbox.
+    VV_TO_MOL = AD(I,J,L) * 1.0e+3_fp / AIRMW
+    MOL_TO_VV = AIRMW * 1.0e-3_fp / AD(I,J,L)
 
     ! DTCHEM is the chemistry timestep in seconds
     DTCHEM = GET_TS_CHEM()
 
-    ! Convert SO2 [v/v] to  [eq/gridbox]
-
-    !tdf Equivalence defined as moles of a substance * its valence
-    !tdf Note 0.064D0 is Mw of SO2 in kg
-    !    Hence, SO2_eq =  2 * moles(SO2) / gridbox
-    SO2_eq = ( 2.e+0_fp * SO2_cd * AD(I,J,L) ) / &
-             ( ( AIRMW / MW_SO2  ) * 0.064e+0_fp )
+    ! Convert SO2 [v/v] to [equivalents/gridbox] (valence = 2)
+    SO2_eq = 2.0_fp * SO2_cd * VV_TO_MOL
     SO2_eq = MAX( SO2_eq, MINDAT )
 
     !tdf 2/13/2K9
-    ! Convert H2SO4 [v/v] to  [eq/gridbox]
+    ! Convert H2SO4 [v/v] to [equivalents/gridbox] (valence = 2)
     ! Note: H2SO4_cd [v/v] provided by H2SO4 production * DTCHEM
-
-    !tdf Equivalence defined as moles of a substance * its valence
-    !tdf Note 0.098D0 is Mw of H2SO4 in kg
-    !    Hence, H2SO4_eq =  2 * moles(H2SO4) / gridbox
-
-    H2SO4_eq = ( 2.e+0_fp * H2SO4_cd * AD(I,J,L) ) &
-               / ( AIRMW / 98.e+0_fp ) / 98.e-3_fp
+    H2SO4_eq = 2.0_fp * H2SO4_cd * VV_TO_MOL
     H2SO4_eq = MAX( H2SO4_eq, MINDAT )
     !tdf 2/13/2K9
 
     ! HNO3 mixing ratio
     IF ( IT_IS_A_FULLCHEM_SIM ) THEN
 
-       ! Convert HNO3 [v/v] to [equivalents]
-
-       !tdf Note 28.97/63.0 = Mw(air)/Mw(HNO3)
-       !    Hence, HNO3_eq =  1. * moles(HNO3) / gridbox
-
+       ! Convert HNO3 [v/v] to [equivalents/gridbox] (valence = 1)
        HNO3_vv = Spc(id_HNO3)%Conc(I,J,L)
-       HNO3_eq = HNO3_vv * AD(I,J,L) / ( AIRMW / 63.e+0_fp ) / 63.e-3_fp
+       HNO3_eq = HNO3_vv * VV_TO_MOL
 
     ELSE
 
        ! HNO3 is in v/v (from HEMCO)
        HNO3_vv = GLOBAL_HNO3(I,J,L)
 
-       ! Convert HNO3 [v/v] to [equivalents]
-       HNO3_eq = HNO3_vv * AD(I,J,L) / ( AIRMW / 63e+0_fp ) / 63.e-3_fp
+       ! Convert HNO3 [v/v] to [equivalents/gridbox] (valence = 1)
+       HNO3_eq = HNO3_vv * VV_TO_MOL
 
     ENDIF
 
@@ -5209,9 +5201,8 @@ CONTAINS
        F_SO2_A  = SO2_cd * ( 1.e+0_fp - L5A )
        F_SO2_A  = MAX( F_SO2_A, 1.e-32_fp )
 
-       ! Available flux of SO2 converted to [eq/timestep]
-       S_FLUX_A = 2.e+0_fp * F_SO2_A * AD(I,J,L) / &
-                  ( AIRMW / MW_SO2 ) / 0.064e+0_fp
+       ! Available flux of SO2 converted to [equivalents/timestep]
+       S_FLUX_A = 2.0_fp * F_SO2_A * VV_TO_MOL
        S_FLUX (IBIN) = S_FLUX_A
 
        ! Total available flux of SO2 [v/v/timestep]
@@ -5244,9 +5235,8 @@ CONTAINS
 
        F_H2SO4_A  = MAX( F_H2SO4_A, 1.e-32_fp )
 
-       ! Available flux of H2SO4 converted to [eq/timestep]
-       H_FLUX_A = 2.e+0_fp * F_H2SO4_A * AD(I,J,L) &
-                  / ( AIRMW / 98.e+0_fp ) / 0.098e+0_fp
+       ! Available flux of H2SO4 converted to [equivalents/timestep]
+       H_FLUX_A = 2.0_fp * F_H2SO4_A * VV_TO_MOL
        H_FLUX (IBIN) = H_FLUX_A
 
        ! Total available flux of H2SO4 [v/v/timestep]
@@ -5271,8 +5261,8 @@ CONTAINS
        F_HNO3_A = HNO3_vv * ( 1.e+0_fp - L6A )
        F_HNO3_A = MAX( F_HNO3_A, 1.0e-32_fp )
 
-       ! Available flux of HNO3 converted to [eq/timestep]
-       N_FLUX_A = F_HNO3_A * AD(I,J,L) / ( AIRMW / 63.e+0_fp ) / 0.063e+0_fp
+       ! Available flux of HNO3 converted to [equivalents/timestep]
+       N_FLUX_A = F_HNO3_A * VV_TO_MOL
        N_FLUX (IBIN) = N_FLUX_A
 
        !tdf 3/28/2K8
@@ -5307,13 +5297,8 @@ CONTAINS
 
        ALK1_vv = ALK (IBIN)
 
-       !tdf 04/08/08
-       ! Convert dust alkalinity from vv to eq., using Mw(Ca) for
-       ! Mw (alkalinity). Recall, Equvalents = moles * valency
-       ! In this case, we have taken the valency of alkalinity as 2.
-       ! Units of ALK1_eq (below) work out to be moles * 2.
-       ALK1_eq     = 2.e+0_fp * ALK1_vv * AD(I,J,L) &
-                     / ( AIRMW / 40.e+0_fp ) / 40.e-3_fp
+       ! Convert dust alkalinity from [v/v] to [equivalents/gridbox] (valence = 2)
+       ALK1_eq     = 2.0_fp * ALK1_vv * VV_TO_MOL
 
        ! total acid flux available; exclude flux from H2SO4, since it is
        ! not limited by dust alkalinity               ! tdf 3/02/2K9
@@ -5379,9 +5364,8 @@ CONTAINS
        ! Alkalinity titrated by S(IV) --> S(VI) [eq]
        TITR_SO2 (IBIN) =  SO4d
 
-       !SO4d produced converted from [eq/timestep] to [v/v/timestep]
-       PSO4d (IBIN) = SO4d * 0.096e+0_fp * ( AIRMW / MW_SO4 ) / &
-                      AD(I,J,L) / 2.0e+0_fp
+       ! SO4d produced converted from [equivalents/timestep] to [v/v/timestep]
+       PSO4d (IBIN) = SO4d * MOL_TO_VV / 2.0_fp
 
        ! tdf
        !if (I .eq. 1 .and. J .eq. 63 .and. L .eq. 6) then
@@ -5395,9 +5379,8 @@ CONTAINS
 
     END DO
 
-    !Modified SO2 [eq] converted back to [v/v]
-    SO2_gas       = SO2_new * 0.064e+0_fp * ( AIRMW / MW_SO2 ) / &
-                    AD(I,J,L) / 2.0e+0_fp
+    ! Modified SO2 [equivalents] converted back to [v/v]
+    SO2_gas       = SO2_new * MOL_TO_VV / 2.0_fp
     SO2_gas       = MAX( SO2_gas, MINDAT )
 
     !------------------------------------------------
@@ -5423,9 +5406,8 @@ CONTAINS
        ! Alkalinity titrated by H2SO4 uptake [eq]
        TITR_H2SO4 (IBIN) =  SO4d
 
-       !SO4d produced converted from [eq/timestep] to [v/v/timestep]
-       PH2SO4d (IBIN) = SO4d * 0.096e+0_fp * ( AIRMW / MW_SO4 ) / &
-                        AD(I,J,L) / 2.0e+0_fp
+       ! SO4d produced converted from [equivalents/timestep] to [v/v/timestep]
+       PH2SO4d (IBIN) = SO4d * MOL_TO_VV / 2.0_fp
 
        ! tdf
        !if (I .eq. 1 .and. J .eq. 63 .and. L .eq. 6) then
@@ -5439,9 +5421,8 @@ CONTAINS
 
     END DO
 
-    !Modified H2SO4 [eq] converted back to [v/v]
-    H2SO4_gas       = H2SO4_new * 0.098e+0_fp * ( AIRMW &
-                      / 98.e+0_fp ) / AD(I,J,L) / 2.0e+0_fp ! Hard-coded MW
+    ! Modified H2SO4 [equivalents] converted back to [v/v]
+    H2SO4_gas       = H2SO4_new * MOL_TO_VV / 2.0_fp
     H2SO4_gas       = MAX( H2SO4_gas, MINDAT )
 
     !-------------------
@@ -5465,8 +5446,8 @@ CONTAINS
        ! Alkalinity titrated by HNO3 [eq]
        TITR_HNO3 (IBIN) = HNO3d
 
-       ! NIT produced converted from [eq/timestep] to [v/v/timestep]
-       PNITd (IBIN) = HNO3d * 0.063e+0_fp * ( AIRMW / MW_NIT ) / AD(I,J,L)
+       ! NIT produced converted from [equivalents/timestep] to [v/v/timestep]
+       PNITd (IBIN) = HNO3d * MOL_TO_VV
 
        ! tdf
        !if (I .eq. 1 .and. J .eq. 63 .and. L .eq. 6) then
@@ -5480,8 +5461,8 @@ CONTAINS
 
     END DO
 
-    !Modified HNO3 [eq/timestep] converted back to [v/v/timestep]
-    HNO3_gas      = HNO3_new * 0.063e+0_fp * ( AIRMW / MW_HNO3 ) / AD(I,J,L)
+    ! Modified HNO3 [equivalents/timestep] converted back to [v/v/timestep]
+    HNO3_gas      = HNO3_new * MOL_TO_VV
     HNO3_gas      = MAX( HNO3_gas, MINDAT )
 
     ! HNO3 [v/v]
@@ -5492,8 +5473,7 @@ CONTAINS
     DO IBIN = 1, NDSTBIN
 
        ALK1_vv     = ALK (IBIN)
-       ALK1_eq     = 2.e+0_fp * ALK1_vv * AD(I,J,L) &
-                     / ( AIRMW / 40.e+0_fp ) / 40.e-3_fp ! Hard-coded MW
+       ALK1_eq     = 2.0_fp * ALK1_vv * VV_TO_MOL
        T_SO2       = TITR_SO2 (IBIN)
        T_HNO3      = TITR_HNO3 (IBIN)
 
@@ -5517,8 +5497,7 @@ CONTAINS
        ! fully titrated.                            ! tdf 3/02/2K9
 
        ! Return remaining DUST Alkalinity [v/v]
-       ALKA_vv     = ALKA_eq / AD(I,J,L) * ( AIRMW / 40.e+0_fp ) * &
-                     40e-3_fp / 2.e+0_fp ! Hard-coded MW
+       ALKA_vv     = ALKA_eq * MOL_TO_VV / 2.0_fp
        ALKA (IBIN) = ALKA_vv
 
     END DO
@@ -9057,8 +9036,13 @@ CONTAINS
        !----------------------------------
        ! SO2 uptake onto fine particles
        !----------------------------------
-        DG = 9.45E+17_fp/State_Met%AIRNUMDEN(I,J,L) * &
-             SQRT(State_Met%T(I,J,L)) * SQRT(3.472E-2_fp +1.E+0_fp/64.e+0_fp)
+       ! Gas-phase diffusion coefficient DG [cm2/s] (Chapman-Enskog formula,
+       ! matching Ars_L1k in KPP/fullchem/rateLawUtilFuncs.F90):
+       !   DG = (9.45e17 / AIRNUMDEN) * SQRT(T) * SQRT(1/M_air + 1/M_species)
+       ! where 3.472E-2 ~ 1/28.8 [mol/g] and M_species is in [g/mol]
+       ! (SO2 = 64.04, HNO3 = 63.01, HCl = 36.45 g/mol).
+       DG = 9.45E+17_fp/State_Met%AIRNUMDEN(I,J,L) * &
+            SQRT(State_Met%T(I,J,L)) * SQRT(3.472E-2_fp + 1.E+0_fp/64.04_fp)
 
        ! calculate gas-to-particle rate constant for uptake of
        ! SO2 onto fine sea-salt aerosols [Jacob, 2000] analytical solution
@@ -9092,7 +9076,7 @@ CONTAINS
        ! HNO3 uptake onto fine particles
        !----------------------------------
        DG = 9.45E+17_fp/State_Met%AIRNUMDEN(I,J,L) * &
-            SQRT(State_Met%T(I,J,L)) * SQRT(3.472E-2_fp +1.E+0_fp/63.e+0_fp)
+            SQRT(State_Met%T(I,J,L)) * SQRT(3.472E-2_fp + 1.E+0_fp/63.01_fp)
 
        ! calculate gas-to-particle rate constant for uptake of
        ! HNO3 onto fine sea-salt aerosols [Jacob, 2000] analytical solution
@@ -9123,7 +9107,7 @@ CONTAINS
        ! HCl uptake onto fine particles
        !----------------------------------
        DG = 9.45E+17_fp/State_Met%AIRNUMDEN(I,J,L) * &
-            SQRT(State_Met%T(I,J,L))*SQRT(3.472E-2_fp +1.E+0_fp/36.45e+0_fp)
+            SQRT(State_Met%T(I,J,L)) * SQRT(3.472E-2_fp + 1.E+0_fp/36.45_fp)
        CONST1L = 4.e+0_fp/(V*GAMMA_HCl)
        KT1L    = SA1/((R1/DG) + CONST1L)
        !----------------------------------

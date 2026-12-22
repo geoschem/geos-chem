@@ -45,7 +45,6 @@ MODULE fullchem_SulfurChemFuncs
 ! !DEFINED_PARAMETERS
 !
   REAL(fp),  PARAMETER   :: TCVV_S    = AIRMW / 32e+0_fp ! hard-coded MW
-  REAL(fp),  PARAMETER   :: TCVV_N    = AIRMW / 14e+0_fp ! hard-coded MW
   REAL(fp),  PARAMETER   :: SMALLNUM  = 1e-20_fp
   REAL(fp),  PARAMETER   :: CM3PERM3  = 1.e6_fp
 
@@ -931,6 +930,15 @@ CONTAINS
     REAL(fp),  PARAMETER  :: HPLUS_45  = 3.16227766016837953e-5_fp  !pH = 4.5
     REAL(fp),  PARAMETER  :: HPLUS_50  = 1.0e-5_fp  !pH = 5.0
     REAL(fp),  PARAMETER  :: MINDAT    = 1.e-20_fp
+    ! Effective sea-salt non-volatile cations (NVC) per g dry sea salt
+    ! [eq/g dry SS], expressed as Na+ equivalents (seawater cations
+    ! minus the portion balanced by sea-salt SO4):
+    !   Cations (Na+, Mg2+, Ca2+, K+) : ~17.21 [eq/kg dry SS]
+    !   Minus SO4ss (0.0768*2/96.06)  :  -1.60 [eq/kg dry SS]
+    !   Net NVC                       :  15.61 [eq/kg dry SS]
+    !   0.359 [g Na+-eq / g dry SS]   = 15.61e-3 * 23.0
+    !   23.0  [g Na+ / mol Na+]       = rounded atomic mass of Na
+    REAL(fp),  PARAMETER  :: NVC_PER_G_SS = 0.359_fp / 23.0_fp
 !
 ! !LOCAL VARIABLES:
 !
@@ -1208,20 +1216,22 @@ CONTAINS
        ! NVC is calculated to balance initial Cl- + alkalinity in
        ! seas salt. Note that we should not consider SO4ss here.
        ! Use a cloud scavenging ratio of 0.7 for fine aerosols
-       TNA      = 1.e3_fp*( Spc(id_SALA)%Conc(I,J,L)*0.7e+0_fp &
-            + Spc(id_SALC)%Conc(I,J,L) ) * &
-            ( 31.6e+0_fp * 0.359e+0_fp / 23.e+0_fp ) / &
-            ( LWC * AVO ) ! mcl/cm3 -> mol/L
+       TNA      = 1.e3_fp * (                                                &
+                  Spc(id_SALA)%Conc(I,J,L) * 0.7e+0_fp                       &
+                  * State_Chm%SpcData(id_SALA)%Info%MW_g                     &
+                + Spc(id_SALC)%Conc(I,J,L)                                   &
+                  * State_Chm%SpcData(id_SALC)%Info%MW_g )                   &
+                * NVC_PER_G_SS / ( LWC * AVO ) ! mcl/cm3 -> mol/L
 
        ! Get total dust cation concentration [mol/L]
        ! Use a cloud scavenging ratio of 1 for dust
        ! to be consistent for how it was calculated for
        ! metal catalyzed SO2 oxidation
-       ! Use asumption of dust being 3% soluble Ca2+ and
-       ! 0.6% soluble Mg2+ by mass (Fairlie et al., 2010)
+       ! Assume dust is 7.1% soluble Ca2+ and 1.1% soluble Mg2+ by mass
+       ! (Engelbrecht et al., 2016)
        !
-       ! Dust treated at non-volatile cation and charge applied in
-       ! pH calculation
+       ! Dust is treated as a divalent non-volatile cation; the 2+ charge
+       ! factor is applied separately in GET_HPLUS.
        !
        ! Move dust calculation from SO2 Metal catalzyed oxidation
        ! up here becasue needed for cloud pH
@@ -1240,10 +1250,14 @@ CONTAINS
             * State_Chm%SpcData(id_DSTbin1)%Info%MW_g                      &
             / AVO
 
-       ! Conversion from dust mass to Ca2+ and Mg2+ mol:
-       !     0.071*(1/40.08)+0.011*(1/24.31) = 2.22e-3
-       !     (Engelbrecht et al., 2016)
-       !     1e-12_fp from m3->L & ng->g
+       ! Convert dust mass [ng/m3] to divalent cation molarity [mol/L]:
+       !   Ca2+: 0.071 [g Ca/g dust] / 40.08 [g/mol] = 1.771e-3 [mol/g]
+       !   Mg2+: 0.011 [g Mg/g dust] / 24.31 [g/mol] = 0.452e-3 [mol/g]
+       !   Sum : 2.224e-3 [mol/g] (rounded to 2.22e-3; Engelbrecht et al., 2016)
+       !   Unit factor: 1e-9 [g/ng] * 1e-3 [m3/L] = 1e-12
+       !   Product: 2.22e-3 * 1e-12 = 2.22e-15 [mol L^-1 / (ng m^-3)]
+       ! Note: TDCA is cation molarity [mol/L]; the 2+ charge factor is
+       ! applied separately in GET_HPLUS.
        TDCA     = DUST * 2.22e-15_fp / LWC
 
        ! Get total nitrate (HNO3 + NIT) concentrations [v/v]
