@@ -16,8 +16,8 @@ MODULE CARBON_MOD
 !
 ! !USES:
 !
-  USE PhysConstants, ONLY : AVO, PI, PI_180, g0     ! Physical constants
-  USE PRECISION_MOD, ONLY : fp, f4     ! For GEOS-Chem Precisions
+  USE PhysConstants     ! Physical constants
+  USE PRECISION_MOD     ! For GEOS-Chem Precisions
 
 #ifdef TOMAS
   USE TOMAS_MOD,   ONLY : ORG_NUC       !SamO
@@ -319,7 +319,7 @@ CONTAINS
 ! !INTERFACE:
 !
   SUBROUTINE CHEMCARBON( Input_Opt,  State_Chm, State_Diag, &
-                         State_Grid, State_Met, RCC )
+                         State_Grid, State_Met, RC )
 !
 ! !USES:
 !
@@ -362,7 +362,7 @@ CONTAINS
 !
 ! !OUTPUT PARAMETERS:
 !
-    INTEGER,        INTENT(OUT)   :: RCC         ! Success or failure?
+    INTEGER,        INTENT(OUT)   :: RC          ! Success or failure?
 !
 ! !REMARKS:
 !
@@ -414,7 +414,7 @@ CONTAINS
     !=================================================================
 
     ! Assume success
-    RCC                  = GC_SUCCESS
+    RC                   = GC_SUCCESS
 
     ! Copy fields from INPUT_OPT to local variables for use below
     LSOA                 = Input_Opt%LSOA
@@ -488,26 +488,26 @@ CONTAINS
     IF ( IT_IS_AN_AEROSOL_SIM .AND. LSOA ) THEN
 
        ! Evaluate offline oxidant fields from HEMCO: global OH
-       CALL HCO_GC_EvalFld( Input_Opt, State_Grid, 'GLOBAL_OH', OFFLINE_OH, RCC )
-       IF ( RCC /= GC_SUCCESS ) THEN
+       CALL HCO_GC_EvalFld( Input_Opt, State_Grid, 'GLOBAL_OH', OFFLINE_OH, RC )
+       IF ( RC /= GC_SUCCESS ) THEN
           ErrMsg = 'Could not find offline GLOBAL_OH in HEMCO data list!'
-          CALL GC_Error( ErrMsg, RCC, LOC )
+          CALL GC_Error( ErrMsg, RC, LOC )
           RETURN
        ENDIF
 
        ! Evaluate offline oxidant fields from HEMCO: global O3
-       CALL HCO_GC_EvalFld( Input_Opt, State_Grid, 'GLOBAL_O3', OFFLINE_O3, RCC )
-       IF ( RCC /= GC_SUCCESS ) THEN
+       CALL HCO_GC_EvalFld( Input_Opt, State_Grid, 'GLOBAL_O3', OFFLINE_O3, RC )
+       IF ( RC /= GC_SUCCESS ) THEN
           ErrMsg = 'Could not find offline GLOBAL_O3 in HEMCO data list!'
-          CALL GC_Error( ErrMsg, RCC, LOC )
+          CALL GC_Error( ErrMsg, RC, LOC )
           RETURN
        ENDIF
 
        ! Evaluate offline oxidant fields from HEMCO: global NO3
-       CALL HCO_GC_EvalFld( Input_Opt, State_Grid, 'GLOBAL_NO3', OFFLINE_NO3, RCC )
-       IF ( RCC /= GC_SUCCESS ) THEN
+       CALL HCO_GC_EvalFld( Input_Opt, State_Grid, 'GLOBAL_NO3', OFFLINE_NO3, RC )
+       IF ( RC /= GC_SUCCESS ) THEN
           ErrMsg = 'Could not find offline GLOBAL_NO3 in HEMCO data list!'
-          CALL GC_Error( ErrMsg, RCC, LOC )
+          CALL GC_Error( ErrMsg, RC, LOC )
           RETURN
        ENDIF
 
@@ -524,7 +524,7 @@ CONTAINS
                        State_Diag = State_Diag,                              &
                        State_Grid = State_Grid,                              &
                        spcId      = id_BCPO,                                 &
-                       RCC        = RCC                                      )
+                       RC         = RC                                      )
        IF ( Input_Opt%Verbose ) THEN
           CALL DEBUG_MSG( '### CHEMCARBON: a CHEM_BCPO' )
        ENDIF
@@ -537,7 +537,7 @@ CONTAINS
                        State_Diag = State_Diag,                              &
                        State_Grid = State_Grid,                              &
                        spcId      = id_BCPI,                                 &
-                       RC         = RCC                                      )
+                       RC         = RC                                      )
        IF ( Input_Opt%Verbose ) THEN
           CALL DEBUG_MSG( '### CHEMCARBON: a CHEM_BCPI' )
        ENDIF
@@ -550,7 +550,7 @@ CONTAINS
                        State_Diag = State_Diag,                              &
                        State_Grid = State_Grid,                              &
                        spcId      = id_OCPO,                                 &
-                       RC         = RCC                                      )
+                       RC         = RC                                      )
        IF ( Input_Opt%Verbose ) THEN
           CALL DEBUG_MSG( '### CHEMCARBON: a CHEM_OCPO' )
        ENDIF
@@ -563,7 +563,7 @@ CONTAINS
                        State_Diag = State_Diag,                              &
                        State_Grid = State_Grid,                              &
                        spcId      = id_OCPI,                                 &
-                       RCC        = RCC                                      )
+                       RC         = RC                                      )
        IF ( Input_Opt%Verbose ) THEN
           CALL DEBUG_MSG( '### CHEMCARBON: a CHEM_OCPI' )
        ENDIF
@@ -574,17 +574,17 @@ CONTAINS
     ! APM Microphysics
     !=====================================================================
     CALL BCDRY_SETTLINGBIN( Input_Opt,  State_Chm, State_Diag, &
-                            State_Grid, State_Met, RCC )
+                            State_Grid, State_Met, RC )
 
     CALL OCDRY_SETTLINGBIN( Input_Opt,  State_Chm, State_Diag, &
-                            State_Grid, State_Met, RCC )
+                            State_Grid, State_Met, RC )
 
     IF ( ( id_BCPO+id_BCPI ) > 2 )THEN
 
        ! Get biomass BCPO diagnostics from HEMCO
        DiagnCnt => NULL()
        CALL Diagn_Get( HcoState, .FALSE., DiagnCnt, &
-                       FLAG,  RCC, cName='BIOMASS_BCPO',        &
+                       FLAG,  RC, cName='BIOMASS_BCPO',        &
                        AutoFill=1,                             &
                        COL=HcoState%Diagn%HcoDiagnIDManual )
 
@@ -601,7 +601,7 @@ CONTAINS
        ! Get anthropogenic BCPO diagnostics from HEMCO
        DiagnCnt => NULL()
        CALL Diagn_Get( HcoState, .FALSE., DiagnCnt, &
-                       FLAG,  RCC, cName='ANTHROPOGENIC_BCPO',  &
+                       FLAG,  RC, cName='ANTHROPOGENIC_BCPO',  &
                        AutoFill=1,                             &
                        COL=HcoState%Diagn%HcoDiagnIDManual )
 
@@ -698,7 +698,7 @@ CONTAINS
        ! Get diagnostics from HEMCO
        DiagnCnt => NULL()
        CALL Diagn_Get( HcoState, .FALSE., DiagnCnt, &
-                       FLAG,  RCC, cName='BIOMASS_OCPO',        &
+                       FLAG,  RC, cName='BIOMASS_OCPO',        &
                        AutoFill=1,                             &
                        COL=HcoState%Diagn%HcoDiagnIDManual )
 
@@ -714,7 +714,7 @@ CONTAINS
 
        DiagnCnt => NULL()
        CALL Diagn_Get( HcoState, .FALSE., DiagnCnt, &
-                       FLAG,  RCC, cName='ANTHROPOGENIC_OCPO',  &
+                       FLAG,  RC, cName='ANTHROPOGENIC_OCPO',  &
                        AutoFill=1,                             &
                        COL=HcoState%Diagn%HcoDiagnIDManual )
 
@@ -837,7 +837,7 @@ CONTAINS
 
 #ifdef TOMAS
    CALL CHECKMN( 0, 0, 0, Input_Opt, State_Chm, State_Grid, &
-                 State_Met, State_Diag,'CHECKMN from chemcarbon', RCC)
+                 State_Met, State_Diag,'CHECKMN from chemcarbon', RC)
    ! Chemistry (aging) for size-resolved EC and OC (win, 1/25/10)
    IF ( id_ECIL01 > 0 .and. id_ECOB01 > 0 ) THEN
       CALL AGING_CARB( id_ECIL01, id_ECOB01, State_Grid, State_Chm )
@@ -858,7 +858,7 @@ CONTAINS
 
 #ifdef TOMAS
       CALL CHECKMN( 0, 0, 0, Input_Opt, State_Chm, State_Grid, &
-                 State_Met, State_Diag,'CHECKMN from chemcarbon', RCC)
+                 State_Met, State_Diag,'CHECKMN from chemcarbon', RC)
 
       !$OMP PARALLEL DO       &
       !$OMP DEFAULT( SHARED ) &
@@ -883,7 +883,7 @@ CONTAINS
             !sfarina16: SOAP -> size Resolved TOMAS SOA
             ORG_NUC(I,J,L) =  NEWSOA/DTCHEM ! SamO [kg/box/second]
             CALL SOACOND( NEWSOA, I, J, L, BOXVOL, TEMPTMS, PRES, BOXMASS, &
-                          State_Chm, State_Grid, State_Diag, RCC, RHTOMAS)
+                          State_Chm, State_Grid, State_Diag, RC, RHTOMAS)
          ENDIF
          Spc(id_SOAS)%Conc(I,J,L) = Spc(id_SOAS)%Conc(I,J,L) + NEWSOA
          Spc(id_SOAP)%Conc(I,J,L) = Spc(id_SOAP)%Conc(I,J,L) - NEWSOA
@@ -939,7 +939,7 @@ CONTAINS
       ! NOTE: This is SOA production from the reversible mechanism only
       ! (tmf, 12/07/07)
       CALL SOA_CHEMISTRY( Input_Opt,  State_Chm, State_Diag, &
-                          State_Grid, State_Met, RCC )
+                          State_Grid, State_Met, RC )
 
       IF ( Input_Opt%Verbose ) THEN
          CALL DEBUG_MSG( '### CHEMCARBON: a SOA_CHEM' )
@@ -963,7 +963,7 @@ CONTAINS
 ! !INTERFACE:
 !
  SUBROUTINE CHEM_BCPO( Input_Opt,  State_Chm, State_Diag,                    &
-                       State_Grid, spcId,     RCC                            )
+                       State_Grid, spcId,     RC                            )
 !
 ! !USES:
 !
@@ -988,7 +988,7 @@ CONTAINS
 !
 ! !OUTPUT PARAMETERS:
 !
-   INTEGER,        INTENT(OUT)   :: RCC           ! Success or failure?
+   INTEGER,        INTENT(OUT)   :: RC           ! Success or failure?
 !
 ! !REMARKS:
 !  Drydep is now applied in mixing_mod.F90.
@@ -1018,7 +1018,7 @@ CONTAINS
    !=================================================================
 
    ! Assume success
-   RCC        =  GC_SUCCESS
+   RC        =  GC_SUCCESS
 
    ! Initialize
    KBC       =  1.e+0_fp / ( 86400e+0_fp * BC_LIFE )
@@ -1143,7 +1143,7 @@ CONTAINS
 ! !LOCAL VARIABLES:
 !
    ! Scalars
-   INTEGER  :: II,      J,      L
+   INTEGER  :: I,      J,      L
    REAL(fp) :: L_FRAC, TC0, CNEW, CCV
 
    ! Pointers
@@ -1163,13 +1163,13 @@ CONTAINS
    !$OMP COLLAPSE( 3                                                        ) 
    DO L = 1, State_Grid%NZ
    DO J = 1, State_Grid%NY
-   DO II = 1, State_Grid%NX
+   DO I = 1, State_Grid%NX
 
       ! Initial H-philic BC [kg]
-      TC0 = TC(II,J,L)
+      TC0 = TC(I,J,L)
 
       ! H-philic BC that used to be H-phobic BC [kg]
-      CCV = BCCONV(II,J,L)
+      CCV = BCCONV(I,J,L)
 
       ! Add the amount of converted BCPO to BCPI
       CNEW = TC0 + CCV
@@ -1178,7 +1178,7 @@ CONTAINS
       IF ( CNEW < SMALLNUM ) CNEW = 0e+0_fp
 
       ! Save new concentration of H-philic IC in species array
-      TC(II,J,L) = CNEW
+      TC(I,J,L) = CNEW
 
    ENDDO
    ENDDO
@@ -1343,7 +1343,7 @@ CONTAINS
 ! !INTERFACE:
 !
  SUBROUTINE CHEM_OCPI( Input_Opt,  State_Chm, State_Diag,                    &
-                       State_Grid, spcId,     RCC )
+                       State_Grid, spcId,     RC )
 !
 ! !USES:
 !
@@ -1368,7 +1368,7 @@ CONTAINS
 !
 ! !OUTPUT PARAMETERS:
 !
-   INTEGER,        INTENT(OUT)   :: RCC           ! Success or failure?
+   INTEGER,        INTENT(OUT)   :: RC           ! Success or failure?
 !
 ! !REVISION HISTORY:
 !  01 Apr 2004 - R. Park - Initial version
@@ -1391,7 +1391,7 @@ CONTAINS
    !=================================================================
 
    ! Assume success
-   RCC =  GC_SUCCESS
+   RC =  GC_SUCCESS
    TC => State_Chm%Species(spcId)%Conc
 
    !$OMP PARALLEL DO                                                         &
@@ -1682,14 +1682,14 @@ CONTAINS
 ! !LOCAL VARIABLES:
 !
    LOGICAL, SAVE   :: FIRST = .TRUE.
-   INTEGER         :: II,        J,        L,        N
+   INTEGER         :: I,        J,        L,        N
    ! no more NOx (hotp 5/22/10)
    INTEGER         :: JHC,      IPR!,      NOX ! (dkh, 10/30/06)
    INTEGER         :: JSV ! (hotp 5/13/10)
    INTEGER         :: JSVPOA, JSVOPOA ! for diag (hotp 5/17/10)
    REAL(fp)        :: RTEMP,    VOL,      FAC,      MPOC
    REAL(fp)        :: MNEW,     MSOA_OLD, MPRODUCT, CAIR
-   REAL(fp)        :: LOWER,    UPPER,    TOL,      TMP
+   REAL(fp)        :: LOWER,    UPPER,    TOL,      VALUE
    REAL(fp)        :: KO3(MHC), KOH(MHC), KNO3(MHC)
    REAL(fp)        :: KOM(MPROD,MSV)
    REAL(fp)        :: GM0(MPROD,MSV), AM0(MPROD,MSV)
@@ -1846,14 +1846,14 @@ CONTAINS
 #ifdef APM
    !$OMP PRIVATE( IFINORG,  OCBIN_SUM, N,     NTEMP                         )&
 #endif
-   !$OMP PRIVATE( II,       J,         L,      JHC,   IPR,   GM0,  AM0      )&
+   !$OMP PRIVATE( I,        J,         L,      JHC,   IPR,   GM0,  AM0      )&
    !$OMP PRIVATE( VOL,      FAC,       RTEMP,  KO3,   KOH,   KNO3, CAIR     )&
-   !$OMP PRIVATE( TMP,      UPPER,     LOWER,  MNEW,  TOL                   )&
+   !$OMP PRIVATE( VALUE,    UPPER,     LOWER,  MNEW,  TOL                   )&
    !$OMP PRIVATE( ORG_AER,  ORG_GAS,   KOM,    MPOC                         )&
    !$OMP PRIVATE( KRO2NO,   KRO2HO2,   JSV                                  )
    DO L = 1, State_Met%MaxChemLev
    DO J = 1, State_Grid%NY
-   DO II = 1, State_Grid%NX
+   DO I = 1, State_Grid%NX
 
       ! Zero important variables at top of loop
       AM0     = 0.0_fp
@@ -1868,41 +1868,41 @@ CONTAINS
       MPOC    = 0.0_fp
       TOL     = 0.0_fp
       UPPER   = 0.0_fp
-      TMP     = 0.0_fp
+      VALUE   = 0.0_fp
 
       ! Skip non-chemistry boxes
-      IF ( .not. State_Met%InChemGrid(II,J,L) ) CYCLE
+      IF ( .not. State_Met%InChemGrid(I,J,L) ) CYCLE
 
       ! Volume of grid box [m3]
-      VOL    = State_Met%AIRVOL(II,J,L)
+      VOL    = State_Met%AIRVOL(I,J,L)
 
       ! conversion factor from kg to ug/m3
       FAC    = 1.0e+9_fp / VOL
 
       ! air conc. in kg/m3
-      CAIR   = State_Met%AD(II,J,L) / VOL
+      CAIR   = State_Met%AD(I,J,L) / VOL
 
       ! Temperature [K]
-      RTEMP  = State_Met%T(II,J,L)
+      RTEMP  = State_Met%T(I,J,L)
 
       ! Get SOA yield parameters
       ! ALPHA is a module variable now. (ccc, 2/2/10)
       ! add arguments for RO2+NO, RO2+HO2 rates (hotp 5/7/10)
       CALL SOA_PARA( RTEMP, KO3, KOH, KNO3,   KOM, &
-                     II,    J,   L,   KRO2NO, KRO2HO2, State_Met )
+                     I,     J,   L,   KRO2NO, KRO2HO2, State_Met )
 
       ! Partition mass of gas & aerosol species
       ! according to 5 VOC classes & 3 oxidants
-      CALL SOA_PARTITION( II, J, L, GM0, AM0, State_Chm )
+      CALL SOA_PARTITION( I, J, L, GM0, AM0, State_Chm )
 
       ! hotp diagnostic (3/11/09)
-      GLOB_AM0_POA_0(II,J,L,1,:,:) = AM0(:,JSVPOA:JSVOPOA)
+      GLOB_AM0_POA_0(I,J,L,1,:,:) = AM0(:,JSVPOA:JSVOPOA)
 
       ! Compute oxidation of hydrocarbons by O3, OH, NO3
       ! ALPHA is a module variable now (ccc, 2/2/10)
       ! semivolpoa2: emit POA into semivolatiles here (hotp 2/27/09)
       ! add RO2+NO,HO2 rate constants (hotp 5/7/10)
-      CALL CHEM_NVOC( II,         J,         L,          &
+      CALL CHEM_NVOC( I,          J,         L,          &
                       KO3,        KOH,       KNO3,       &
                       GM0,        KRO2NO,    KRO2HO2,    &
                       Input_Opt,  State_Chm, State_Diag, &
@@ -1932,8 +1932,8 @@ CONTAINS
          JHC = PARENTPOA
          JSV = IDSV(JHC)
          DO IPR = 1, NPROD(JSV)
-            ORG_GAS(IPR,JSV) = ORG_GAS(IPR,JSV) * State_Chm%AerMass%OCFPOA(II,J)
-            ORG_AER(IPR,JSV) = ORG_AER(IPR,JSV) * State_Chm%AerMass%OCFPOA(II,J)
+            ORG_GAS(IPR,JSV) = ORG_GAS(IPR,JSV) * State_Chm%AerMass%OCFPOA(I,J)
+            ORG_AER(IPR,JSV) = ORG_AER(IPR,JSV) * State_Chm%AerMass%OCFPOA(I,J)
          ENDDO
       ENDIF
 
@@ -1944,8 +1944,8 @@ CONTAINS
          JHC = PARENTOPOA
          JSV = IDSV(JHC)
          DO IPR = 1, NPROD(JSV)
-            ORG_GAS(IPR,JSV) = ORG_GAS(IPR,JSV) * State_Chm%AerMass%OCFOPOA(II,J)
-            ORG_AER(IPR,JSV) = ORG_AER(IPR,JSV) * State_Chm%AerMass%OCFOPOA(II,J)
+            ORG_GAS(IPR,JSV) = ORG_GAS(IPR,JSV) * State_Chm%AerMass%OCFOPOA(I,J)
+            ORG_AER(IPR,JSV) = ORG_AER(IPR,JSV) * State_Chm%AerMass%OCFOPOA(I,J)
          ENDDO
       ENDIF
 
@@ -1987,64 +1987,64 @@ CONTAINS
 !              APMIDS%id_NH4 > 0 .and. &
 !              APMIDS%id_NIT > 0 ) THEN
 !            ! Then compute SOG condensation onto SO4, NH4, NIT aerosols
-!            MPOC = MPOC + ( Spc(APMIDS%id_NH4)%Conc(II,J,L) + &
-!                            Spc(APMIDS%id_NIT)%Conc(II,J,L) ) * FAC
+!            MPOC = MPOC + ( Spc(APMIDS%id_NH4)%Conc(I,J,L) + &
+!                            Spc(APMIDS%id_NIT)%Conc(I,J,L) ) * FAC
 !
 !            IF(NSO4>=1)THEN
 !               NTEMP=APMIDS%id_SO4BIN1-1
 !               DO N=(NTEMP+1),(NTEMP+NSO4)
-!                  MPOC = MPOC + Spc(N)%Conc(II,J,L) * FAC
+!                  MPOC = MPOC + Spc(N)%Conc(I,J,L) * FAC
 !               ENDDO
 !            ENDIF
 !
 !            IF(NCTSO4>=1)THEN
 !               NTEMP=APMIDS%id_CTSO4-1
 !               DO N=(NTEMP+1),(NTEMP+NCTSO4)
-!                  MPOC = MPOC + Spc(N)%Conc(II,J,L) * FAC
+!                  MPOC = MPOC + Spc(N)%Conc(I,J,L) * FAC
 !               ENDDO
 !            ENDIF
 !
 !            IF(NCTBC>=1)THEN
 !               NTEMP=APMIDS%id_CTBC-1
 !               DO N=(NTEMP+1),(NTEMP+NCTBC)
-!                  MPOC = MPOC + Spc(N)%Conc(II,J,L) * FAC
+!                  MPOC = MPOC + Spc(N)%Conc(I,J,L) * FAC
 !               ENDDO
 !            ENDIF
 !
 !            IF(NCTOC>=1)THEN
 !               NTEMP=APMIDS%id_CTOC-1
 !               DO N=(NTEMP+1),(NTEMP+NCTOC)
-!                  MPOC = MPOC + Spc(N)%Conc(II,J,L) * FAC
+!                  MPOC = MPOC + Spc(N)%Conc(I,J,L) * FAC
 !               ENDDO
 !            ENDIF
 !
 !            IF(NCTSEA>=1)THEN
 !               NTEMP=APMIDS%id_CTSEA-1
 !               DO N=(NTEMP+1),(NTEMP+NCTSEA)
-!                  MPOC = MPOC + Spc(N)%Conc(II,J,L) * FAC
+!                  MPOC = MPOC + Spc(N)%Conc(I,J,L) * FAC
 !               ENDDO
 !            ENDIF
 !
 !            IF(NSEA>=1)THEN
 !               NTEMP=APMIDS%id_SEABIN1-1
 !               DO N=(NTEMP+1),(NTEMP+16) ! SALTbin16 = 1 um
-!                  MPOC = MPOC + Spc(N)%Conc(II,J,L) * FAC
+!                  MPOC = MPOC + Spc(N)%Conc(I,J,L) * FAC
 !               ENDDO
 !            ENDIF
 !
 !            !Add MSA
-!            MPOC = MPOC + Spc(APMIDS%id_MSA)%Conc(II,J,L) * FAC
+!            MPOC = MPOC + Spc(APMIDS%id_MSA)%Conc(I,J,L) * FAC
 !
 !         ENDIF
 !
 !      ELSEIF(IFINORG.EQ.2) THEN !Consider SV SOA partition on LV SOA
 !#############################################################################
 
-         MPOC = MPOC + FAC * (Spc(APMIDS%id_CTSO4  )%Conc(II,J,L) + & !MSULFLV
-                              Spc(APMIDS%id_CTBC +1)%Conc(II,J,L) + & !MBCLV
-                              Spc(APMIDS%id_CTOC +1)%Conc(II,J,L) + & !MOCLV
-                              Spc(APMIDS%id_CTDST+1)%Conc(II,J,L) + & !MDSTLV
-                              Spc(APMIDS%id_CTSEA+1)%Conc(II,J,L))    !MSALTLV
+         MPOC = MPOC + FAC * (Spc(APMIDS%id_CTSO4  )%Conc(I,J,L) + & !MSULFLV
+                              Spc(APMIDS%id_CTBC +1)%Conc(I,J,L) + & !MBCLV
+                              Spc(APMIDS%id_CTOC +1)%Conc(I,J,L) + & !MOCLV
+                              Spc(APMIDS%id_CTDST+1)%Conc(I,J,L) + & !MDSTLV
+                              Spc(APMIDS%id_CTSEA+1)%Conc(I,J,L))    !MSALTLV
 
 !#############################################################################
 ! NOTE: IFINORG is always 2 so the other IF branches never get done.
@@ -2053,7 +2053,7 @@ CONTAINS
 !      ELSE
 !
 !         ! Compute SOG condensation onto OC aerosol
-!         MPOC = ( Spc(id_OCPI)%Conc(II,J,L) + Spc(id_OCPO)%Conc(II,J,L) ) * FAC
+!         MPOC = ( Spc(id_OCPI)%Conc(I,J,L) + Spc(id_OCPO)%Conc(I,J,L) ) * FAC
 !         MPOC = MPOC * 2.1d0
 !
 !      ENDIF
@@ -2061,8 +2061,8 @@ CONTAINS
 #else
       ! Now treat either traditional POA or semivolatile POA (hotp 7/25/10)
       IF ( id_OCPI > 0 .and. id_OCPO > 0 ) THEN
-         MPOC = ( Spc(id_OCPI)%Conc(II,J,L) + Spc(id_OCPO)%Conc(II,J,L) ) * FAC
-         MPOC = MPOC * State_Chm%AerMass%OCFOPOA(II,J)
+         MPOC = ( Spc(id_OCPI)%Conc(I,J,L) + Spc(id_OCPO)%Conc(I,J,L) ) * FAC
+         MPOC = MPOC * State_Chm%AerMass%OCFOPOA(I,J)
       ELSE
          ! semivolpoa2: MPOC is zero now (hotp 2/27/09)
          MPOC = 1e-30_fp
@@ -2073,19 +2073,19 @@ CONTAINS
       ! Solve for MNEW by solving for SOA=0
       !==============================================================
       IF ( ( MPOC / ( CAIR*1.e+9_fp ) ) <= 2.1e-18_fp ) THEN
-         TMP = 0.e+0_fp
+         VALUE = 0.e+0_fp
          UPPER = 0.e+0_fp
 
          ! Now use SV (hotp 5/13/10)
          ! update dims (hotp 5/22/10)
          DO JSV = 1, MAXSIMSV
          DO IPR = 1, NPROD(JSV)
-            TMP = TMP + KOM(IPR,JSV) * (ORG_GAS(IPR,JSV) + ORG_AER(IPR,JSV))
+            VALUE = VALUE + KOM(IPR,JSV) * (ORG_GAS(IPR,JSV) + ORG_AER(IPR,JSV))
             UPPER = UPPER + ORG_GAS(IPR,JSV) + ORG_AER(IPR,JSV)
          ENDDO
          ENDDO
 
-         IF ( TMP <= 1.e+0_fp ) THEN
+         IF ( VALUE <= 1.e+0_fp ) THEN
             MNEW  = 0.e+0_fp
          ELSE
             LOWER = 1.e-18_fp * ( CAIR * 1.e+9_fp )
@@ -2142,8 +2142,8 @@ CONTAINS
             JHC = PARENTPOA
             JSV = IDSV(JHC)
             DO IPR = 1, NPROD(JSV)
-               ORG_GAS(IPR,JSV) = ORG_GAS(IPR,JSV) / State_Chm%AerMass%OCFPOA(II,J)
-               ORG_AER(IPR,JSV) = ORG_AER(IPR,JSV) / State_Chm%AerMass%OCFPOA(II,J)
+               ORG_GAS(IPR,JSV) = ORG_GAS(IPR,JSV) / State_Chm%AerMass%OCFPOA(I,J)
+               ORG_AER(IPR,JSV) = ORG_AER(IPR,JSV) / State_Chm%AerMass%OCFPOA(I,J)
             ENDDO
          ENDIF
 
@@ -2153,8 +2153,8 @@ CONTAINS
             JHC = PARENTOPOA
             JSV = IDSV(JHC)
             DO IPR = 1, NPROD(JSV)
-               ORG_GAS(IPR,JSV) = ORG_GAS(IPR,JSV) / State_Chm%AerMass%OCFOPOA(II,J)
-               ORG_AER(IPR,JSV) = ORG_AER(IPR,JSV) / State_Chm%AerMass%OCFOPOA(II,J)
+               ORG_GAS(IPR,JSV) = ORG_GAS(IPR,JSV) / State_Chm%AerMass%OCFOPOA(I,J)
+               ORG_AER(IPR,JSV) = ORG_AER(IPR,JSV) / State_Chm%AerMass%OCFOPOA(I,J)
             ENDDO
          ENDIF
 
@@ -2179,7 +2179,7 @@ CONTAINS
          DO JSV = 1, MAXSIMSV
          DO IPR = 1, NPROD(JSV)
             GM0(IPR,JSV) = GM0(IPR,JSV) + AM0(IPR,JSV)
-            !AM0(IPR,JSV) = 1.D-18 * State_Met%AD(II,J,L)
+            !AM0(IPR,JSV) = 1.D-18 * State_Met%AD(I,J,L)
             ! try this to fix MB problem (hotp 5/25/10)
             AM0(IPR,JSV) = 1.e-20_fp
          ENDDO
@@ -2197,10 +2197,10 @@ CONTAINS
       GM0(IPR,JSV) = 0e+0_fp
 
       ! Lump SOA
-      CALL SOA_LUMP( II, J, L, GM0, AM0, State_Chm, State_Diag )
+      CALL SOA_LUMP( I, J, L, GM0, AM0, State_Chm, State_Diag )
 
       ! hotp diagnostic (3/11/09)
-      GLOB_AM0_POA(II,J,L,1,:,:) = AM0(:,JSVPOA:JSVOPOA)
+      GLOB_AM0_POA(I,J,L,1,:,:) = AM0(:,JSVPOA:JSVOPOA)
 
       !--------------------------------------------------------------------
       ! Comment out for now.  This produces a lot of excess debug output.
@@ -2209,7 +2209,7 @@ CONTAINS
       !IF ( Input_Opt%Verbose ) THEN
       !   ! IDSV for lumped arom/IVOC is hardwired (=3) (hotp 5/20/10)
       !   ! Low NOX (non-volatile) aromatic product is IPR=4
-      !   CALL CHECK_EQLB( II, J, L, KOM, FAC, MNEW, LOWER, TOL, &
+      !   CALL CHECK_EQLB( I, J, L, KOM, FAC, MNEW, LOWER, TOL, &
       !                    ORG_GAS(4,3), ORG_AER(4,3), MPOC, State_Chm )
       !ENDIF
       !--------------------------------------------------------------------
@@ -2410,27 +2410,27 @@ CONTAINS
 !
    INTEGER  :: JHC,   IPR!,     NOX (hotp 5/22/10)
    INTEGER  :: JSV ! hotp 5/13/10
-   REAL(fp) :: TMP
+   REAL(fp) :: VALUE
 
    !=================================================================
    ! SOA_EQUIL begins here!
    !=================================================================
 
    ! Equation (39) on page 139 of notes:
-   TMP = 0.e+0_fp
+   VALUE = 0.e+0_fp
 
    ! Use SV not HC (hotp 5/13/10)
    ! update dims (remove NOX) (hotp 5/22/10)
    DO JSV = 1, MAXSIMSV
    DO IPR = 1, NPROD(JSV)
-      TMP = TMP + KOM(IPR,JSV)                        / &
+      VALUE = VALUE + KOM(IPR,JSV)                        / &
                       ( 1.e+0_fp + KOM(IPR,JSV) * MASS  ) * &
                       ( GAS(IPR,JSV) + AEROSOL(IPR,JSV) )
    ENDDO
    ENDDO
 
    ! Compute SOA mass
-   SOA_MASS = TMP + ( 1.e+5_fp * MPOC ) / ( 1.e+5_fp * MASS ) - 1.0e+0_fp
+   SOA_MASS = VALUE + ( 1.e+5_fp * MPOC ) / ( 1.e+5_fp * MASS ) - 1.0e+0_fp
 
  END FUNCTION SOA_EQUIL
 !EOC
@@ -6436,7 +6436,7 @@ CONTAINS
 !\\
 ! !INTERFACE:
 !
- SUBROUTINE CHECK_EQLB( II,  JJ,  LL, KOMIJL, CONVFAC, MSOACHEM, &
+ SUBROUTINE CHECK_EQLB( I,   J,   L, KOMIJL, CONVFAC, MSOACHEM, &
                         LOW, TOL, ASOANGAS, ASOANAER, OCPIOCPO, State_Chm )
 !
 ! !USES:
@@ -6446,9 +6446,9 @@ CONTAINS
 !
 ! !INPUT PARAMETERS:
 !
-   INTEGER,        INTENT(IN)  :: II          ! Longitude index
-   INTEGER,        INTENT(IN)  :: JJ          ! Latitude index
-   INTEGER,        INTENT(IN)  :: LL          ! Altitude index
+   INTEGER,        INTENT(IN)  :: I           ! Longitude index
+   INTEGER,        INTENT(IN)  :: J           ! Latitude index
+   INTEGER,        INTENT(IN)  :: L           ! Altitude index
    REAL(fp),       INTENT(IN)  :: KOMIJL(MPROD,MSV) ! KOM at grid box (adj T)
    REAL(fp),       INTENT(IN)  :: CONVFAC     ! Conversion factor kg to ug/m3
    REAL(fp),       INTENT(IN)  :: OCPIOCPO    ! POA mass [ug/m3]
@@ -6504,25 +6504,25 @@ CONTAINS
    Spc => State_Chm%Species
 
    ! Calculate mass of absorbing organic medium
-   MOTEMP = Spc(id_ASOAN)%Conc(II,JJ,LL) + &
-            Spc(id_ASOA1)%Conc(II,JJ,LL) + &
-            Spc(id_ASOA2)%Conc(II,JJ,LL) + &
-            Spc(id_ASOA3)%Conc(II,JJ,LL) + &
-            Spc(id_TSOA1)%Conc(II,JJ,LL) + &
-            Spc(id_TSOA2)%Conc(II,JJ,LL) + &
-            Spc(id_TSOA3)%Conc(II,JJ,LL) + &
-            Spc(id_TSOA0)%Conc(II,JJ,LL)
+   MOTEMP = Spc(id_ASOAN)%Conc(I,J,L) + &
+            Spc(id_ASOA1)%Conc(I,J,L) + &
+            Spc(id_ASOA2)%Conc(I,J,L) + &
+            Spc(id_ASOA3)%Conc(I,J,L) + &
+            Spc(id_TSOA1)%Conc(I,J,L) + &
+            Spc(id_TSOA2)%Conc(I,J,L) + &
+            Spc(id_TSOA3)%Conc(I,J,L) + &
+            Spc(id_TSOA0)%Conc(I,J,L)
 
    ! Add primary material as appropriate
    IF ( id_POA1 > 0 ) THEN
       MOTEMP = MOTEMP              + &
-               Spc(id_POA1 )%Conc(II,JJ,LL) * State_Chm%AerMass%OCFPOA (II,JJ) + &
-               Spc(id_POA2 )%Conc(II,JJ,LL) * State_Chm%AerMass%OCFPOA (II,JJ) + &
-               Spc(id_OPOA1)%Conc(II,JJ,LL) * State_Chm%AerMass%OCFOPOA(II,JJ) + &
-               Spc(id_OPOA2)%Conc(II,JJ,LL) * State_Chm%AerMass%OCFOPOA(II,JJ)
+               Spc(id_POA1 )%Conc(I,J,L) * State_Chm%AerMass%OCFPOA(I,J)  + &
+               Spc(id_POA2 )%Conc(I,J,L) * State_Chm%AerMass%OCFPOA(I,J)  + &
+               Spc(id_OPOA1)%Conc(I,J,L) * State_Chm%AerMass%OCFOPOA(I,J) + &
+               Spc(id_OPOA2)%Conc(I,J,L) * State_Chm%AerMass%OCFOPOA(I,J)
    ELSEIF ( id_OCPI > 0 ) THEN
       MOTEMP = MOTEMP + &
-               ( Spc(id_OCPI)%Conc(II,JJ,LL) + Spc(id_OCPO)%Conc(II,JJ,LL) ) * 2.1e+0_fp
+               ( Spc(id_OCPI)%Conc(I,J,L) + Spc(id_OCPO)%Conc(I,J,L) ) * 2.1e+0_fp
    ENDIF
 
    ! Convert Mo from [kg] to [ug/m3]
@@ -6536,7 +6536,7 @@ CONTAINS
    !IF ( EQLBDIFF > 1d-4 ) print*, 'CHECK_EQLB ERROR: MO disagree',
    ! KOM_REF for non-vol is larger, so tighten here (hotp 5/28/10)
    IF ( EQLBDIFF > 1e-8_fp ) print*, 'CHECK_EQLB ERROR: MO disagree', &
-                                     II,JJ,LL,MSOACHEM,MOTEMP,LOW,TOL,   &
+                                     I,J,L,MSOACHEM,MOTEMP,LOW,TOL,   &
                                      ASOANGAS, ASOANAER, OCPIOCPO
 
    ! quick check
@@ -6551,52 +6551,52 @@ CONTAINS
    ! Product 1
    IPR = 1
    ! Compute OA in kg
-   OATEMP = Spc(id_TSOG1)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+   OATEMP = Spc(id_TSOG1)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
    ! Compute difference in ug/m3
-   EQLBDIFF = ABS( OATEMP - Spc(id_TSOA1)%Conc(II,JJ,LL) )* CONVFAC
+   EQLBDIFF = ABS( OATEMP - Spc(id_TSOA1)%Conc(I,J,L) )* CONVFAC
    ! Assess error
    IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
-      WRITE(*,*) 'EQLB Problem PR, JSV',  IPR, JSV, ' in box ', II, JJ, LL
+      WRITE(*,*) 'EQLB Problem PR, JSV',  IPR, JSV, ' in box ', I, J, L
    ENDIF
 
    ! Product 2
    IPR = 2
    ! Compute OA in kg
-   OATEMP = Spc(id_TSOG2)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+   OATEMP = Spc(id_TSOG2)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
    ! Compute difference in ug/m3
-   EQLBDIFF = ABS( OATEMP - Spc(id_TSOA2)%Conc(II,JJ,LL) )* CONVFAC
+   EQLBDIFF = ABS( OATEMP - Spc(id_TSOA2)%Conc(I,J,L) )* CONVFAC
    ! Assess error
    IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
-      WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', II, JJ, LL, &
+      WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', I, J, L, &
                   MSOACHEM,MOTEMP,LOW,TOL, &
                   ASOANGAS, ASOANAER, OCPIOCPO, &
-                  Spc(id_TSOA2)%Conc(II,JJ,LL),Spc(id_TSOG2)%Conc(II,JJ,LL)
+                  Spc(id_TSOA2)%Conc(I,J,L),Spc(id_TSOG2)%Conc(I,J,L)
       WRITE(*,*) 'KOM',KOMIJL(IPR,JSV),OATEMP,CONVFAC
    ENDIF
 
    ! Product 3
    IPR = 3
    ! Compute OA in kg
-   OATEMP = Spc(id_TSOG3)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+   OATEMP = Spc(id_TSOG3)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
    ! Compute difference in ug/m3
-   EQLBDIFF = ABS( OATEMP - Spc(id_TSOA3)%Conc(II,JJ,LL) )* CONVFAC
+   EQLBDIFF = ABS( OATEMP - Spc(id_TSOA3)%Conc(I,J,L) )* CONVFAC
    ! Assess error
    IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
-      WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', II, JJ, LL
+      WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', I, J, L
    ENDIF
 
    ! Product 4, C*=0.1
    IPR = 4
    ! Compute OA in kg
-   OATEMP = Spc(id_TSOG0)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+   OATEMP = Spc(id_TSOG0)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
    ! Compute difference in ug/m3
-   EQLBDIFF = ABS( OATEMP - Spc(id_TSOA0)%Conc(II,JJ,LL) )* CONVFAC
+   EQLBDIFF = ABS( OATEMP - Spc(id_TSOA0)%Conc(I,J,L) )* CONVFAC
    ! Assess error
    IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
-      WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', II, JJ, LL, &
+      WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', I, J, L, &
                   MSOACHEM,MOTEMP,LOW,TOL, &
                   ASOANGAS, ASOANAER, OCPIOCPO, &
-                  Spc(id_TSOA0)%Conc(II,JJ,LL),Spc(id_TSOG0)%Conc(II,JJ,LL)
+                  Spc(id_TSOA0)%Conc(I,J,L),Spc(id_TSOG0)%Conc(I,J,L)
       WRITE(*,*) 'KOM',KOMIJL(IPR,JSV),OATEMP,CONVFAC
    ENDIF
 
@@ -6612,34 +6612,34 @@ CONTAINS
    !! Product 1
    !IPR = 1
    !! Compute OA in kg
-   !OATEMP = Spc(id_ISOG1)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+   !OATEMP = Spc(id_ISOG1)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
    !! Compute difference in ug/m3
-   !EQLBDIFF = ABS( OATEMP - Spc(id_ISOA1)%Conc(II,JJ,LL) )* CONVFAC
+   !EQLBDIFF = ABS( OATEMP - Spc(id_ISOA1)%Conc(I,J,L) )* CONVFAC
    !! Assess error
    !IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
-   !   WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', II, JJ, LL
+   !   WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', I, J, L
    !ENDIF
    !
    !! Product 2
    !IPR = 2
    !! Compute OA in kg
-   !OATEMP = Spc(id_ISOG2)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+   !OATEMP = Spc(id_ISOG2)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
    !! Compute difference in ug/m3
-   !EQLBDIFF = ABS( OATEMP - Spc(id_ISOA2)%Conc(II,JJ,LL) )* CONVFAC
+   !EQLBDIFF = ABS( OATEMP - Spc(id_ISOA2)%Conc(I,J,L) )* CONVFAC
    !! Assess error
    !IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
-   !   WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV,' in box ', II, JJ, LL
+   !   WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV,' in box ', I, J, L
    !ENDIF
    !
    !! Product 3
    !IPR = 3
    !! Compute OA in kg
-   !OATEMP = Spc(id_ISOG3)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+   !OATEMP = Spc(id_ISOG3)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
    !! Compute difference in ug/m3
-   !EQLBDIFF = ABS( OATEMP - Spc(id_ISOA3)%Conc(II,JJ,LL) )* CONVFAC
+   !EQLBDIFF = ABS( OATEMP - Spc(id_ISOA3)%Conc(I,J,L) )* CONVFAC
    !! Assess error
    !IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
-   !   WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', II, JJ, LL
+   !   WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', I, J, L
    !ENDIF
    !---------------------------------------------------------------------------
 
@@ -6653,36 +6653,36 @@ CONTAINS
    !NOX = NHIGHNOX
    IPR = 1
    ! Compute OA in kg
-   OATEMP = Spc(id_ASOG1)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+   OATEMP = Spc(id_ASOG1)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
    ! Compute difference in ug/m3
-   EQLBDIFF = ABS( OATEMP - Spc(id_ASOA1)%Conc(II,JJ,LL) )* CONVFAC
+   EQLBDIFF = ABS( OATEMP - Spc(id_ASOA1)%Conc(I,J,L) )* CONVFAC
    ! Assess error
    IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
-      WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', II, JJ, LL
+      WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', I, J, L
    ENDIF
 
    ! High NOx, Product 2
    !NOX = NHIGHNOX
    IPR = 2
    ! Compute OA in kg
-   OATEMP = Spc(id_ASOG2)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+   OATEMP = Spc(id_ASOG2)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
    ! Compute difference in ug/m3
-   EQLBDIFF = ABS( OATEMP - Spc(id_ASOA2)%Conc(II,JJ,LL) )* CONVFAC
+   EQLBDIFF = ABS( OATEMP - Spc(id_ASOA2)%Conc(I,J,L) )* CONVFAC
    ! Assess error
    IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
-      WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', II, JJ, LL
+      WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', I, J, L
    ENDIF
 
    ! High NOx, Product 3
    !NOX = NHIGHNOX
    IPR = 3
    ! Compute OA in kg
-   OATEMP = Spc(id_ASOG3)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+   OATEMP = Spc(id_ASOG3)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
    ! Compute difference in ug/m3
-   EQLBDIFF = ABS( OATEMP - Spc(id_ASOA3)%Conc(II,JJ,LL) )* CONVFAC
+   EQLBDIFF = ABS( OATEMP - Spc(id_ASOA3)%Conc(I,J,L) )* CONVFAC
    ! Assess error
    IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
-      WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', II, JJ, LL
+      WRITE(*,*) 'EQLB Problem PR, JSV', IPR, JSV, ' in box ', I, J, L
    ENDIF
 
    ! LOW NOx, Product 1
@@ -6700,26 +6700,26 @@ CONTAINS
       NOX = NONLYNOX
       IPR = 1
       ! Compute OA in kg
-      OATEMP = Spc(id_POG1)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+      OATEMP = Spc(id_POG1)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
       ! Compute difference in ug/m3
-      EQLBDIFF = ABS( OATEMP - Spc(id_POA1)%Conc(II,JJ,LL) )* CONVFAC
+      EQLBDIFF = ABS( OATEMP - Spc(id_POA1)%Conc(I,J,L) )* CONVFAC
       ! Assess error
       IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
          WRITE(*,*) 'EQLB Problem NOX, PR, JSV', NOX, IPR, JSV, &
-                    ' in box ', II, JJ, LL
+                    ' in box ', I, J, L
       ENDIF
 
       ! Product 2
       NOX = NONLYNOX
       IPR = 2
       ! Compute OA in kg
-      OATEMP = Spc(id_POG2)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+      OATEMP = Spc(id_POG2)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
       ! Compute difference in ug/m3
-      EQLBDIFF = ABS( OATEMP - Spc(id_POA2)%Conc(II,JJ,LL) )* CONVFAC
+      EQLBDIFF = ABS( OATEMP - Spc(id_POA2)%Conc(I,J,L) )* CONVFAC
       ! Assess error
       IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
          WRITE(*,*) 'EQLB Problem NOX, PR, JSV', NOX, IPR, JSV, &
-                    ' in box ', II, JJ, LL
+                    ' in box ', I, J, L
       ENDIF
 
    ENDIF ! POA
@@ -6736,26 +6736,26 @@ CONTAINS
       NOX = NONLYNOX
       IPR = 1
       ! Compute OA in kg
-      OATEMP = Spc(id_OPOG1)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+      OATEMP = Spc(id_OPOG1)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
       ! Compute difference in ug/m3
-      EQLBDIFF = ABS( OATEMP - Spc(id_OPOA1)%Conc(II,JJ,LL) )* CONVFAC
+      EQLBDIFF = ABS( OATEMP - Spc(id_OPOA1)%Conc(I,J,L) )* CONVFAC
       ! Assess error
       IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
          WRITE(*,*) 'EQLB Problem NOX, PR, JSV', NOX, IPR, JSV, &
-                    ' in box ', II, JJ, LL
+                    ' in box ', I, J, L
       ENDIF
 
       ! Product 2
       NOX = NONLYNOX
       IPR = 2
       ! Compute OA in kg
-      OATEMP = Spc(id_OPOG2)%Conc(II,JJ,LL) * KOMIJL(IPR,JSV) * MOTEMP
+      OATEMP = Spc(id_OPOG2)%Conc(I,J,L) * KOMIJL(IPR,JSV) * MOTEMP
       ! Compute difference in ug/m3
-      EQLBDIFF = ABS( OATEMP - Spc(id_OPOA2)%Conc(II,JJ,LL) )* CONVFAC
+      EQLBDIFF = ABS( OATEMP - Spc(id_OPOA2)%Conc(I,J,L) )* CONVFAC
       ! Assess error
       IF ( EQLBDIFF > ACCEPTERRORUG ) THEN
          WRITE(*,*) 'EQLB Problem NOX, PR, JSV', NOX, IPR, JSV, &
-                    ' in box ', II, JJ, LL
+                    ' in box ', I, J, L
       ENDIF
 
    ENDIF ! OPOA
@@ -6938,7 +6938,7 @@ CONTAINS
 ! !LOCAL VARIABLES:
 !
    ! Scalars
-   INTEGER              :: II, J, L, NOX, JHC, JSV, IPR
+   INTEGER              :: I, J, L, NOX, JHC, JSV, IPR
    REAL(fp)             :: TEMPDELTA(MNOX,MPROD)
    REAL(fp)             :: TEMPSOAG
    REAL(fp)             :: MBDIFF
@@ -6959,12 +6959,12 @@ CONTAINS
    !$OMP DEFAULT( SHARED ) &
    !$OMP PRIVATE( NOX,         JHC,        JSV,    IPR ) &
    !$OMP PRIVATE( TEMPDELTA,   TEMPSOAG,   MBDIFF      ) &
-   !$OMP PRIVATE( II, J, L                              )
+   !$OMP PRIVATE( I, J, L                              )
    DO L = 1, State_Met%MaxChemLev
    DO J = 1, State_Grid%NY
-   DO II = 1, State_Grid%NX
+   DO I = 1, State_Grid%NX
 
-      IF ( .not. State_Met%InChemGrid(II,J,L) ) CYCLE
+      IF ( .not. State_Met%InChemGrid(I,J,L) ) CYCLE
 
       !----------------------------------------------------
       ! Semivolatile 1: terpene SOA+SOG in kg
@@ -6976,62 +6976,62 @@ CONTAINS
       DO IPR = 1, NPROD(JSV)
       DO NOX = 1, NNOX(JSV)
          TEMPDELTA(NOX,IPR) = &
-            DELTASOGSAVE(II,J,L,NOX,PARENTMTPA)*ALPHA(NOX,IPR,PARENTMTPA) &
-          + DELTASOGSAVE(II,J,L,NOX,PARENTLIMO)*ALPHA(NOX,IPR,PARENTLIMO) &
-          + DELTASOGSAVE(II,J,L,NOX,PARENTMTPO)*ALPHA(NOX,IPR,PARENTMTPO) &
-          + DELTASOGSAVE(II,J,L,NOX,PARENTSESQ)*ALPHA(NOX,IPR,PARENTSESQ)
+            DELTASOGSAVE(I,J,L,NOX,PARENTMTPA)*ALPHA(NOX,IPR,PARENTMTPA) &
+          + DELTASOGSAVE(I,J,L,NOX,PARENTLIMO)*ALPHA(NOX,IPR,PARENTLIMO) &
+          + DELTASOGSAVE(I,J,L,NOX,PARENTMTPO)*ALPHA(NOX,IPR,PARENTMTPO) &
+          + DELTASOGSAVE(I,J,L,NOX,PARENTSESQ)*ALPHA(NOX,IPR,PARENTSESQ)
       ENDDO
       ENDDO
 
       ! Product 1, C* = 1 ug/m3
       IPR      = 1
-      TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
-      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_TSOA1)%Conc(II,J,L) + Spc(id_TSOG1)%Conc(II,J,L) ))
+      TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
+      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_TSOA1)%Conc(I,J,L) + Spc(id_TSOG1)%Conc(I,J,L) ))
       MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
       IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
          WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, JSV, &
-                    'in box ', II, J, L
+                    'in box ', I, J, L
          print*,'CK_MB ',NOX,IPR,JSV, &
-                TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+                TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
                 TEMPDELTA(:,IPR)
       ENDIF
 
       ! Product 2, C* = 10 ug/m3
       IPR      = 2
-      TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
-      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_TSOA2)%Conc(II,J,L) +  Spc(id_TSOG2)%Conc(II,J,L) ))
+      TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
+      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_TSOA2)%Conc(I,J,L) +  Spc(id_TSOG2)%Conc(I,J,L) ))
       MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
       IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
          WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, JSV, &
-                    'in box ', II, J, L
+                    'in box ', I, J, L
          print*,'CK_MB ',NOX,IPR,JSV, &
-                TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+                TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
                 TEMPDELTA(:,IPR)
       ENDIF
 
       ! Product 3, C* = 100 ug/m3
       IPR      = 3
-      TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
-      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_TSOA3)%Conc(II,J,L) + Spc(id_TSOG3)%Conc(II,J,L) ))
+      TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
+      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_TSOA3)%Conc(I,J,L) + Spc(id_TSOG3)%Conc(I,J,L) ))
       MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
       IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
          WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, JSV, &
-                    'in box ', II, J, L
+                    'in box ', I, J, L
          print*,'CK_MB ',NOX,IPR,JSV, &
-                TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+                TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
                 TEMPDELTA(:,IPR)
       ENDIF
 
       ! Product 4, C* = 0.1 ug/m3
       IPR      = 4
-      TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
-      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_TSOA0)%Conc(II,J,L) + Spc(id_TSOG0)%Conc(II,J,L) ))
+      TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
+      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_TSOA0)%Conc(I,J,L) + Spc(id_TSOG0)%Conc(I,J,L) ))
       MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
       IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
          WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, JSV, &
-                    'in box ', II, J, L
+                    'in box ', I, J, L
          print*,'CK_MB ',NOX,IPR,JSV, &
-                TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+                TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
                 TEMPDELTA(:,IPR)
       ENDIF
 
@@ -7047,66 +7047,66 @@ CONTAINS
       !DO IPR = 1, NPROD(JSV)
       !DO NOX = 1, NNOX(JSV)
       !   TEMPDELTA(NOX,IPR) =
-      !   DELTASOGSAVE(II,J,L,NOX,PARENTISOP)*ALPHA(NOX,IPR,PARENTISOP)
+      !   DELTASOGSAVE(I,J,L,NOX,PARENTISOP)*ALPHA(NOX,IPR,PARENTISOP)
       !ENDDO
       !ENDDO
       !
       !! Product 1, C* = 1 ug/m3
       !IPR      = 1
-      !TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
-      !MBDIFF   = ABS( TEMPSOAG - ( Spc(id_ISOA1)%Conc(II,J,L) + Spc(id_ISOG1)%Conc(II,J,L) ))
+      !TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
+      !MBDIFF   = ABS( TEMPSOAG - ( Spc(id_ISOA1)%Conc(I,J,L) + Spc(id_ISOG1)%Conc(I,J,L) ))
       !MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
       !IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
       !   WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, JSV, &
-      !              'in box ', II, J, L
+      !              'in box ', I, J, L
       !   print*,'CK_MB ',NOX,IPR,JSV, &
-      !          TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+      !          TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
       !          TEMPDELTA(:,IPR)
-      !   print*,'DELSOGSAVE NOx=1',DELTASOGSAVE(II,J,L,1,5)
-      !   print*,'DELSOGSAVE NOx=2',DELTASOGSAVE(II,J,L,2,5)
-      !   print*,'DELSOGSAVE NOx=3',DELTASOGSAVE(II,J,L,3,5)
-      !   print*,'Spc',Spc(id_ISOA1)%Conc(II,J,L),Spc(id_ISOG1)%Conc(II,J,L)
+      !   print*,'DELSOGSAVE NOx=1',DELTASOGSAVE(I,J,L,1,5)
+      !   print*,'DELSOGSAVE NOx=2',DELTASOGSAVE(I,J,L,2,5)
+      !   print*,'DELSOGSAVE NOx=3',DELTASOGSAVE(I,J,L,3,5)
+      !   print*,'Spc',Spc(id_ISOA1)%Conc(I,J,L),Spc(id_ISOG1)%Conc(I,J,L)
       !   print*,'NNOX',NNOX(JSV)
-      !   print*,'strat?',State_Met%InStratosphere(II,J,L)
+      !   print*,'strat?',State_Met%InStratosphere(I,J,L)
       !ENDIF
       !
       !! Product 2, C* = 10 ug/m3
       !IPR      = 2
-      !TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
-      !MBDIFF   = ABS( TEMPSOAG - ( Spc(id_ISOA2)%Conc(II,J,L) + Spc(id_ISOG2)%Conc(II,J,L) ))
+      !TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
+      !MBDIFF   = ABS( TEMPSOAG - ( Spc(id_ISOA2)%Conc(I,J,L) + Spc(id_ISOG2)%Conc(I,J,L) ))
       !MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
       !IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
       !   WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, JSV, &
-      !              'in box ', II, J, L
+      !              'in box ', I, J, L
       !   print*,'CK_MB ',NOX,IPR,JSV, &
-      !          TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+      !          TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
       !          TEMPDELTA(:,IPR)
-      !   print*,'DELSOGSAVE NOx=1',DELTASOGSAVE(II,J,L,1,5)
-      !   print*,'DELSOGSAVE NOx=2',DELTASOGSAVE(II,J,L,2,5)
-      !   print*,'DELSOGSAVE NOx=3',DELTASOGSAVE(II,J,L,3,5)
-      !   print*,'Spc',Spc(id_ISOA2)%Conc(II,J,L),Spc(id_ISOG2)%Conc(II,J,L)
+      !   print*,'DELSOGSAVE NOx=1',DELTASOGSAVE(I,J,L,1,5)
+      !   print*,'DELSOGSAVE NOx=2',DELTASOGSAVE(I,J,L,2,5)
+      !   print*,'DELSOGSAVE NOx=3',DELTASOGSAVE(I,J,L,3,5)
+      !   print*,'Spc',Spc(id_ISOA2)%Conc(I,J,L),Spc(id_ISOG2)%Conc(I,J,L)
       !   print*,'NNOX',NNOX(JSV)
-      !   print*,'strat?',State_Met%InStratosphere(II,J,L)
+      !   print*,'strat?',State_Met%InStratosphere(I,J,L)
       !
       !ENDIF
       !
       !! Product 3, C* = 100 ug/m3
       !IPR      = 3
-      !TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
-      !MBDIFF   = ABS( TEMPSOAG - ( Spc(id_ISOA3)%Conc(II,J,L) + Spc(id_ISOG3)%Conc(II,J,L) ))
+      !TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + SUM(TEMPDELTA(:,IPR))
+      !MBDIFF   = ABS( TEMPSOAG - ( Spc(id_ISOA3)%Conc(I,J,L) + Spc(id_ISOG3)%Conc(I,J,L) ))
       !MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
       !IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
       !   WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, JSV, &
-      !              'in box ', II, J, L
+      !              'in box ', I, J, L
       !   print*,'CK_MB ',NOX,IPR,JSV, &
-      !          TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+      !          TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
       !          TEMPDELTA(:,IPR)
-      !   print*,'DELSOGSAVE NOx=1',DELTASOGSAVE(II,J,L,1,5)
-      !   print*,'DELSOGSAVE NOx=2',DELTASOGSAVE(II,J,L,2,5)
-      !   print*,'DELSOGSAVE NOx=3',DELTASOGSAVE(II,J,L,3,5)
-      !   print*,'Spc',Spc(id_ISOA3)%Conc(II,J,L),Spc(id_ISOG3)%Conc(II,J,L)
+      !   print*,'DELSOGSAVE NOx=1',DELTASOGSAVE(I,J,L,1,5)
+      !   print*,'DELSOGSAVE NOx=2',DELTASOGSAVE(I,J,L,2,5)
+      !   print*,'DELSOGSAVE NOx=3',DELTASOGSAVE(I,J,L,3,5)
+      !   print*,'Spc',Spc(id_ISOA3)%Conc(I,J,L),Spc(id_ISOG3)%Conc(I,J,L)
       !   print*,'NNOX',NNOX(JSV)
-      !   print*,'strat?',State_Met%InStratosphere(II,J,L)
+      !   print*,'strat?',State_Met%InStratosphere(I,J,L)
       !ENDIF
       !------------------------------------------------------------------------
 
@@ -7119,80 +7119,80 @@ CONTAINS
       DO IPR = 1, NPROD(JSV)
       DO NOX = 1, NNOX(JSV)
          TEMPDELTA(NOX,IPR) = &
-           DELTASOGSAVE(II,J,L,NOX,PARENTBENZ)*ALPHA(NOX,IPR,PARENTBENZ) &
-         + DELTASOGSAVE(II,J,L,NOX,PARENTTOLU)*ALPHA(NOX,IPR,PARENTTOLU) &
-         + DELTASOGSAVE(II,J,L,NOX,PARENTXYLE)*ALPHA(NOX,IPR,PARENTXYLE) &
-         + DELTASOGSAVE(II,J,L,NOX,PARENTNAP )*ALPHA(NOX,IPR,PARENTNAP )
+           DELTASOGSAVE(I,J,L,NOX,PARENTBENZ)*ALPHA(NOX,IPR,PARENTBENZ) &
+         + DELTASOGSAVE(I,J,L,NOX,PARENTTOLU)*ALPHA(NOX,IPR,PARENTTOLU) &
+         + DELTASOGSAVE(I,J,L,NOX,PARENTXYLE)*ALPHA(NOX,IPR,PARENTXYLE) &
+         + DELTASOGSAVE(I,J,L,NOX,PARENTNAP )*ALPHA(NOX,IPR,PARENTNAP )
       ENDDO
       ENDDO
 
       ! Low NOx
       NOX      = NLOWNOX
       IPR      = 4
-      TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
-      MBDIFF   = ABS( TEMPSOAG - Spc(id_ASOAN)%Conc(II,J,L) )
+      TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
+      MBDIFF   = ABS( TEMPSOAG - Spc(id_ASOAN)%Conc(I,J,L) )
       MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
       IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
          WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, JSV, &
-                    'in box ', II, J, L
+                    'in box ', I, J, L
          print*,'CK_MB ',NOX,IPR,JSV, &
-                TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+                TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
                 TEMPDELTA(:,IPR)
-         !print*,'DELSOGSAVE NOx=2',DELTASOGSAVE(II,J,L,2,6:8)
-         !print*,'DELSOGSAVE NOx=2',DELTASOGSAVE(II,J,L,2,11)
-         !print*,'Spc',Spc(id_ASOAN)%Conc(II,J,L)
+         !print*,'DELSOGSAVE NOx=2',DELTASOGSAVE(I,J,L,2,6:8)
+         !print*,'DELSOGSAVE NOx=2',DELTASOGSAVE(I,J,L,2,11)
+         !print*,'Spc',Spc(id_ASOAN)%Conc(I,J,L)
          !print*,'NNOX',NNOX(JSV)
-         !print*,'strat?',State_Met%InStratosphere(II,J,L)
+         !print*,'strat?',State_Met%InStratosphere(I,J,L)
       ENDIF
 
       ! Debug print to screen
       !IF ( Input_Opt%Verbose ) THEN
       !   IF ( I == 37 .AND. J == 25 .AND. L == 4 ) THEN
       !      print*,'CK_MB ',NOX,IPR,JSV, &
-      !             TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,NOX,IPR,JSV)
-      !       print*,'strat?',State_Met%InStratosphere(II,J,L)
+      !             TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,NOX,IPR,JSV)
+      !       print*,'strat?',State_Met%InStratosphere(I,J,L)
       !   ENDIF
       !ENDIF
 
       ! HIGH NOx, Product 1
       NOX      = NHIGHNOX
       IPR      = 1
-      TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
-      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_ASOA1)%Conc(II,J,L) + Spc(id_ASOG1)%Conc(II,J,L) ))
+      TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
+      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_ASOA1)%Conc(I,J,L) + Spc(id_ASOG1)%Conc(I,J,L) ))
       MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
       IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
          WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, JSV, &
-                    'in box ', II, J, L
+                    'in box ', I, J, L
          print*,'CK_MB ',NOX,IPR,JSV, &
-                TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+                TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
                 TEMPDELTA(:,IPR)
       ENDIF
 
       ! HIGH NOx, Product 2
       NOX      = NHIGHNOX
       IPR      = 2
-      TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
-      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_ASOA2)%Conc(II,J,L) + Spc(id_ASOG2)%Conc(II,J,L) ))
+      TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
+      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_ASOA2)%Conc(I,J,L) + Spc(id_ASOG2)%Conc(I,J,L) ))
       MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
       IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
          WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, JSV, &
-                    'in box ', II, J, L
+                    'in box ', I, J, L
          print*,'CK_MB ',NOX,IPR,JSV, &
-                TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+                TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
                 TEMPDELTA(:,IPR)
       ENDIF
 
       ! HIGH NOx, Product 3
       NOX      = NHIGHNOX
       IPR      = 3
-      TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
-      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_ASOA3)%Conc(II,J,L) + Spc(id_ASOG3)%Conc(II,J,L) ))
+      TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
+      MBDIFF   = ABS( TEMPSOAG - ( Spc(id_ASOA3)%Conc(I,J,L) + Spc(id_ASOG3)%Conc(I,J,L) ))
       MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
       IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
          WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, JSV, &
-                    'in box ', II, J, L
+                    'in box ', I, J, L
          print*,'CK_MB ',NOX,IPR,JSV, &
-                TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+                TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
                 TEMPDELTA(:,IPR)
       ENDIF
 
@@ -7207,35 +7207,35 @@ CONTAINS
          JSV = IDSV(JHC)
          NOX = NONLYNOX
          DO IPR = 1, NPROD(JSV)
-            TEMPDELTA(NOX,IPR) = DELTASOGSAVE(II,J,L,IPR,PARENTPOA ) * &
+            TEMPDELTA(NOX,IPR) = DELTASOGSAVE(I,J,L,IPR,PARENTPOA ) * &
                                  ALPHA(NOX,IPR,PARENTPOA ) - &
-                                 DELTASOGSAVE(II,J,L,IPR,PARENTOPOA) * &
+                                 DELTASOGSAVE(I,J,L,IPR,PARENTOPOA) * &
                                  ALPHA(NOX,IPR,PARENTOPOA)
          ENDDO
 
          ! Only NOx, Product 1
          IPR      = 1
-         TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
-         MBDIFF   = ABS( TEMPSOAG - ( Spc(id_POA1)%Conc(II,J,L) + Spc(id_POG1)%Conc(II,J,L) ))
+         TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
+         MBDIFF   = ABS( TEMPSOAG - ( Spc(id_POA1)%Conc(I,J,L) + Spc(id_POG1)%Conc(I,J,L) ))
          MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
          IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
             WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, &
-                       JSV, 'in box ', II, J, L
+                       JSV, 'in box ', I, J, L
             print*,'CK_MB ',NOX,IPR,JSV, &
-                   TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+                   TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
                    TEMPDELTA(:,IPR)
          ENDIF
 
          ! Only NOx, Product 2
          IPR      = 2
-         TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
-         MBDIFF   = ABS( TEMPSOAG - ( Spc(id_POA2)%Conc(II,J,L) + Spc(id_POG2)%Conc(II,J,L) ))
+         TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
+         MBDIFF   = ABS( TEMPSOAG - ( Spc(id_POA2)%Conc(I,J,L) + Spc(id_POG2)%Conc(I,J,L) ))
          MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
          IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
             WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, &
-                       JSV, 'in box ', II, J, L
+                       JSV, 'in box ', I, J, L
             print*,'CK_MB ',NOX,IPR,JSV, &
-                   TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+                   TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
                    TEMPDELTA(:,IPR)
          ENDIF
       ENDIF ! POA1
@@ -7249,33 +7249,33 @@ CONTAINS
          JSV = IDSV(JHC)
          NOX = NONLYNOX
          DO IPR = 1, NPROD(JSV)
-            TEMPDELTA(NOX,IPR) = DELTASOGSAVE(II,J,L,IPR,PARENTOPOA) * &
+            TEMPDELTA(NOX,IPR) = DELTASOGSAVE(I,J,L,IPR,PARENTOPOA) * &
                                  ALPHA(NOX,IPR,PARENTOPOA)
          ENDDO
 
          ! Only NOx, Product 1
          IPR      = 1
-         TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
-         MBDIFF   = ABS( TEMPSOAG - ( Spc(id_OPOA1)%Conc(II,J,L) + Spc(id_OPOG1)%Conc(II,J,L) ))
+         TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
+         MBDIFF   = ABS( TEMPSOAG - ( Spc(id_OPOA1)%Conc(I,J,L) + Spc(id_OPOG1)%Conc(I,J,L) ))
          MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
          IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
             WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, &
-                       JSV, 'in box ', II, J, L
+                       JSV, 'in box ', I, J, L
             print*,'CK_MB ',NOX,IPR,JSV, &
-                   TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+                   TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
                    TEMPDELTA(:,IPR)
          ENDIF
 
          ! Only NOx, Product 2
          IPR      = 2
-         TEMPSOAG = OAGINITSAVE(II,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
-         MBDIFF   = ABS( TEMPSOAG - ( Spc(id_OPOA2)%Conc(II,J,L) + Spc(id_OPOG2)%Conc(II,J,L) ))
+         TEMPSOAG = OAGINITSAVE(I,J,L,IPR,JSV) + TEMPDELTA(NOX,IPR)
+         MBDIFF   = ABS( TEMPSOAG - ( Spc(id_OPOA2)%Conc(I,J,L) + Spc(id_OPOG2)%Conc(I,J,L) ))
          MBDIFF   = MBDIFF/TEMPSOAG ! convert to fractional error
          IF ( Input_Opt%Verbose .and. MBDIFF > ACCEPTERROR ) THEN
             WRITE(*,*) 'MB Problem with NOX, IPR, JSV:', NOX, IPR, &
-                       JSV, 'in box ', II, J, L
+                       JSV, 'in box ', I, J, L
             print*,'CK_MB ',NOX,IPR,JSV, &
-                   TEMPSOAG,MBDIFF,OAGINITSAVE(II,J,L,IPR,JSV), &
+                   TEMPSOAG,MBDIFF,OAGINITSAVE(I,J,L,IPR,JSV), &
                    TEMPDELTA(:,IPR)
          ENDIF
       ENDIF ! OPOA1
@@ -7581,7 +7581,7 @@ CONTAINS
 !\\
 ! !INTERFACE:
 !
- FUNCTION GET_ISOPNO3( II, J, L, Input_Opt, State_Chm, State_Met ) &
+ FUNCTION GET_ISOPNO3( I, J, L, Input_Opt, State_Chm, State_Met ) &
       RESULT( ISOPNO3 )
 !
 ! !USES:
@@ -7594,7 +7594,7 @@ CONTAINS
 !
 ! !INPUT PARAMETERS:
 !
-   INTEGER,        INTENT(IN) :: II           ! Longitude index
+   INTEGER,        INTENT(IN) :: I           ! Longitude index
    INTEGER,        INTENT(IN) :: J           ! Latitude index
    INTEGER,        INTENT(IN) :: L           ! Altitude index
    TYPE(OptInput), INTENT(IN) :: Input_Opt   ! Input Options object
@@ -7628,17 +7628,14 @@ CONTAINS
       !--------------------
 
       ! Test if we are in the chemistry grid
-      ! ewl: kludge for mapl3: replace I with II. Otherwise get a build error:
-      ! error #6405: The same named entity from different modules and/or
-      ! program units cannot be referenced. [I]
-      IF ( State_Met%InChemGrid(II,J,L) ) THEN
+      IF ( State_Met%InChemGrid(I,J,L) ) THEN
 
          ! Get ISOPNO3 (ISOP list to NO3) from State_Chm%Species%Conc
          ! [kg ISOPNO3] and convert to [kg C ISOP]
          ISOP_MW_kg     = State_Chm%SpcData(id_ISOP)%Info%MW_g * 1.e-3_fp
          LISOPNO3_MW_kg = State_Chm%SpcData(id_LISOPNO3)%Info%MW_g * 1.e-3_fp
 
-         ISOPNO3 = State_Chm%Species(id_LISOPNO3)%Conc(II,J,L) &
+         ISOPNO3 = State_Chm%Species(id_LISOPNO3)%Conc(I,J,L) &
                    * ( AVO / LISOPNO3_MW_kg ) &
                    / ( AVO / ISOP_MW_kg     )
 
