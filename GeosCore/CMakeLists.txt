@@ -25,7 +25,6 @@ add_library(GeosCore
   carbon_mod.F90
   carbon_gases_mod.F90
   chemistry_mod.F90
-  cldice_HBrHOBr_rxn.F90
   cldj_interface_mod.F90
   cleanup.F90
   convection_mod.F90
@@ -50,7 +49,6 @@ add_library(GeosCore
   land_mercury_mod.F90
   linear_chem_mod.F90
   linoz_mod.F90
-  mapping_mod.F90
   mercury_mod.F90
   mixing_mod.F90
   modis_lai_mod.F90

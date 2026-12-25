@@ -37,6 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Removed
 - Removed the EPA NEI2016 (`NEI2016_MONMEAN`) option from the run directory template files; superseded by `NEI2022_MONMEAN`
 - Removed the `OnlyAbovePBL` argument from `Do_Tend` (in `GeosCore/mixing_mod.F90`)
+- Removed unused source files `GeosCore/cldice_HBrHOBr_rxn.F90` and `GeosCore/mapping_mod.F90` and their entries in `GeosCore/CMakeLists.txt`
 
 ## [14.8.1] - 2026-12-02
 ### Added
